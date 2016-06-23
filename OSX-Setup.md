@@ -1,3 +1,7 @@
+**Make sure you are running Vagrant >= 1.8.4**
+
+[Download Vagrant](https://www.vagrantup.com/downloads.html)
+
 ### Setup NFS exports
 ```
 vim /etc/exports
