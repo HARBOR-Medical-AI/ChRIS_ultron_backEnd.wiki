@@ -1,6 +1,6 @@
 
 ** OSX 10.11.6 **
-**Make sure you are running Vagrant >= 1.8.4 [Download Vagrant](https://www.vagrantup.com/downloads.html)**
+**Make sure you are running Vagrant >= 1.8.4 [(direct link)](https://www.vagrantup.com/downloads.html)**
 
 ### Setup NFS exports
 ```
