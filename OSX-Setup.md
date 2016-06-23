@@ -22,7 +22,13 @@ vagrant plugin install vagrant-vbguest
 #### Setup the configuration
 ```
 vim Vagrant
-  # private network so we can ssh in
+  # box
+  config.vm.box = "ubuntu/xenial64"
+
+  # hostname
+  config.vm.hostname = "chris-ultron"
+
+  # ip
   config.vm.network "private_network", ip: "192.168.33.10"
   
   # shared folder
