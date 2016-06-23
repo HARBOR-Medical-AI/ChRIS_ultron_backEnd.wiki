@@ -37,12 +37,18 @@ sudo visudo
   %admin ALL=(root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
 ```
 
-6- Start vagrant
+6- Map chris-ultron IP to hostname (for convenience)
+```
+vim /private/etc/hosts
+  192.168.33.10   chris-ultron
+```
+
+7- Start vagrant
 ```
 vagrant up
 ```
 
-7- Test the setup
+8- Test the setup
 ```
 vagrant ssh
 cd ~/chris-ultron-backend/chris_backend
