@@ -3,23 +3,23 @@
 
 **Make sure you are running Vagrant >= 1.8.4 [(direct link)](https://www.vagrantup.com/downloads.html)**
 
-### Create the working directory
+#### Create the working directory
 ```
 mkdir -p ~/work/vagrant/chris-ultron
 cd ~/work/vagrant/chris-ultron
 ```
 
-### Init the vagrant box with ubuntu 16.04 - Xenial
+#### Init the vagrant box with ubuntu 16.04 - Xenial
 ```
 vagrant init ubuntu/xenial64
 ```
 
-### Install Virtual box guest additions to share folders
+#### Install Virtual box guest additions to share folders
 ```
 vagrant plugin install vagrant-vbguest
 ```
 
-### Setup the configuration
+#### Setup the configuration
 ```
 vim Vagrant
   # private network so we can ssh in
@@ -29,8 +29,8 @@ vim Vagrant
   config.vm.synced_folder "/Users/nico/work/gitroot/chris-ultron-backend", "/home/ubuntu/chris-ultron-backend", type: "nfs"
 ```
 
-### Start vagrant
+#### Start vagrant
 vagrant up
 
-### shh in
+#### shh in
 vagrant ssh
