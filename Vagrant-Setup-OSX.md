@@ -1,7 +1,7 @@
 
 **OSX 10.11.6**
 
-**IMPORTANT: Make sure you are running Vagrant >= 1.8.4 [(direct link)](https://www.vagrantup.com/downloads.html)**
+**Vagrant >= 1.8.4 is REQUIRED [(direct link)](https://www.vagrantup.com/downloads.html)**
 
 1- Get chris-ultron-backend (optional)
 ```
@@ -17,7 +17,7 @@ mkdir -p ~/work/vagrant/chris-ultron
 
 Get the configuration scripts from the `chris-ultron-backend` source.
 
-**IMPORTANT: sure to adjust the shared folder to your setup in Vagrantfile**
+**Adjust the shared folder to your setup in Vagrantfile**
 ```
 cd ~/work/vagrant/chris-ultron
 cp -rv ~/work/gitroot/chris-ultron-backend/utils/vagrant/* .
