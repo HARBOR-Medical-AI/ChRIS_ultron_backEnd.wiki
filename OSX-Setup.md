@@ -14,20 +14,20 @@ cd ~/work/vagrant/chris-ultron
 vagrant init ubuntu/xenial64
 ```
 
+### Install Virtual box guest additions to share folders
+```
+vagrant plugin install vagrant-vbguest
+```
+
 ### Setup the configuration
 ```
 vim Vagrant
   # private network so we can ssh in
   config.vm.network "private_network", ip: "192.168.33.10"
-
   
-  
+  # shared folder
+  config.vm.synced_folder "/Users/nico/work/gitroot/chris-ultron-backend", "/home/ubuntu/chris-ultron-backend", type: "nfs"
 ```
-
-### port forwarding
-
-### Shared folders (still needed?)
-vagrant plugin install vagrant-vbguest
 
 ### Start vagrant
 vagrant up
