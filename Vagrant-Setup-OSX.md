@@ -51,6 +51,7 @@ vagrant up
 8- Test the setup
 ```
 vagrant ssh
+workon chris-ultron
 cd ~/chris-ultron-backend/chris_backend
 python migrate test
 ```
