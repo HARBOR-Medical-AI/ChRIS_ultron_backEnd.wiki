@@ -28,6 +28,12 @@ sudo visudo
   %admin ALL=(root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
 ```
 
+### Setup automatic hostname lookup
+```
+vim /private/etc/hosts
+  192.168.33.10   chris-ultron
+```
+
 #### Setup the configuration
 ```
 vim Vagrant
