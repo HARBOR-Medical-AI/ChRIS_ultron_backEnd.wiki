@@ -16,6 +16,8 @@ mkdir -p ~/work/vagrant/chris-ultron
 ```
 
 Get the configuration scripts from the `chris-ultron-backend` source.
+
+*** Make sure to adjust the shared folder to your setup in Vagrantfile***
 ```
 cd ~/work/vagrant/chris-ultron
 cp -rv ~/work/gitroot/chris-ultron-backend/utils/vagrant/* .
