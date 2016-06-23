@@ -26,7 +26,7 @@ vim Vagrant
 
 ### port forwarding
 
-### Shared folders
+### Shared folders (still needed?)
 vagrant plugin install vagrant-vbguest
 
 ### Start vagrant
