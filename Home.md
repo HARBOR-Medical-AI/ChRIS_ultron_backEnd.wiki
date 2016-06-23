@@ -1,3 +1,3 @@
 Welcome to the ChRIS_ultron_backEnd wiki!
 
-[API](https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/api)
+[Vagrant Setup on OSX](https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Vagrant-Setup-OSX)
