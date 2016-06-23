@@ -38,11 +38,9 @@ sudo visudo
 #### Start vagrant
 vagrant up
 
-#### Shh in
-vagrant ssh
-
 #### Test the setup
 ```
+vagrant ssh
 cd ~/chris-ultron-backend/chris_backend
 python migrate test
 ```
