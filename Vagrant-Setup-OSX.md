@@ -15,7 +15,7 @@ git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git chris-ultron-backen
 mkdir -p ~/work/vagrant/chris-ultron
 ```
 
-Get the configuration scripts from the `chris-ultron-backend` source.
+3- Get the configuration scripts from the `chris-ultron-backend` source.
 
 **Adjust the shared folder to your setup in Vagrantfile**
 ```
@@ -23,12 +23,12 @@ cd ~/work/vagrant/chris-ultron
 cp -rv ~/work/gitroot/chris-ultron-backend/utils/vagrant/* .
 ```
 
-3- Install Virtual box guest additions to share folders
+4- Install Virtual box guest additions to share folders
 ```
 vagrant plugin install vagrant-vbguest
 ```
 
-4- Add vagrant sudo commands
+5- Add vagrant sudo commands
 ```
 sudo visudo
   Cmnd_Alias VAGRANT_EXPORTS_ADD = /usr/bin/tee -a /etc/exports
@@ -37,12 +37,12 @@ sudo visudo
   %admin ALL=(root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
 ```
 
-5- Start vagrant
+6- Start vagrant
 ```
 vagrant up
 ```
 
-6- Test the setup
+7- Test the setup
 ```
 vagrant ssh
 cd ~/chris-ultron-backend/chris_backend
