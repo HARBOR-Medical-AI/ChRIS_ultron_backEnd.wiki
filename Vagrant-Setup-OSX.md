@@ -3,15 +3,22 @@
 
 **Make sure you are running Vagrant >= 1.8.4 [(direct link)](https://www.vagrantup.com/downloads.html)**
 
-#### Create the working directory
+#### Get chris-ultron-backend (optional)
 ```
-mkdir -p ~/work/vagrant/chris-ultron
-cd ~/work/vagrant/chris-ultron
+mkdir -p ~/work/gitroot
+cd ~/work/gitroot
+git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git chris-ultron-backend
 ```
 
-#### Init the vagrant box with ubuntu 16.04 - Xenial
+#### Create the vagrant working directory
 ```
-vagrant init ubuntu/xenial64
+mkdir -p ~/work/vagrant/chris-ultron
+```
+
+Get the configuration scripts from the `chris-ultron-backend` source.
+```
+cd ~/work/vagrant/chris-ultron
+cp -rv ~/work/gitroot/chris-ultron-backend/utils/vagrant/* .
 ```
 
 #### Install Virtual box guest additions to share folders
@@ -26,28 +33,6 @@ sudo visudo
   Cmnd_Alias VAGRANT_NFSD = /sbin/nfsd restart
   Cmnd_Alias VAGRANT_EXPORTS_REMOVE = /usr/bin/sed -E -e /*/ d -ibak /etc/exports
   %admin ALL=(root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
-```
-
-### Setup automatic hostname lookup
-```
-vim /private/etc/hosts
-  192.168.33.10   chris-ultron
-```
-
-#### Setup the configuration
-```
-vim Vagrant
-  # box
-  config.vm.box = "ubuntu/xenial64"
-
-  # hostname
-  config.vm.hostname = "chris-ultron"
-
-  # ip
-  config.vm.network "private_network", ip: "192.168.33.10"
-  
-  # shared folder
-  config.vm.synced_folder "/Users/nico/work/gitroot/chris-ultron-backend", "/home/ubuntu/chris-ultron-backend", type: "nfs"
 ```
 
 #### Start vagrant
