@@ -1,5 +1,5 @@
 
-**OSX 10.11.6**
+**Tested on OSX 10.11.6 with Vagrant 1.8.4**
 
 **Vagrant >= 1.8.4 is REQUIRED [(direct link)](https://www.vagrantup.com/downloads.html)**
 
