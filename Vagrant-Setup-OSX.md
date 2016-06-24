@@ -23,17 +23,22 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 <host>$ cp -rv ~/work/gitroot/chris-ultron-backend/utils/vagrant/* .
 ```
 
-4- Install Virtual box guest additions to share folders
+4- Install the vagrant box
+```
+vagrant box add ubuntu/xenial64
+```
+
+5- Install Virtual box guest additions to share folders
 ```
 <host>$ vagrant plugin install vagrant-vbguest
 ```
 
-5- Start vagrant
+6- Start vagrant
 ```
 <host>$ vagrant up
 ```
 
-6- Test the setup
+7- Test the setup
 ```
 <host>$ vagrant ssh
 <guest>$ workon chris-ultron
@@ -41,7 +46,7 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 <guest>$ python migrate test
 ```
 
-7- Extra configuration for NFS setup
+8- Extra configuration for NFS setup
 * Edit the Vagrant file to uncomment the relevant lines
 * Add vagrant sudo commands
 ```
