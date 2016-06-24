@@ -56,3 +56,8 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 <host>$ vim /private/etc/hosts
   192.168.33.10   chris-ultron
 ```
+
+/etc/hosts
+0.0.0.0 localhost
+
+python manage.py runserver localhost:8000
