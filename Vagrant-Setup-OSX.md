@@ -28,7 +28,22 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 <host>$ vagrant plugin install vagrant-vbguest
 ```
 
-5- Add vagrant sudo commands
+5- Start vagrant
+```
+<host>$ vagrant up
+```
+
+6- Test the setup
+```
+<host>$ vagrant ssh
+<guest>$ workon chris-ultron
+<guest>$ cd ~/chris-ultron-backend/chris_backend
+<guest>$ python migrate test
+```
+
+7- Extra configuration for NFS setup
+* Edit the Vagrant file to uncomment the relevant lines
+* Add vagrant sudo commands
 ```
 <host>$ sudo visudo
   Cmnd_Alias VAGRANT_EXPORTS_ADD = /usr/bin/tee -a /etc/exports
@@ -36,22 +51,8 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
   Cmnd_Alias VAGRANT_EXPORTS_REMOVE = /usr/bin/sed -E -e /*/ d -ibak /etc/exports
   %admin ALL=(root) NOPASSWD: VAGRANT_EXPORTS_ADD, VAGRANT_NFSD, VAGRANT_EXPORTS_REMOVE
 ```
-
-6- Map chris-ultron IP to hostname (for convenience)
+* Map chris-ultron IP to hostname (for convenience)
 ```
 <host>$ vim /private/etc/hosts
   192.168.33.10   chris-ultron
-```
-
-7- Start vagrant
-```
-<host>$ vagrant up
-```
-
-8- Test the setup
-```
-<host>$ vagrant ssh
-<guest>$ workon chris-ultron
-<guest>$ cd ~/chris-ultron-backend/chris_backend
-<guest>$ python migrate test
 ```
