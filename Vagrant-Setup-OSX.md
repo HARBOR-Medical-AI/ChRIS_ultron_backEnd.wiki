@@ -25,7 +25,7 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 
 4- Install the vagrant box
 ```
-vagrant box add ubuntu/xenial64
+<host>$ vagrant box add ubuntu/xenial64
 ```
 
 5- Install Virtual box guest additions to share folders
