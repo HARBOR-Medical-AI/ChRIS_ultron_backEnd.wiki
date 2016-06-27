@@ -50,8 +50,10 @@ It takes a while to install PIP...
 <guest>(chris-ultron)$ python manage.py test
 ```
 
-9- Create a test user
+9- Create a chris user and test user
 ```
+<guest>(chris-ultron)$ python manage.py createsuperuser --username chris --email chris@chris.ultron
+password: Chris1234
 <guest>(chris-ultron)$ python manage.py createsuperuser --username ubuntu --email user@chris.ultron
 password: chrisultron
 ```
@@ -62,14 +64,14 @@ password: chrisultron
 <guest>(chris-ultron)$ python manage.py runserver 0.0.0.0:8000
 ```
 
-11- Create a Feed
+11- Create a Plugin
 ```
 <host>$ brew install httpie
-<host>$ http -a ubuntu:chrisultron POST http://127.0.0.1:8001/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
+<host>$ http -a chris:Chris1234 POST http://127.0.0.1:8001/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}, {"name":"type","value":"fs"}]}'
 ```
 12- Retrieve the Feed collection.
 ```
-<host>$ http -a ubuntu:chrisultron  http://127.0.0.1:8001/api/v1/
+<host>$ http -a ubuntu:chrisultron  http://127.0.0.1:8001/api/v1/plugins
 ```
 
 13- (Optional) Extra configuration for NFS setup
