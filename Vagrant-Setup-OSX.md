@@ -72,7 +72,7 @@ password: chrisultron
 <host>$ http -a ubuntu:chrisultron  http://127.0.0.1:8000/api/v1/
 ```
 
-8- Extra configuration for NFS setup
+13- (Optional) Extra configuration for NFS setup
 * Edit the Vagrant file to uncomment the relevant lines
 * Add vagrant sudo commands
 ```
@@ -87,9 +87,3 @@ password: chrisultron
 <host>$ vim /private/etc/hosts
   192.168.33.10   chris-ultron
 ```
-
-/etc/hosts
-0.0.0.0 localhost
-
-python manage.py runserver localhost:8000
-0.0.0.0:8000
