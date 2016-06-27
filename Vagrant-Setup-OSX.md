@@ -63,7 +63,7 @@ It takes a while to install PIP...
 
 11- Create a Feed
 ```
-http -a <test-user>:<test-user-password> POST http://127.0.0.1:8000/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
+http -a username:password POST http://127.0.0.1:8000/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
 ```
 12- Retrieve the Feed collection.
 ```
