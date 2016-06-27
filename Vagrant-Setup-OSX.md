@@ -50,21 +50,20 @@ It takes a while to install PIP...
 <guest>(chris-ultron)$ python manage.py test
 ```
 
-9- Start the Django server
+9- Create a test user
+```
+<guest>(chris-ultron)$ python manage.py createsuperuser
+```
+
+10- Start the Django server
 ```
 <guest>(chris-ultron)$ python manage.py migrate
 <guest>(chris-ultron)$ python manage.py runserver 0.0.0.0:8000
 ```
 
-10- Create a test user
-```
-
-```
-
 11- Create a Feed
 ```
-http -a jbernal:Jlb-password POST http://127.0.0.1:8000/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"pacspull"}, {"name":"type","value":"fs"}]}'
-http -a jbernal:Jlb-password POST http://127.0.0.1:8000/api/v1/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
+http -a <test-user>:<test-user-password> POST http://127.0.0.1:8000/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
 ```
 12- Retrieve the Feed collection.
 ```
