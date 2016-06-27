@@ -52,7 +52,7 @@ It takes a while to install PIP...
 
 9- Create a test user
 ```
-<guest>(chris-ultron)$ python manage.py createsuperuser
+<guest>(chris-ultron)$ python manage.py createsuperuser --username username --email user@chris.ultron
 ```
 
 10- Start the Django server
