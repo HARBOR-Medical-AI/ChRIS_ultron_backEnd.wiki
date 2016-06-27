@@ -46,9 +46,8 @@ It takes a while to install PIP...
 8- Test the setup
 ```
 <host>$ vagrant ssh
-<guest>$ workon chris-ultron
-<guest>$ cd ~/chris-ultron-backend/chris_backend
-<guest>$ python manage.py test
+<guest>(chris-ultron)$ cd ~/chris-ultron-backend/chris_backend
+<guest>(chris-ultron)$ python manage.py test
 ```
 
 9- Start the Django server
