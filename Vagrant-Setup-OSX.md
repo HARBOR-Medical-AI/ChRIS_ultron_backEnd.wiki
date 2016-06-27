@@ -52,8 +52,8 @@ It takes a while to install PIP...
 
 9- Create a test user
 ```
-<guest>(chris-ultron)$ python manage.py createsuperuser --username username --email user@chris.ultron
-password: password1234
+<guest>(chris-ultron)$ python manage.py createsuperuser --username ubuntu --email user@chris.ultron
+password: chrisultron
 ```
 
 10- Start the Django server
@@ -65,11 +65,11 @@ password: password1234
 11- Create a Feed
 ```
 <host>$ brew install httpie
-<host>$ http -a username:password1234 POST http://127.0.0.1:8001/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
+<host>$ http -a ubuntu:chrisultron POST http://127.0.0.1:8001/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}]}'
 ```
 12- Retrieve the Feed collection.
 ```
-http -a jbernal:Jlb-password  http://127.0.0.1:8000/api/v1/
+<host>$ http -a ubuntu:chrisultron  http://127.0.0.1:8000/api/v1/
 ```
 
 8- Extra configuration for NFS setup
