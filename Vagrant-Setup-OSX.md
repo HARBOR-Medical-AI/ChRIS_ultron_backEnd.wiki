@@ -52,7 +52,8 @@ It takes a while to install PIP...
 
 9- Start the Django server
 ```
-
+<guest>(chris-ultron)$ python manage.py migrate
+<guest>(chris-ultron)$ python manage.py runserver 0.0.0.0:8000
 ```
 
 10- Create a test user
