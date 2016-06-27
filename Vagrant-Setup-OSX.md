@@ -43,7 +43,7 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 <host>$ vagrant ssh
 <guest>$ workon chris-ultron
 <guest>$ cd ~/chris-ultron-backend/chris_backend
-<guest>$ python migrate test
+<guest>$ python manage.py test
 ```
 
 8- Extra configuration for NFS setup
