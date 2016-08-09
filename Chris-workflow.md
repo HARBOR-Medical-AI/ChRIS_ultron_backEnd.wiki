@@ -30,6 +30,7 @@ python manage.py runserver
 * In another terminal Get the "home page" url:
 ````
 http -a bob:bob-pass http://127.0.0.1:8000/api/v1/
+
 HTTP/1.0 200 OK
 Allow: GET, HEAD, OPTIONS
 Content-Type: application/vnd.collection+json
@@ -56,6 +57,7 @@ X-Frame-Options: SAMEORIGIN
 * Get the plugin list:
 ````
 http -a bob:bob-pass http://127.0.0.1:8000/api/v1/plugins/
+
 HTTP/1.0 200 OK
 Allow: GET, HEAD, OPTIONS
 Content-Type: application/vnd.collection+json
@@ -134,16 +136,95 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-Which will result in 
+* Get the specific 'fs' plugin instances list:
+````
+http -a bob:bob-pass http://127.0.0.1:8000/api/v1/plugins/6/instances/
 
-```
-fdsfsa
+HTTP/1.0 200 OK
+Allow: GET, POST, HEAD, OPTIONS
+Content-Type: application/vnd.collection+json
+Date: Tue, 09 Aug 2016 20:27:29 GMT
+Server: WSGIServer/0.2 CPython/3.5.1+
+Vary: Accept, Cookie
+X-Frame-Options: SAMEORIGIN
 
-fdsaf
-dsafsa
-```
+{
+    "collection": {
+        "href": "http://127.0.0.1:8000/api/v1/plugins/6/instances/",
+        "items": [],
+        "links": [
+            {
+                "href": "http://127.0.0.1:8000/api/v1/plugins/6/",
+                "rel": "plugin"
+            }
+        ],
+        "template": {
+            "data": [
+                {
+                    "name": "previous",
+                    "value": ""
+                },
+                {
+                    "name": "dir",
+                    "value": ""
+                }
+            ]
+        },
+        "version": "1.0"
+    }
+}
+````
 
-Now, note that the "links" field ocn
+* Perform a POST request with the provided template:
+````
+http -a bob:bob-pass POST http://127.0.0.1:8000/api/v1/plugins/6/instances/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
+
+HTTP/1.0 201 Created
+Allow: GET, POST, HEAD, OPTIONS
+Content-Type: application/vnd.collection+json
+Date: Tue, 09 Aug 2016 20:33:09 GMT
+Location: http://127.0.0.1:8000/api/v1/plugins/instances/37/
+Server: WSGIServer/0.2 CPython/3.5.1+
+Vary: Accept, Cookie
+X-Frame-Options: SAMEORIGIN
+
+{
+    "collection": {
+        "href": "http://127.0.0.1:8000/api/v1/plugins/6/instances/",
+        "items": [
+            {
+                "data": [
+                    {
+                        "name": "plugin_name",
+                        "value": "simplefsapp"
+                    },
+                    {
+                        "name": "owner",
+                        "value": "bob"
+                    }
+                ],
+                "href": "http://127.0.0.1:8000/api/v1/plugins/instances/37/",
+                "links": [
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/20/",
+                        "rel": "feed"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/6/",
+                        "rel": "plugin"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/string-parameter/36/",
+                        "rel": "string_param"
+                    }
+                ]
+            }
+        ],
+        "links": [],
+        "version": "1.0"
+    }
+}
+````
 
 #Server-side workflow
 
