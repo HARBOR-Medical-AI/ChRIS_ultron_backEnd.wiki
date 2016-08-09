@@ -44,4 +44,6 @@ In order to run a plugin app with specific arguments a client agent can follow t
 ````
 1. GET /api/v1/ 
 2. GET "url with rel=plugins within the links list of the previous response" Eg.: GET /api/v1/plugins/
+3. Look for the desired plugin in the items collection of the previous response and then GET "url with rel=instances" Eg.: GET /api/v1/plugins/1/instances/
+4. Fill out the template object of the previous response and then do a POST request to the same url. Eg.: POST /api/v1/plugins/1/instances/ template:={data...}
 ````
