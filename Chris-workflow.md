@@ -43,5 +43,5 @@ In order to run a plugin app with specific arguments a client agent can follow t
 
 ````
 1. GET /api/v1/ 
-2. GET /api/v1/plugins/ -->
+2. GET "url with rel=plugins within the links list of the previous response" Eg.: GET /api/v1/plugins/
 ````
