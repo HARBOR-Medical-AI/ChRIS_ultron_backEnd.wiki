@@ -73,10 +73,6 @@ X-Frame-Options: SAMEORIGIN
             {
                 "data": [
                     {
-                        "name": "id",
-                        "value": 7
-                    },
-                    {
                         "name": "name",
                         "value": "simpledsapp"
                     },
@@ -99,10 +95,6 @@ X-Frame-Options: SAMEORIGIN
             },
             {
                 "data": [
-                    {
-                        "name": "id",
-                        "value": 6
-                    },
                     {
                         "name": "name",
                         "value": "simplefsapp"
@@ -194,6 +186,10 @@ X-Frame-Options: SAMEORIGIN
         "items": [
             {
                 "data": [
+                    {
+                        "name": "id",
+                        "value": 37
+                    },
                     {
                         "name": "plugin_name",
                         "value": "simplefsapp"
