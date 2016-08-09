@@ -13,5 +13,5 @@ The Python module must define a single class that inherits from <tt>ChrisApp</tt
 The first method can be overridden to define the arguments expected by the Chris plugin app. This can be done by calling the <tt>add_parameter</tt> method to individually define each single argument. add_parameter accepts the same arguments as the [add_argument](https://docs.python.org/3/library/argparse.html#the-add-argument-method) method of the <tt>ArgumentParser</tt> class defined in the Python's standard [argparse] (https://docs.python.org/3/library/argparse.html#module-argparse) module.
 
 The second method can be overriden to define any computing task. The options argument is an object containing the arguments passed to the plugin app as attributes plus two additional attributes:
-* <tt>options.inputdir</tt> , directory containing the input data (only available for plugin apps of type 'ds')
-* <tt>options.outputdir</tt> , directory where the output data must be written
+* <tt>options.inputdir</tt> , directory containing the input data files (only available for plugin apps of type 'ds')
+* <tt>options.outputdir</tt> , directory where the app's output data files must be written
