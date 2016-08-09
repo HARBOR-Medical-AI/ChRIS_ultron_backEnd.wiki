@@ -13,6 +13,32 @@ In order to run a plugin app with specific arguments a client agent can follow t
 4. Fill out the template object of the previous response and then do a POST request to the same url. Eg.: POST /api/v1/plugins/1/instances/ template:={data...}
 ````
 
+## Example
+
+Let's assume you have a completely new session. The following "conversation" shows how to interact with a workflow consisting of a "FS" and "DS" plugin:
+
+### First start the server....
+
+```
+fdsdfsdfdsa
+```
+
+### Now get the FS plugin list:
+
+```
+http fdskaljflsadjfklsafjlsa
+```
+
+Which will result in 
+
+```
+fdsfsa
+
+fdsaf
+dsafsa
+```
+
+Now, note that the "links" field ocn
 
 #Server-side workflow
 
