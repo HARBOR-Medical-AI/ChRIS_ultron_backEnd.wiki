@@ -9,3 +9,5 @@ It registers the plugin app with the REST system.
  http://127.0.0.1:8000/api/v1/
 
 then navigate from there
+
+POST request is to the list of plugin instances
