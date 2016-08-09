@@ -1,6 +1,6 @@
 ##Developing a Chris plugin app
 
-Chris plugin apps are Python packages that contain a module with the same name as the package. The module can be run from the command-line with a series of previously defined arguments to perform any predefined computing task. Internally plugin apps are added to the Chris Django project under the services package in the plugins django app. So given a Chris plugin app called simplefsapp it is possible to import it anywhere in the Django project:
+Chris plugin apps are Python packages that contain a module with the same name as the package. The module can be run from the command-line with a series of previously defined arguments to perform any predefined computing task. Internally plugin apps are added to the Chris Django project under the <tt>services</tt> package in the <tt>plugins django app</tt>. So given a Chris plugin app called simplefsapp it is possible to import it anywhere in the Django project:
 
 ````
 from plugins.services.simplefsapp import simplefsapp
@@ -22,10 +22,9 @@ The second method can be overriden to define any computing task. The options arg
 
 ##Adding a new Chris plugin app 
 
-A new Chris plugin app can be added to the system by an administrator by first placing the corresponding python package in the appropriate subdirectory as explained above. The administrator can then register the plugin app with the system by running the plugin app manager which is a Python command-line utility also located under the services package in the plugins django app. Eg.:
+A new Chris plugin app can be added to the system by an administrator by first placing the corresponding python package in the appropriate subdirectory as explained above. The administrator can then register the plugin app with the system by running the plugin app manager which is a Python command-line utility also located under the <tt>services</tt> package in the <tt>plugins</tt> django app. Eg.:
 
+````
 python manager.py --add simplefsapp
-
 ````
 After this the REST system will be aware of the new plugin app and will be able to respond to related HTTP requests.
-````
