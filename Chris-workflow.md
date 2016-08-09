@@ -1,3 +1,21 @@
+#Client-side workflow
+
+##Working with the Chris REST API
+
+The Chris REST API uses the standard [Collection+JSON](http://amundsen.com/media-types/collection/) hypermedia type to exchange resource representations with clients. All the functionality provided by the API can be discovered by clients by doing GET requests to links ("href" elements) presented by the hypermedia documents returned by the web server, starting with the "home page" url. The "home page" relative url would be: <tt>/api/v1/</tt>
+
+In order to run a plugin app with specific arguments a client agent can follow the following workflow:
+
+````
+1. GET /api/v1/ 
+2. GET "url with rel=plugins within the links list of the previous response" Eg.: GET /api/v1/plugins/
+3. Look for the desired plugin in the items collection of the previous response and then GET "url with rel=instances" Eg.: GET /api/v1/plugins/1/instances/
+4. Fill out the template object of the previous response and then do a POST request to the same url. Eg.: POST /api/v1/plugins/1/instances/ template:={data...}
+````
+
+
+#Server-side workflow
+
 ##Developing a Chris plugin app
 
 Chris plugin apps are Python packages that contain a module with the same name as the package. The module can be run from the command-line with a series of previously defined arguments to perform any predefined computing task. Internally plugin apps are added to the Chris Django project under the <tt>services</tt> package in the <tt>plugins django app</tt>. So given a Chris plugin app called simplefsapp it is possible to import it anywhere in the Django project:
@@ -33,17 +51,4 @@ To remove the plugin app the administrator can run:
 
 ````
 python manager.py --remove simplefsapp
-````
-
-##Working with the Chris REST API
-
-The Chris REST API uses the standard [Collection+JSON](http://amundsen.com/media-types/collection/) hypermedia type to exchange resource representations with clients. All the functionality provided by the API can be discovered by clients by doing GET requests to links ("href" elements) presented by the hypermedia documents returned by the web server, starting with the "home page" url. The "home page" relative url would be: <tt>/api/v1/</tt>
-
-In order to run a plugin app with specific arguments a client agent can follow the following workflow:
-
-````
-1. GET /api/v1/ 
-2. GET "url with rel=plugins within the links list of the previous response" Eg.: GET /api/v1/plugins/
-3. Look for the desired plugin in the items collection of the previous response and then GET "url with rel=instances" Eg.: GET /api/v1/plugins/1/instances/
-4. Fill out the template object of the previous response and then do a POST request to the same url. Eg.: POST /api/v1/plugins/1/instances/ template:={data...}
 ````
