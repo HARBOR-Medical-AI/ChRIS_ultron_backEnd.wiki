@@ -34,3 +34,7 @@ To remove the plugin app the administrator can run:
 ````
 python manager.py --remove simplefsapp
 ````
+
+##Working the Chris REST API
+
+The Chris REST API uses the standard [Collection+JSON](http://amundsen.com/media-types/collection/) hypermedia type to exchange resource representations with clients. All the functionality provided by the API can be discovered by clients by doing GET requests to links ("href" elements) presented by the hypermedia documents returned by the web server starting with the "home page" url. If you are using Django's developing server then the url would be something like this:  <tt>http://127.0.0.1:8000/api/v1/</tt>
