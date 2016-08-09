@@ -15,19 +15,124 @@ In order to run a plugin app with specific arguments a client agent can follow t
 
 ## Example
 
-Let's assume you have a completely new session. The following "conversation" shows how to interact with a workflow consisting of a "FS" and "DS" plugin:
+Let's assume you are using default Django's development server and [httpie](https://github.com/jkbrzt/httpie) client. The following "conversation" shows how to interact with a workflow consisting of a "FS" and "DS" plugin:
 
-### First start the server....
+* First create a system user to be able to do authenticated requests:
+````
+python manage.py createsuperuser
+````
 
-```
-fdsdfsdfdsa
-```
+* Start the Django development server:
+````
+python manage.py runserver
+````
 
-### Now get the FS plugin list:
+* In another terminal Get the "home page" url:
+````
+http -a bob:bob-pass http://127.0.0.1:8000/api/v1/
+HTTP/1.0 200 OK
+Allow: GET, HEAD, OPTIONS
+Content-Type: application/vnd.collection+json
+Date: Tue, 09 Aug 2016 20:22:04 GMT
+Server: WSGIServer/0.2 CPython/3.5.1+
+Vary: Accept, Cookie
+X-Frame-Options: SAMEORIGIN
 
-```
-http fdskaljflsadjfklsafjlsa
-```
+{
+    "collection": {
+        "href": "http://127.0.0.1:8000/api/v1/",
+        "items": [],
+        "links": [
+            {
+                "href": "http://127.0.0.1:8000/api/v1/plugins/",
+                "rel": "plugins"
+            }
+        ],
+        "version": "1.0"
+    }
+}
+````
+
+* Get the plugin list:
+````
+http -a bob:bob-pass http://127.0.0.1:8000/api/v1/plugins/
+HTTP/1.0 200 OK
+Allow: GET, HEAD, OPTIONS
+Content-Type: application/vnd.collection+json
+Date: Tue, 09 Aug 2016 20:23:18 GMT
+Server: WSGIServer/0.2 CPython/3.5.1+
+Vary: Accept, Cookie
+X-Frame-Options: SAMEORIGIN
+
+{
+    "collection": {
+        "href": "http://127.0.0.1:8000/api/v1/plugins/",
+        "items": [
+            {
+                "data": [
+                    {
+                        "name": "id",
+                        "value": 7
+                    },
+                    {
+                        "name": "name",
+                        "value": "simpledsapp"
+                    },
+                    {
+                        "name": "type",
+                        "value": "ds"
+                    }
+                ],
+                "href": "http://127.0.0.1:8000/api/v1/plugins/7/",
+                "links": [
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/7/parameters/",
+                        "rel": "parameters"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/7/instances/",
+                        "rel": "instances"
+                    }
+                ]
+            },
+            {
+                "data": [
+                    {
+                        "name": "id",
+                        "value": 6
+                    },
+                    {
+                        "name": "name",
+                        "value": "simplefsapp"
+                    },
+                    {
+                        "name": "type",
+                        "value": "fs"
+                    }
+                ],
+                "href": "http://127.0.0.1:8000/api/v1/plugins/6/",
+                "links": [
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/6/parameters/",
+                        "rel": "parameters"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/6/instances/",
+                        "rel": "instances"
+                    }
+                ]
+            }
+        ],
+        "links": [
+            {
+                "href": "http://127.0.0.1:8000/api/v1/",
+                "rel": "feeds"
+            }
+        ],
+        "version": "1.0"
+    }
+}
+````
 
 Which will result in 
 
