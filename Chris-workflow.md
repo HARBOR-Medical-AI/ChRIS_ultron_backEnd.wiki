@@ -17,7 +17,7 @@ In order to run a plugin app with specific arguments a client agent can follow t
 
 Let's assume you are using default Django's development server and [httpie](https://github.com/jkbrzt/httpie) client. The following "conversation" shows how to interact with a workflow consisting of a "FS" and "DS" plugin:
 
-* First create a system user to be able to do authenticated requests:
+* First create a system user to be able to do authenticated requests. We are going to create user "bob" with password "bob-pass":
 ````
 python manage.py createsuperuser
 ````
