@@ -169,7 +169,7 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-* Perform a POST request to the previous url with a data payload consisting of the template in the previous response filled out (plugins of type "fs" don't need a value for the "previous" property):
+* Perform a POST request to the previous url with a data payload consisting of the template in the previous response filled out (plugins of type "fs" will ignore a value for the "previous" property if provided):
 ````
 http -a bob:bob-pass POST http://127.0.0.1:8000/api/v1/plugins/6/instances/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
 
