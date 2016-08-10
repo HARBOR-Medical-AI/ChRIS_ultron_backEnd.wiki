@@ -54,7 +54,7 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-* Get the plugin list:
+* Get the plugin list using the link relation "plugins" in the previous response:
 ````
 http -a bob:bob-pass http://127.0.0.1:8000/api/v1/plugins/
 
@@ -128,7 +128,7 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-* Get the specific 'fs' plugin instances list:
+* Get the specific 'fs' plugin's instances list using the link relation "instances" in the previous response:
 ````
 http -a bob:bob-pass http://127.0.0.1:8000/api/v1/plugins/6/instances/
 
@@ -167,7 +167,7 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-* Perform a POST request to the previous list url with the provided template:
+* Perform a POST request to the previous url with a data payload consisting of the template in the previous response filled out:
 ````
 http -a bob:bob-pass POST http://127.0.0.1:8000/api/v1/plugins/6/instances/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
 
