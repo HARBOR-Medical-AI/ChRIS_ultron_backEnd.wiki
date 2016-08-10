@@ -8,14 +8,16 @@ In order to run a plugin app with specific arguments a client agent can follow t
 
 ````
 1. GET /api/v1/ 
-2. GET "url with rel=plugins within the links list of the previous response" Eg.: GET /api/v1/plugins/
-3. Look for the desired plugin in the items collection of the previous response and then GET "url with rel=instances" Eg.: GET /api/v1/plugins/1/instances/
+2. GET url with link relation "plugins" in the previous response. Eg.: GET /api/v1/plugins/
+3. Look for the desired plugin in the items collection of the previous response and then GET url with link relation "instances" in the previous response. Eg.: GET /api/v1/plugins/1/instances/
 4. Fill out the template object of the previous response and then do a POST request to the same url. Eg.: POST /api/v1/plugins/1/instances/ template:={data...}
 ````
 
+There are two types of plugin apps: "fs" and "ds". The former is given to plugin apps that when run will create a new data feed. They don't require a value for the "previous" property of the template object as they are the first app run in a pipeline of plugin apps. In opposition plugin apps of type "ds" require the previous application of another plugin app and act on the outputs of that app. They do require the id of the previously run plugin app as the value for the "previous" property of the template object. 
+
 ## Example
 
-Let's assume you are using default Django's development server and [httpie](https://github.com/jkbrzt/httpie) client. The following "conversation" shows how to interact with a workflow consisting of a "FS" and "DS" plugin:
+Let's assume you are using default Django's development server and [httpie](https://github.com/jkbrzt/httpie) client. The following "conversation" shows how to interact with a workflow consisting of a "fs" and "ds" plugin:
 
 * First create a system user to be able to do authenticated requests. We are going to create user "bob" with password "bob-pass":
 ````
