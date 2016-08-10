@@ -2,7 +2,7 @@
 
 ##Working with the Chris REST API
 
-The Chris REST API uses the standard [Collection+JSON](http://amundsen.com/media-types/collection/) hypermedia type to exchange resource representations with clients. All the functionality provided by the API can be discovered by clients by doing GET requests to links ("href" elements) presented by the hypermedia documents returned by the web server, starting with the "home page" url. The "home page" relative url would be: <tt>/api/v1/</tt>
+The Chris REST API uses the standard [Collection+JSON](http://amundsen.com/media-types/collection/) hypermedia type to exchange resource representations with clients. All the functionality provided by the API can be discovered by clients by doing GET requests to links ("href" elements) presented by the hypermedia documents returned by the web server, starting with the API's "home page". The "home page" relative url would be: <tt>/api/v1/</tt>
 
 In order to run a plugin app with specific arguments a client agent can follow the following workflow:
 
