@@ -167,7 +167,7 @@ X-Frame-Options: SAMEORIGIN
 }
 ````
 
-* Perform a POST request to the previous url with a data payload consisting of the template in the previous response filled out:
+* Perform a POST request to the previous url with a data payload consisting of the template in the previous response filled out (plugins of type "fs" don't need a value for the "previous" property):
 ````
 http -a bob:bob-pass POST http://127.0.0.1:8000/api/v1/plugins/6/instances/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
 
@@ -221,6 +221,62 @@ X-Frame-Options: SAMEORIGIN
     }
 }
 ````
+
+* Now the id (37) in the previous response can be used to fill out the value of the property "previous" of a template that could be used in a POST request to the list of instances of a "ds" plugin:
+````
+http -a bob:bob-pass POST http://127.0.0.1:8000/api/v1/plugins/7/instances/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"prefix","value":"myprefix"}, {"name":"previous","value":"37"}]}' 
+
+HTTP/1.0 201 Created
+Allow: GET, POST, HEAD, OPTIONS
+Content-Type: application/vnd.collection+json
+Date: Wed, 10 Aug 2016 18:23:40 GMT
+Location: http://127.0.0.1:8000/api/v1/plugins/instances/41/
+Server: WSGIServer/0.2 CPython/3.5.1+
+Vary: Accept, Cookie
+X-Frame-Options: SAMEORIGIN
+
+{
+    "collection": {
+        "href": "http://127.0.0.1:8000/api/v1/plugins/7/instances/",
+        "items": [
+            {
+                "data": [
+                    {
+                        "name": "id",
+                        "value": 38
+                    },
+                    {
+                        "name": "plugin_name",
+                        "value": "simpledsapp"
+                    },
+                    {
+                        "name": "owner",
+                        "value": "jbernal"
+                    }
+                ],
+                "href": "http://127.0.0.1:8000/api/v1/plugins/instances/38/",
+                "links": [
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/instances/37/",
+                        "rel": "previous"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/7/",
+                        "rel": "plugin"
+                    },
+                    {
+                        "href": "http://127.0.0.1:8000/api/v1/plugins/string-parameter/40/",
+                        "rel": "string_param"
+                    }
+                ]
+            }
+        ],
+        "links": [],
+        "version": "1.0"
+    }
+}
+````
+
 
 #Server-side workflow
 
