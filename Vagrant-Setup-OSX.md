@@ -43,14 +43,19 @@ Tested on **OSX 10.11.6** with **Vagrant 1.8.4**
 It takes a while to install PIP...
 ```
 
-8- Test the setup
+8- Setup the Django DB
 ```
 <host>$ vagrant ssh
 <guest>(chris-ultron)$ cd ~/chris-ultron-backend/chris_backend
+<guest>(chris-ultron)$ python manage.py migrate
+```
+
+9- Test the setup
+```
 <guest>(chris-ultron)$ python manage.py test
 ```
 
-9- Create a chris user and test user
+10- Create a chris user and test user
 ```
 <guest>(chris-ultron)$ python manage.py createsuperuser --username chris --email chris@chris.ultron
 password: Chris1234
@@ -58,23 +63,24 @@ password: Chris1234
 password: chrisultron
 ```
 
-10- Start the Django server
+11- Start the Django server
 ```
 <guest>(chris-ultron)$ python manage.py migrate
 <guest>(chris-ultron)$ python manage.py runserver 0.0.0.0:8000
 ```
 
-11- Create a Plugin
+12- Create a Plugin
 ```
 <host>$ brew install httpie
 <host>$ http -a chris:Chris1234 POST http://127.0.0.1:8001/api/v1/plugins/ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json template:='{"data":[{"name":"name","value":"Feed1"}, {"name":"plugin","value":1}, {"name":"type","value":"fs"}]}'
 ```
-12- Retrieve the Feed collection.
+
+13- Retrieve the Feed collection.
 ```
 <host>$ http -a ubuntu:chrisultron  http://127.0.0.1:8001/api/v1/plugins
 ```
 
-13- (Optional) Extra configuration for NFS setup
+14- (Optional) Extra configuration for NFS setup
 * Edit the Vagrant file to uncomment the relevant lines
 * Add vagrant sudo commands
 ```
