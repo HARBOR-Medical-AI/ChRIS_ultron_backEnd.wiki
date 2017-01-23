@@ -49,7 +49,7 @@
 * Start Orthanc:
 `~/work/orthancAndPluginsOSX.stable$ ./startOrthanc.command`
 
-Then go to: http://localhost:8042/app/explorer.html and add some DICOM data into the Orthanc instance.
+Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data into the Orthanc instance.
 
 ## Setup the DICOM listener
 
