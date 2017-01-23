@@ -1,4 +1,3 @@
-----------
 ```diff
 - <Important Note>
 - Requires the #plugin_pacsquery branch (pending issue to be fixed on #master)
@@ -125,7 +124,7 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 
 ## Using the plugins
 ```diff
-Use #plugin_pacsquery because one issue has to be resolved on #master.
+- Use #plugin_pacsquery because one issue has to be resolved on #master.
 ```
 
 Make sure the '/tmp/pacsquery' repo exists.
@@ -157,5 +156,5 @@ The Plugin will return when the required data has be retrieved: `ls /tmp/pacsret
 ```
 
 ```diff
-/tmp/pacsretrieve/ might be empty if timer is to short: increase it by increasing the wait time at: https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/plugin_pacsquery/chris_backend/plugins/services/pacsretrieve/pacsretrieve.py#L114-L134
+- /tmp/pacsretrieve/ might be empty if timer is to short: increase it by increasing the wait time at: https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/plugin_pacsquery/chris_backend/plugins/services/pacsretrieve/pacsretrieve.py#L114-L134
 ```
