@@ -106,7 +106,11 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 </plist>
 ```
 
+* Load Daemon: `sudo launchctl load -w org.babymri.chris-ultron.plist`
 
+(Unload: `sudo launchctl unload org.babymri.chris-ultron.plist`)
+
+* Test Daemon: `nc localhost 10401` (must hang)
 
 ## Using the plugins
 Right now using branch ... because one issue has to be resolved on the #master branch.
