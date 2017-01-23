@@ -1,6 +1,6 @@
 ## Setup the DICOM server
 * Install orthanc
-* Config http server:
+* Config HTTP server:
 ```
  51   // Enable the HTTP server. If this parameter is set to "false",
  52   // Orthanc acts as a pure DICOM server. The REST API and Orthanc
@@ -13,6 +13,7 @@
 ```
 * Config DICOM server:
 ```
+...
  76   // Enable the DICOM server. If this parameter is set to "false",
  77   // Orthanc acts as a pure REST server. It will not be possible to
  78   // receive files or to do query/retrieve through the DICOM protocol.
@@ -26,6 +27,7 @@
  86 
  87   // The DICOM port
  88   "DicomPort" : 4242,
+...
 ```
 * Config network topology:
 ```
