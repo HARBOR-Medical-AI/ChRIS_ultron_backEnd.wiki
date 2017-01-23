@@ -125,9 +125,10 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 ## Using the plugins
 ```diff
 - Use #plugin_pacsquery because one issue has to be resolved on #master.
+- Make sure the '/tmp/pacsquery' (or equivalent) repo exists.
+- Make sure the '/tmp/host/data' (or equivalent) repo exists.
+- Make sure the '/tmp/pacsretrieve' (or equivalent) repo exists.
 ```
-
-Make sure the '/tmp/pacsquery' repo exists.
 
 ### Pacs Query
 `
