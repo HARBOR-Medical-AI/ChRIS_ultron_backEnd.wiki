@@ -4,6 +4,9 @@
 - This tutorial is for OSX and might vary on other platforms.
 ```
 ----------
+## System Overview
+![Pacs Pull System Overview](https://docs.google.com/drawings/d/1AMAeeucestZaFkzbUH6sMyU6pYCHNzk3hKG1TGkmxFI/pub?w=960&h=720)
+
 ## Setup the DICOM server
 * Install orthanc: http://www.orthanc-server.com/
 * Update configuration: : `~/work/orthancAndPluginsOSX.stable$ vim configOSX.json`
