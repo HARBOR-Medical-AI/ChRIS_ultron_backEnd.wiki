@@ -124,4 +124,17 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 * Test Daemon: `nc localhost 10401` (must hang)
 
 ## Using the plugins
-Right now using branch ... because one issue has to be resolved on the #master branch.
+```diff
+Use #plugin_pacsquery because one issue has to be resolved on #master.
+```
+
+Make sure the '/tmp/pacsquery' repo exists.
+`
+ubuntu@chris-ultron:~/chris-ultron-backend/chris_backend/plugins/services$ python3 ./pacsquery/pacsquery.py "/tmp/pacsquery"`
+
+* Results: `cat /tmp/pacsquery/success.txt`
+```
+...
+List all the data available on the DICOM Server
+...
+```
