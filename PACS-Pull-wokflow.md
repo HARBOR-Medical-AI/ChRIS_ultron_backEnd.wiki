@@ -4,10 +4,10 @@
 - This tutorial is for OSX and might vary on other platforms.
 ```
 ----------
-## System Overview
+# System Overview
 ![Pacs Pull System Overview](https://docs.google.com/drawings/d/1AMAeeucestZaFkzbUH6sMyU6pYCHNzk3hKG1TGkmxFI/pub?w=960&h=720)
 
-## Setup the DICOM server
+# Setup the DCM SERVER
 * Install orthanc: http://www.orthanc-server.com/
 * Update configuration: : `~/work/orthancAndPluginsOSX.stable$ vim configOSX.json`
 * Config HTTP server:
@@ -70,7 +70,7 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 <empty response>
 ```
 
-## Setup the DICOM listener
+# Setup the STORAGE SERVER
 * Install DCMTK: `http://dicom.offis.de/dcmtk.php.en`
 * Install PyPx: `https://pypi.python.org/pypi/pypx`
 * Add service: `/$ vim /etc/services`
