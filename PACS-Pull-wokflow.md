@@ -60,7 +60,14 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 ## Setup the DICOM listener
 * Install DCMTK: `http://dicom.offis.de/dcmtk.php.en`
 * Install PyPx: `https://pypi.python.org/pypi/pypx`
-* Configure the DICOM listener: (OSX):
+* Add service: `/$ vim /etc/services`
+```
+13922 chris-ultron    10401/tcp   # chris ultron dicom listener
+13923 chris-ultron    10401/udp   # chris ultron dicom listener
+13924 #                           Nicolas Rannou <nicolas@eunate.ch>
+```
+* Configure the DAEMON: (OSX):
+
 
 
 ## Using the plugins
