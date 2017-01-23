@@ -1,5 +1,5 @@
 ## Setup the DICOM server
-* Install orthanc
+* Install orthanc: http://www.orthanc-server.com/
 * Config HTTP server:
 ```
  51   // Enable the HTTP server. If this parameter is set to "false",
@@ -44,6 +44,12 @@
 149      "chrisultronlistener" : [ "CHRIS-ULTRON-LIS", "localhost", 10401 ]
 ...
 ```
+## Start Orthanc instance and upload data through HTTP Server
+* Start Orthanc:
+`~/work/orthancAndPluginsOSX.stable$ ./startOrthanc.command`
+
+Then go to: http://localhost:8042/app/explorer.html and add some DICOM data into the Orthanc instance.
+
 ## Setup the DICOM listener
 
 ## Using the plugins
