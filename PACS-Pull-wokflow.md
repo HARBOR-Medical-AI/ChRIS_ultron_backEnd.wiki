@@ -125,7 +125,7 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 
 * Test Daemon: `nc localhost 10401` (must hang)
 
-## Using the plugins
+# Using the plugins from ULTRON SERVER
 ```diff
 - Use #plugin_pacsquery because one issue has to be resolved on #master.
 - Make sure the '/tmp/pacsquery' (or equivalent) repo exists.
