@@ -1,5 +1,6 @@
 ## Setup the DICOM server
 * Install orthanc: http://www.orthanc-server.com/
+* Update configuration: : `~/work/orthancAndPluginsOSX.stable$ vim configOSX.json`
 * Config HTTP server:
 ```
  51   // Enable the HTTP server. If this parameter is set to "false",
