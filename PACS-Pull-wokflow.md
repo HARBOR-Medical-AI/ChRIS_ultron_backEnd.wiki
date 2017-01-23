@@ -1,3 +1,5 @@
+# REQUIRES the #plugin_pacsquery branch (pending issue to be fixed on #master)
+
 ## Setup the DICOM server
 * Install orthanc: http://www.orthanc-server.com/
 * Update configuration: : `~/work/orthancAndPluginsOSX.stable$ vim configOSX.json`
