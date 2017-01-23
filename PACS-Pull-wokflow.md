@@ -58,6 +58,7 @@
 Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data into the Orthanc instance.
 
 ## Setup the DICOM listener
+* Install DCMTK: `http://dicom.offis.de/dcmtk.php.en`
 * Install PyPx: `https://pypi.python.org/pypi/pypx`
 * Configure the DICOM listener: (OSX):
 
