@@ -58,6 +58,16 @@
 
 Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data into the Orthanc instance.
 
+* Test with `PyPX`: `px-echo`
+``` 
+{'data': '', 'command': '/usr/local/bin/echoscu --timeout 5  -aec CHRIS-ULTRON-AEC -aet CHRIS-ULTRON-AET 192.168.1.110 4242', 'status': 'success'}`
+```
+
+* Test with DCMTK: `echoscu localhost 4242
+```
+<empty response>
+```
+
 ## Setup the DICOM listener
 * Install DCMTK: `http://dicom.offis.de/dcmtk.php.en`
 * Install PyPx: `https://pypi.python.org/pypi/pypx`
