@@ -151,7 +151,11 @@ When running the command, the PACS Server will print the following message:
 W0123 10:03:05.789730 OrthancMoveRequestHandler.cpp:175] Move-SCU request received for AET "CHRIS-ULTRON-LIS"
 ```
 
-The Plugin will return when the required data has be retrieved: `ls /tmp/host/data/`
+The Plugin will return when the required data has be retrieved: `ls /tmp/pacsretrieve/`
 ```
 2175-Anonimo/<STUDIES>/<SERIES>
+```
+
+```diff
+/tmp/pacsretrieve/ might be empty if timer is to short: increase it by increasing the wait time at: https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/plugin_pacsquery/chris_backend/plugins/services/pacsretrieve/pacsretrieve.py#L114-L134
 ```
