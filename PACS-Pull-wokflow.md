@@ -66,7 +66,45 @@ Then go to: `http://localhost:8042/app/explorer.html` and add some DICOM data in
 13923 chris-ultron    10401/udp   # chris ultron dicom listener
 13924 #                           Nicolas Rannou <nicolas@eunate.ch>
 ```
-* Configure the DAEMON: (OSX):
+* Configure the DAEMON: (OSX): `/$ vim /Library/LaunchDaemons/org.babymri.chris-ultron.plist`
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>UserName</key>
+    <string>nico</string>
+    <key>Label</key>
+    <string>org.babymri.chris-ultron</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Library/Frameworks/Python.framework/Versions/3.5/bin/python3</string>
+        <string>/Library/Frameworks/Python.framework/Versions/3.5/bin/ptk-listen</string>
+    	<string>-t</string>
+    	<string>/tmp</string>
+    	<string>-l</string>
+    	<string>/tmp/log</string>
+    	<string>-d</string>
+    	<string>/tmp/data</string>
+    </array>
+    <key>inetdCompatibility</key>
+    <dict>
+        <key>Wait</key>
+        <false/>
+    </dict>
+    <key>Sockets</key>
+    <dict>
+        <key>Listeners</key>
+        <dict>
+            <key>SockServiceName</key>
+            <string>chris-ultron</string>
+            <key>SockType</key>
+            <string>stream</string>
+        </dict>
+    </dict>
+</dict>
+</plist>
+```
 
 
 
