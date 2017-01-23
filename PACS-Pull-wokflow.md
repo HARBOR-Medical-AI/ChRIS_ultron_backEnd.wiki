@@ -1,7 +1,8 @@
 ----------
 ```diff
 - <Important Note>
--  Requires the #plugin_pacsquery branch (pending issue to be fixed on #master)
+- Requires the #plugin_pacsquery branch (pending issue to be fixed on #master)
+- This tutorial is for OSX and might vary on other platforms.
 ```
 ----------
 ## Setup the DICOM server
