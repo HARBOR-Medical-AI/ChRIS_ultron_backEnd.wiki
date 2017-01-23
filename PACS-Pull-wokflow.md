@@ -129,6 +129,8 @@ Use #plugin_pacsquery because one issue has to be resolved on #master.
 ```
 
 Make sure the '/tmp/pacsquery' repo exists.
+
+### Pacs Query
 `
 ubuntu@chris-ultron:~/chris-ultron-backend/chris_backend/plugins/services$ python3 ./pacsquery/pacsquery.py "/tmp/pacsquery"`
 
@@ -137,4 +139,19 @@ ubuntu@chris-ultron:~/chris-ultron-backend/chris_backend/plugins/services$ pytho
 ...
 List all the data available on the DICOM Server
 ...
+```
+
+### Pacs Retrieve
+`
+(chris-ultron) ubuntu@chris-ultron:~/chris-ultron-backend/chris_backend/plugins/services$ python3 ./pacsretrieve/pacsretrieve.py --dataLocation "/tmp/host/data" --seriesUIDS "0" --seriesFile "/tmp/pacsquery/success.txt" /tmp/pacsquery/ /tmp/pacsretrieve/
+`
+
+When running the command, the PACS Server will print the following message:
+```
+W0123 10:03:05.789730 OrthancMoveRequestHandler.cpp:175] Move-SCU request received for AET "CHRIS-ULTRON-LIS"
+```
+
+The Plugin will return when the required data has be retrieved: `ls /tmp/host/data/`
+```
+2175-Anonimo/<STUDIES>/<SERIES>
 ```
