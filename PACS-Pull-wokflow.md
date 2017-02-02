@@ -1,6 +1,5 @@
 ```diff
 - <Important Note>
-- Requires the #plugin_pacsquery branch (pending issue to be fixed on #master)
 - This tutorial is for OSX and might vary on other platforms.
 ```
 ----------
@@ -160,5 +159,5 @@ The Plugin will return when the required data has be retrieved: `ls /tmp/pacsret
 ```
 
 ```diff
-- /tmp/pacsretrieve/ might be empty if timer is to short: increase it by increasing the wait time at: https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/plugin_pacsquery/chris_backend/plugins/services/pacsretrieve/pacsretrieve.py#L114-L134
+- /tmp/pacsretrieve/ might be empty if timer is to short: increase it by increasing the wait time at: https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/chris_backend/plugins/services/pacsretrieve/pacsretrieve.py#L117
 ```
