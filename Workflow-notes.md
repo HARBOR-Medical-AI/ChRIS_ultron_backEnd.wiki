@@ -27,7 +27,7 @@ cd ~/src/ChRIS_ultron_backend/chris_backend
 ### startup the django server
 
 ```bash
-manage.py runserver
+manage.py runserver localhost:8001
 ```
 
 ### startup the `pman` server
@@ -43,6 +43,6 @@ pman --rawmode 1 --http --port 5010 --listeners 12
         --content-type application/vnd.collection+json          \
         --verb GET                                              \
         --raw --jsonwrapper template                            \
-        --http 10.17.24.163:8000/api/v1/                        \
+        --http localhost:8001/api/v1/                           \
         --quiet | underscore print --color
 ```
