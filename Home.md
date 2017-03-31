@@ -1,5 +1,3 @@
-Welcome to the ChRIS_ultron_backEnd wiki!
+# Welcome to the ChRIS_ultron_backEnd wiki!
 
-[Vagrant Setup on OSX](https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Vagrant-Setup-OSX)
-
-[Chris workflow](https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Chris-workflow)
+Refer to the pages on the right for more information / setup / usage /etc.
