@@ -39,7 +39,7 @@ pman --rawmode 1 --http --port 5010 --listeners 12
 ## GET the homepage
 
 ```bash
-./purl  --auth chris:chris1234                                  \
+purl  --auth chris:chris1234                                    \
         --content-type application/vnd.collection+json          \
         --verb GET                                              \
         --raw --jsonwrapper template                            \
