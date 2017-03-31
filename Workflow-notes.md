@@ -22,9 +22,27 @@ and `workon` the relevant project:
 ```bash
 workon chris_env
 cd ~/src/ChRIS_ultron_backend/chris_backend
+```
 
 ### startup the django server
 
 ```bash
 manage.py runserver
+```
+
+### startup the `pman` server
+
+```bash
+pman --rawmode 1 --http --port 5010 --listeners 12
+```
+
+## GET the homepage
+
+```bash
+./purl  --auth chris:chris1234                                  \
+        --content-type application/vnd.collection+json          \
+        --verb GET                                              \
+        --raw --jsonwrapper template                            \
+        --http 10.17.24.163:8000/api/v1/                        \
+        --quiet | underscore print --color
 ```
