@@ -10,7 +10,7 @@ python3 pacsquery.py \n
   --studyDescription "" --studyDate "" --modalitiesInStudy "" \n
   --seriesDescription "" \n
    --performedStationAETitle ""  \n
-  /tmp/query/
+  /tmp/query/ #output directory
 
 ```
 
@@ -26,8 +26,12 @@ Command to run a PACS_Retrieve:
 
  ```bash
 
-/usr/src/chris_backend/plugins/services/pacsretrieve# python3 pacsretrieve.py --serverPort 4242 --serverIP 192.168.1.110 --aec ORTHANC --aet CHIPS --aetListener CHIPS --dataLocation /incoming/data/ --seriesUIDS "0,1,2,3,4,5,6" /tmp/query/ /tmp/retrieve/
-
+python3 pacsretrieve.py \n
+  --aec ORTHANC --aet CHIPS --aetListener CHIPS \n
+  --serverIP 192.168.1.110 --serverPort 4242
+  --dataLocation /incoming/data/ \n
+  --seriesUIDS "0,1,2,3,4,5,6" \n
+  /tmp/query/ /tmp/retrieve/ # input and ouput directories
 ```
 
 1. Fetch `success.txt` from `/tmp/query`
