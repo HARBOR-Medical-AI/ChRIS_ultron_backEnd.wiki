@@ -30,7 +30,7 @@ pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ \
 ```
 ### Receive
 
-```json
+```javascript
 {
   "collection": {
     "items": [ ],
