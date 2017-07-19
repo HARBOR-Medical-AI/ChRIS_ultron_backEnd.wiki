@@ -22,5 +22,37 @@ as started by the ``docker-make-chris_dev.sh`` shell script in the source reposi
 
 ## GET homepage
 
+### Call
+
 ```bash
-pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ --quiet | underscore print --color```
+pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ \
+    --quiet | underscore print --color
+```
+### Receive
+
+```json
+{
+  "collection": {
+    "items": [ ],
+    "links": [
+      { "href": "http://10.17.24.163:8000/api/v1/tags/", "rel": "tags" },
+      { "href": "http://10.17.24.163:8000/api/v1/plugins/", "rel": "plugins" }
+    ],
+    "queries": [
+      {
+        "data": [
+          { "name": "name", "value": "" },
+          { "name": "min_id", "value": "" },
+          { "name": "max_id", "value": "" },
+          { "name": "min_creation_date", "value": "" },
+          { "name": "max_creation_date", "value": "" }
+        ],
+        "href": "http://10.17.24.163:8000/api/v1/search/",
+        "rel": "search"
+      }
+    ],
+    "version": "1.0",
+    "href": "http://10.17.24.163:8000/api/v1/"
+  }
+}
+```
