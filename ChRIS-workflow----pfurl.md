@@ -163,3 +163,31 @@ pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins \
   }
 }
 ````
+
+In the above, the ``pl-simplefsapp`` plugin container is plugin instance ``1``.
+
+## Run the ``pl-simplefsapp`` container
+
+### Call
+
+#### Using httpie
+```bash
+http -a chris:chris1234 POST http://10.17.24.163:8000/api/v1/plugins/1/instances/ \
+Content-Type:application/vnd.collection+json \
+Accept:application/vnd.collection+json \
+template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
+```
+
+### Using pfurl
+```bash
+pfurl --auth chris:chris1234 --verb POST --http 10.17.24.163:8000/api/v1/plugins/1/instances/ \
+--content-type application/vnd.collection+json \
+--jsonwrapper 'template' --msg '
+{"data":
+    [{"name":"dir",
+      "value":"./"}, 
+     {"name":"previous",
+      "value":""}]
+}' \
+--quiet | underscore print --color
+```
