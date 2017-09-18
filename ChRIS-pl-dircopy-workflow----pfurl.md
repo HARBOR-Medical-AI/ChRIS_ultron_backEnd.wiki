@@ -43,7 +43,7 @@ http://10.17.24.163:8000/api/v1/plugins/8/
 we can call
 
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/ \
+pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/ \
     --quiet | underscore print --color
 ```
 
