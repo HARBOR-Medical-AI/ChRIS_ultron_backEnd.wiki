@@ -61,7 +61,7 @@ pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ \
 
 ### Call
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins \
+pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/ \
     --quiet | underscore print --color
 ```
 
