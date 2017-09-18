@@ -18,6 +18,11 @@ At least one user with name/password combination as
 * ``pfioh``
 * ``pman``
 
+### Volume mapping
+
+* Make sure that a volume mapping from the host to the ``chris_dev_backend`` and ``pfcon`` containers exists.
+* Make sure that any directory directives that plugins must process are rooted in a volume mapping.
+
 ### Preliminary access
 
 Follow the instructions here to effect preliminary interaction with CUBE.
