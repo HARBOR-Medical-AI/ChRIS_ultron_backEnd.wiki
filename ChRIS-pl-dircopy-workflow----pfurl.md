@@ -85,7 +85,7 @@ Follow the links provided to get information on the parameters for the plugin
 ### Call
 
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/paramaters \
+pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/paramaters/ \
     --quiet | underscore print --color
 ```
 
