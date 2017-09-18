@@ -116,6 +116,9 @@ pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/paramater
 
 ## Run an instance of the plugin
 
+### NB!
+Make sure that directory to pass to the image is spec'd relative to the volume mapping for ``pfcon``!
+
 ### Call
 
 #### Using httpie
@@ -123,7 +126,7 @@ pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/paramater
 http -a chris:chris1234 POST http://10.17.24.163:8000/api/v1/plugins/8/instances/ \
 Content-Type:application/vnd.collection+json \
 Accept:application/vnd.collection+json \
-template:='{"data":[{"name":"dir","value":"/neuro/users/chris/data/LILLA_9731-9735/2011.12.06-001Y-MR_Brain_w_o_Contrast-16938/mocoMEMPRAGE_192FOV_RMS-mocoMEMPRAGE_192FOV-282533"}]}'
+template:='{"data":[{"name":"dir","value":"/hostFS/pfconFS//LILLA_9731-9735/2011.12.06-001Y-MR_Brain_w_o_Contrast-16938/mocoMEMPRAGE_192FOV_RMS-mocoMEMPRAGE_192FOV-282533"}]}'
 ```
 
 ### Using pfurl
@@ -133,7 +136,7 @@ pfurl --auth chris:chris1234 --verb POST --http 10.17.24.163:8000/api/v1/plugins
 --jsonwrapper 'template' --msg '
 {"data":
     [{"name":"dir",
-      "value":"/neuro/users/chris/data/LILLA_9731-9735/2011.12.06-001Y-MR_Brain_w_o_Contrast-16938/mocoMEMPRAGE_192FOV_RMS-mocoMEMPRAGE_192FOV-282533"}
+      "value":"/hostFS/pfconFS/LILLA_9731-9735/2011.12.06-001Y-MR_Brain_w_o_Contrast-16938/mocoMEMPRAGE_192FOV_RMS-mocoMEMPRAGE_192FOV-282533"}
     ]
 }' \
 --quiet | underscore print --color
