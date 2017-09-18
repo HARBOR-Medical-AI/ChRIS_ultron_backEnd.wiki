@@ -1,8 +1,8 @@
-# ChRIS workflow -- pfurl
+# ChRIS preliminary workflow -- pfurl
 
 ## Abstract
 
-This page describes interacting with the ChRIS Ultron Back End (CUBE) using ``pfurl``.
+This page describes preliminary interactions with the ChRIS Ultron Back End (CUBE) using ``pfurl``. It logs in, and queries for available plugins.
 
 ## Preconditions
 
