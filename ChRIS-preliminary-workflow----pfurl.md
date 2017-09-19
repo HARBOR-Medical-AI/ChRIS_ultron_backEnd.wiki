@@ -25,7 +25,7 @@ as started by the ``docker-make-chris_dev.sh`` shell script in the source reposi
 ### Call
 
 ```bash
-pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ \
+pfurl --auth chris:chris1234 --verb GET --raw --http ${HOST_IP}:8000/api/v1/ \
     --quiet | underscore print --color
 ```
 ### Receive
@@ -61,7 +61,7 @@ pfurl --auth chris:chris1234 --verb GET --raw --http 10.17.24.163:8000/api/v1/ \
 
 ### Call
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/ \
+pfurl --auth chris:chris1234 --http ${HOST_IP}:8000/api/v1/plugins/ \
     --quiet | underscore print --color
 ```
 
@@ -172,7 +172,7 @@ In the above, the ``pl-simplefsapp`` plugin container is plugin instance ``1``.
 
 #### Using httpie
 ```bash
-http -a chris:chris1234 POST http://10.17.24.163:8000/api/v1/plugins/1/instances/ \
+http -a chris:chris1234 POST http://${HOST_IP}:8000/api/v1/plugins/1/instances/ \
 Content-Type:application/vnd.collection+json \
 Accept:application/vnd.collection+json \
 template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]}'
@@ -180,7 +180,7 @@ template:='{"data":[{"name":"dir","value":"./"}, {"name":"previous","value":""}]
 
 ### Using pfurl
 ```bash
-pfurl --auth chris:chris1234 --verb POST --http 10.17.24.163:8000/api/v1/plugins/1/instances/ \
+pfurl --auth chris:chris1234 --verb POST --http ${HOST_IP}:8000/api/v1/plugins/1/instances/ \
 --content-type application/vnd.collection+json \
 --jsonwrapper 'template' --msg '
 {"data":
