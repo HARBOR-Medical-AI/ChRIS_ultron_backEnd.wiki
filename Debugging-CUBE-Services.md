@@ -33,12 +33,12 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 
 ### Run the services
 
-In each terminal, run the respective service from terminal
+In each terminal, ``cd`` to the ``bin`` dir of each, and run the respective service from terminal
 
 ```bash
 pfcon --forever --httpResponse
 pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
-pman --rawmdoe 1 --http --port 5010 --listeners 12|
+rm -fr /tmp/pman ; pman --rawmdoe 1 --http --port 5010 --listeners 12
 ```
 ## Simulate CUBE calls
 
