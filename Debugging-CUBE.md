@@ -25,13 +25,6 @@ The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remot
 The simplest way to debug is to open four terminals. Each terminal will be used to run a specific service. Typically from left to right the terminals should be anchored in the following source repositories:
 
 
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
-
-+-------+-------+-------+------+
-| pfurl | pfcon | pfioh | pman |
-+-------+-------+-------+------+
-
+| Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
+| ------------- |:-------------:| -----------:| ----------:| 
+| pfurl         | pfcon         | pfioh       | pman       |
