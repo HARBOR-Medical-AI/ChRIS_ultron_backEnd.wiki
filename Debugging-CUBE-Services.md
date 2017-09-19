@@ -50,6 +50,11 @@ In each terminal, ``cd`` to the ``bin`` dir of each, and run the respective serv
 ./pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
 rm -fr /tmp/pman ; ./pman --rawmode 1 --http --port 5010 --listeners 12
 ```
+
+### Workflow
+
+It is important that all the services need to stop and be restarted each time a change is made. In particular, the ``pman`` service needs its database cleared if the same job is being submitted repeatedly during debugging.
+
 ## Simulate CUBE calls
 
 ### Simulate an FS plugin
