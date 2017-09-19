@@ -20,6 +20,10 @@ chmod 777 /usr/users
 
 The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remote FS. The ``pfconFS`` and ``/usr/users`` simulates the local and CUBE DB trees.
 
+### Gotchas!
+
+A source of some frustration can be the ``pfurl`` module which is used internally by ``pfcon``. If debugging ``pfurl`` code while debugging the interaction of the services, it is a good idea to link the ``pfurl.py`` module in the virtualenv to the file being edited.
+
 ## Debug setup
 
 ### Create an "environment"
@@ -53,3 +57,68 @@ rm -fr /tmp/pman ; ./pman --rawmode 1 --http --port 5010 --listeners 12
 
 
 ### Simulate a DS plugin
+
+In this call, be sure that the ``HOST_IP`` env variable is set correctly.
+
+```bash
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
+            },
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/neuro/users/rudolphpienaar/Pictures"
+                },
+                "localTarget": {
+                        "path":         "/home/rudolph/tmp/Pictures",
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec --prefix test- --sleepLength 0 /share/incoming /share/outgoing",
+                "auid":     "rudolphpienaar",
+                "jid":      "89",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-simpledsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+        }
+'
+```
