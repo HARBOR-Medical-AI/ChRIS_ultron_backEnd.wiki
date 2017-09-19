@@ -11,8 +11,10 @@ Due to the distributed and containerized nature of CUBE, debugging the ancillary
 Create the following paths on the host FS:
 
 ```bash
-mkdir -p /hostFS/storeBase
-mkdir -p /hostFS/pfconFS
+mkdir -p ~/tmp/remote # Simulate remote FS
+mkdir -p ~/tmp/local  # Simulate local FS
+ln -s ~/tmp/remote /hostFS/storeBase
+ln -s ~/tmp/local  /hostFS/pfconFS
 mkdir -p /usr/users
 chmod 777 /hostFS/*
 chmod 777 /usr/users
@@ -190,3 +192,24 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
         }
 '
 ```
+
+## Debugging without using containers
+
+Running all the services containerized can result in a lag in debugging, mostly because log files sometimes need to be fully flushed. At times, it is better to run the services non-containerized. 
+
+In such instances, add a breakpoint using ``pudb.set_trace()`` typically in ``charm.py``. Then start the CUBE dev environment in a containerized fashion:
+
+```bash
+sudo rm -fr /hostFS/storeBase/* ; sudo rm -fr /usr/users/* ; *make*
+```
+When execution stops at the breakpoint, kill all the ancillary containers
+
+```bash
+dkrm pfcon
+dkrm pfioh
+dkrm pman
+```
+and then restart these services directly as per instructions above.
+
+
+
