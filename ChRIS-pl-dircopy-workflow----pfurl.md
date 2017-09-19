@@ -31,7 +31,7 @@ Follow the instructions here to effect preliminary interaction with CUBE.
 
 ### Call
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/ \
+pfurl --auth chris:chris1234 --http ${HOST_IP}:8000/api/v1/plugins/ \
     --quiet | underscore print --color
 ```
 
@@ -43,7 +43,7 @@ http://10.17.24.163:8000/api/v1/plugins/8/
 we can call
 
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/ \
+pfurl --auth chris:chris1234 --http ${HOST_IP}:8000/api/v1/plugins/8/ \
     --quiet | underscore print --color
 ```
 
@@ -85,7 +85,7 @@ Follow the links provided to get information on the parameters for the plugin
 ### Call
 
 ```bash
-pfurl --auth chris:chris1234 --http 10.17.24.163:8000/api/v1/plugins/8/parameters/ \
+pfurl --auth chris:chris1234 --http ${HOST_IP}:8000/api/v1/plugins/8/parameters/ \
     --quiet | underscore print --color
 ```
 
@@ -123,7 +123,7 @@ Make sure that directory to pass to the image is spec'd relative to the volume m
 
 #### Using httpie
 ```bash
-http -a chris:chris1234 POST http://10.17.24.163:8000/api/v1/plugins/8/instances/ \
+http -a chris:chris1234 POST http://${HOST_IP}:8000/api/v1/plugins/8/instances/ \
 Content-Type:application/vnd.collection+json \
 Accept:application/vnd.collection+json \
 template:='{"data":[{"name":"dir","value":"/hostFS/pfconFS//LILLA_9731-9735/2011.12.06-001Y-MR_Brain_w_o_Contrast-16938/mocoMEMPRAGE_192FOV_RMS-mocoMEMPRAGE_192FOV-282533"}]}'
@@ -131,7 +131,7 @@ template:='{"data":[{"name":"dir","value":"/hostFS/pfconFS//LILLA_9731-9735/2011
 
 ### Using pfurl
 ```bash
-pfurl --auth chris:chris1234 --verb POST --http 10.17.24.163:8000/api/v1/plugins/8/instances/ \
+pfurl --auth chris:chris1234 --verb POST --http ${HOST_IP}:8000/api/v1/plugins/8/instances/ \
 --content-type application/vnd.collection+json \
 --jsonwrapper 'template' --msg '
 {"data":
