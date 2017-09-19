@@ -13,8 +13,9 @@ Create the following paths on the host FS:
 ```bash
 mkdir -p ~/tmp/remote # Simulate remote FS
 mkdir -p ~/tmp/local  # Simulate local FS
-ln -s ~/tmp/remote /hostFS/storeBase
-ln -s ~/tmp/local  /hostFS/pfconFS
+sudo mkdir /hostFS
+sudo ln -s ~/tmp/remote /hostFS/storeBase
+sudo ln -s ~/tmp/local  /hostFS/pfconFS
 mkdir -p /usr/users
 chmod 777 /hostFS/*
 chmod 777 /usr/users
