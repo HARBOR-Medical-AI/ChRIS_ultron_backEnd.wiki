@@ -28,3 +28,9 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 | Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
 | ------------- |:-------------:| -----------:| ----------:| 
 | pfurl         | pfcon         | pfioh       | pman       |
+
+## Run the services
+
+| Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
+| ------------- |:-------------:| -----------:| ----------:| 
+| pfurl         | <tt>pfcon --forever --httpResponse</tt> | pfioh       | pman       |
