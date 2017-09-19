@@ -79,7 +79,6 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
                 },
                 "localTarget": {
                         "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
-                        "pathOFF":         "/usr/users/data",
                         "createDir":    true
                 },
                 "specialHandling": {
