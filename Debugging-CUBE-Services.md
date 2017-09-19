@@ -17,7 +17,6 @@ sudo mkdir /hostFS
 sudo ln -s ~/tmp/remote /hostFS/storeBase
 sudo ln -s ~/tmp/local  /hostFS/pfconFS
 mkdir -p /usr/users
-chmod 777 /hostFS/*
 chmod 777 /usr/users
 ```
 
