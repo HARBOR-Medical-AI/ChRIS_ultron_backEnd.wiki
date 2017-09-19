@@ -33,4 +33,4 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 
 | Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
 | ------------- |:-------------:| -----------:| ----------:| 
-| pfurl         | <tt>pfcon --forever --httpResponse</tt> | pfioh       | pman       |
+| pfurl         | <tt>pfcon --forever --httpResponse</tt> | <tt>pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase</tt>       | <tt>pman --rawmdoe 1 --http --port 5010 --listeners 12</tt>       |
