@@ -13,6 +13,18 @@ Create the following paths on the host FS:
 ```bash
 mkdir -p /hostFS/storeBase
 mkdir -p /hostFS/pfconFS
+mkdir -p /usr/users
+chmod 777 /hostFS/*
+chmod 777 /usr/users
 ```
 
 The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remote FS. The ``pfconFS`` and ``/usr/users`` simulates the local and CUBE DB trees.
+
+## Debug setup
+
+The simplest way to debug is to open four terminals. Each terminal will be used to run a specific service. Typically from left to right the terminals should be anchored in the following source repositories:
+
++-------+-------+-------+------+
+| pfurl | pfcon | pfioh | pman |
++-------+-------+-------+------+
+
