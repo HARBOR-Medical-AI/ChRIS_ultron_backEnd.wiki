@@ -33,6 +33,12 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 
 ### Run the services
 
+Set the ``HOST_IP`` in each terminal:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 In each terminal, ``cd`` to the ``bin`` dir of each, and run the respective service from terminal
 
 ```bash
