@@ -74,13 +74,13 @@ and if it exists, to remove the service
 dss <service>
 ```
 
-where ``dsl`` (docker swarm list) is a shell alias
+where ``dsl`` (docker service list) is a shell alias
 
 ```bash
 alias dsl="docker service ls "
 ```
 
-and ``dss`` (docker swarm stop) another alias
+and ``dss`` (docker service stop) another alias
 
 ```bash
 alias dss="docker service rm "
