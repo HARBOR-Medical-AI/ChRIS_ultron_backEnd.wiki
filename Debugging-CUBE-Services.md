@@ -52,12 +52,40 @@ In each terminal, ``cd`` to the ``bin`` dir of each, and run the respective serv
 ./pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
 rm -fr /tmp/pman ; ./pman --rawmode 1 --http --port 5010 --listeners 12
 ```
-
 ### Workflow
 
 It is important that all the services need to stop and be restarted each time a change is made. In particular, the ``pman`` service needs its database cleared if the same job is being submitted repeatedly during debugging.
 
 **If you don't <tt>rm -fr /tmp/pman</tt> before each call to ``pman`` you WILL get unpredictable results and behaviour!**
+
+### Swarm issues and re-scheduling the same service 
+
+In debugging one often will repeat the same ``pfurl`` command and associated JSON over and over again. Within this JSON is a directive specifying the service name to the swarm manager. Sometimes, the service remains in the swarm scheduler and if the same ``pfurl`` is resent with the same service name, ``pman`` will crash.
+
+The solution is to check on the swarm service using
+
+```bash
+dsl <service>
+``
+
+and if it exists, to remove the service
+
+```bash
+dss <service>
+```
+
+where ``dsl`` (docker swarm list) is a shell alias
+
+```bash
+alias dsl="docker service ls "
+```
+
+and ``dss`` (docker swarm stop) another alias
+
+```bash
+alias dss="docker service rm "
+```
+
 
 ## Simulate CUBE calls
 
