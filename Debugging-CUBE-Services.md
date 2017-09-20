@@ -26,6 +26,13 @@ The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remot
 
 A source of some frustration can be the ``pfurl`` module which is used internally by ``pfcon``. If debugging ``pfurl`` code while debugging the interaction of the services, it is a good idea to link the ``pfurl.py`` module in the virtualenv to the file being edited.
 
+Alternatively, if you make changes to ``pfurl`` and propagate these all the way through the git repo, docker hub, and up to PiPy, then you can install this laters ``pfurl`` in the virtualenv for ``pfcon`` to use:
+
+```bash
+pip3 install pfurl==X.Y.Z
+```
+where ``X.Y.Z`` is the version of ``pfurl`` to install.
+
 ## Debug setup
 
 ### Create an "environment"
