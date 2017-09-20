@@ -60,13 +60,13 @@ It is important that all the services need to stop and be restarted each time a 
 
 ### Swarm issues and re-scheduling the same service 
 
-In debugging one often will repeat the same ``pfurl`` command and associated JSON over and over again. Within this JSON is a directive specifying the service name to the swarm manager. Sometimes, the service remains in the swarm scheduler and if the same ``pfurl`` is resent with the same service name, ``pman`` will crash.
+In debugging one often will repeat the same ``pfurl`` command and associated JSON over and over again. Within this JSON is a directive specifying the service name to the swarm manager. Sometimes, the service remains in the swarm scheduler and if the same ``pfurl`` is resent with the same service name, ``pman`` will throw an internal exception that is hard to notice.
 
 The solution is to check on the swarm service using
 
 ```bash
 dsl <service>
-``
+```
 
 and if it exists, to remove the service
 
