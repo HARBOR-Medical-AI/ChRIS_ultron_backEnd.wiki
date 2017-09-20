@@ -209,6 +209,18 @@ dkrm pfcon
 dkrm pfioh
 dkrm pman
 ```
+
+where ``dkrm`` is actually a function I have in ``.bashrc``
+
+```bash
+dkrm ()
+{
+    NAME=$1;
+    ID=$(dkl | grep $NAME | awk '{print $1}');
+    docker stop $ID && docker rm -vf $ID
+}
+```
+
 and then restart these services directly as per instructions above.
 
 
