@@ -300,7 +300,7 @@ The second method can be overriden to define any computing task. The options arg
 
 
 
-##A dding/removing a Chris plugin app 
+## Adding/removing a Chris plugin app 
 
 A new Chris plugin app can be added to the system by an administrator by first placing the corresponding python package in the appropriate subdirectory as explained above. The administrator can then register the plugin app with the system by running the plugin app manager which is a Python command-line utility also located under the <tt>services</tt> package in the <tt>plugins</tt> django app. Eg.:
 
