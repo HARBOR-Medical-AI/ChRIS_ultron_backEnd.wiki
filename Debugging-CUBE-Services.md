@@ -12,10 +12,12 @@ Create the following paths on the host FS, in the ``ChRIS_ultron_backend`` dir:
 
 ```bash
 mkdir -p ./FS/remote # Simulate remote FS
+chmod 777 ./FS/remote
 
 # To debug "local" services, uncomment the following
 # (Note that at first this is probably not necessary)
 # mkdir -p ./FS/local  # Simulate local FS
+# chmod 777 ./FS/local
 
 sudo mkdir /hostFS
 sudo ln -s $(pwd)/FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh 
