@@ -13,11 +13,14 @@ Create the following paths on the host FS, in the ``ChRIS_ultron_backend`` dir:
 ```bash
 mkdir -p ./FS/remote # Simulate remote FS
 mkdir -p ./FS/local  # Simulate local FS
-sudo mkdir /hostFS
-sudo ln -s $(pwd)/FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh containers
-sudo ln -s $(pwd)/FS/local  /hostFS/pfconFS      # Simulates the FS within the pfcon/cube containers
 
-sudo mkdir -p /usr/users                    # Explicitly maps the CUBE internal path to host
+sudo mkdir /hostFS
+sudo ln -s $(pwd)/FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh 
+                                                 # containers
+sudo ln -s $(pwd)/FS/local  /hostFS/pfconFS      # Simulates the FS within the pfcon/cube 
+                                                 # containers
+
+sudo mkdir -p /usr/users                         # Explicitly maps the CUBE internal path
 chmod 777 /usr/users
 ```
 
