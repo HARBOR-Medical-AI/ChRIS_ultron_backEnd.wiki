@@ -29,7 +29,7 @@ sudo ln -s $(pwd)/FS/remote /hostFS/storeBase    # Simulates the FS within the p
                                                  # containers
 
 sudo mkdir -p /usr/users                         # Explicitly maps the CUBE internal path
-chmod 777 /usr/users
+sudo chmod 777 /usr/users
 ```
 
 The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remote FS. The ``pfconFS`` and ``/usr/users`` simulates the local and CUBE DB trees.
