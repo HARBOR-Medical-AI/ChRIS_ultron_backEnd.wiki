@@ -17,7 +17,7 @@ sudo mkdir /hostFS
 sudo ln -s ./FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh containers
 sudo ln -s ./FS/local  /hostFS/pfconFS      # Simulates the FS within the pfcon/cube containers
 
-mkdir -p /usr/users                         # Explicitly maps the CUBE internal path to host
+sudo mkdir -p /usr/users                    # Explicitly maps the CUBE internal path to host
 chmod 777 /usr/users
 ```
 
