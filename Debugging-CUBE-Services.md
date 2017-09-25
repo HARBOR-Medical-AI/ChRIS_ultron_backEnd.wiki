@@ -8,7 +8,7 @@ Due to the distributed and containerized nature of CUBE, debugging the ancillary
 
 ## Preconditions
 ### Volume linking
-Create the following paths on the host FS, in the ``ChRIS_ultron_backend`` dir:
+Create the following paths on the host FS -- in any directory. I typically do this in the ``ChRIS_ultron_backend`` dir, but for debugging the services outside of ChRIS, any directory (like ``~/tmp``) will be fine:
 
 ```bash
 mkdir -p ./FS/remote # Simulate remote FS
