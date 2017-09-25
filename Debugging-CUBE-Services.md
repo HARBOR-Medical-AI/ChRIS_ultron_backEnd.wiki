@@ -34,6 +34,14 @@ sudo chmod 777 /usr/users
 
 The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remote FS. The ``pfconFS`` and ``/usr/users`` simulates the local and CUBE DB trees.
 
+### HOST_IP
+
+You *must* export an environment variable, <tt>HOST_IP</tt> to each service if running without containers. On Linux this is:
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+```
+
 ### Gotchas!
 
 A source of some frustration can be the ``pfurl`` module which is used internally by ``pfcon``. If debugging ``pfurl`` code while debugging the interaction of the services, it is a good idea to link the ``pfurl.py`` module in the virtualenv to the file being edited.
