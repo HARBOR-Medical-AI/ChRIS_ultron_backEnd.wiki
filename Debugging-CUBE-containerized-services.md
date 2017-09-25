@@ -1,0 +1,228 @@
+# Debugging CUBE services
+
+## Abstract
+CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on starting each core service directly (i.e. not in containers) is provided.
+
+## Introduction
+Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. First, try and debug these services outside of ChRIS in a non-containerized setup. Once that has been done, you can move to debugging the services while containerized.
+
+The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service to debug and restart in an interactive mode.
+
+## Preconditions
+
+### Map the service source repo tree into the relevant container
+
+Assuming we want to debug ``pman``, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
+
+```bash
+    - ../pman:/usr/local/pman
+```
+
+This assumes that the ``pman`` code is located one level up in the directory tree.
+
+### Add a breakpoint to ``charm.py``
+
+Add a ``pudb.set_trace()`` to a relevant line of code in ``charm.py``. At time of writing, I use a breakpoint on line 503.
+
+### Run the dockerized CUBE
+
+From the CUBE repo dir, run
+
+```bash
+*make* local
+```
+
+## Debug setup
+
+### Create an "environment"
+
+The simplest way to debug is to open four terminals. Each terminal will be used to run a specific service. Typically from left to right the terminals should be anchored in the following source repositories:
+
+
+| Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
+| ------------- |:-------------:| -----------:| ----------:| 
+| pfurl         | pfcon         | pfioh       | pman       |
+
+### Stop service, e.g. ``pman``
+
+Once execution pauses at the breakpoint, stop the target service, i.e. ``pman``
+
+```bash
+docker-compose stop pman_service && docker-compose rm -f pman_service
+```
+
+Once stopped, and assuming breakpoints are added to the ``pman`` source, run
+
+```bash
+docker-compose run --service-ports pman_service
+```
+
+
+## Simulate CUBE calls
+
+### Simulate an FS plugin
+
+In this call, be sure that the ``HOST_IP`` env variable is set correctly.
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
+            },
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/etc"
+                },
+                "localTarget": {
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveopts /share/opts.json --dir ./",
+                "auid":     "rudolphpienaar",
+                "jid":      "89",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-simplefsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+        }
+'
+```
+
+### Simulate a DS plugin
+
+In this call, be sure that the ``HOST_IP`` env variable is set correctly.
+
+```bash
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
+            },
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/neuro/users/rudolphpienaar/Pictures"
+                },
+                "localTarget": {
+                        "path":         "/home/rudolph/tmp/Pictures",
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec --prefix test- --sleepLength 0 /share/incoming /share/outgoing",
+                "auid":     "rudolphpienaar",
+                "jid":      "89",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-simpledsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+        }
+'
+```
+
+## Debugging without using containers
+
+Running all the services containerized can result in a lag in debugging, mostly because log files sometimes need to be fully flushed. At times, it is better to run the services non-containerized. 
+
+In such instances, add a breakpoint using ``pudb.set_trace()`` typically in ``charm.py``. Then start the CUBE dev environment in a containerized fashion:
+
+```bash
+sudo rm -fr /hostFS/storeBase/* ; sudo rm -fr /usr/users/* ; *make*
+```
+When execution stops at the breakpoint, kill all the ancillary containers
+
+```bash
+dkrm pfcon
+dkrm pfioh
+dkrm pman
+```
+
+where ``dkrm`` is actually a function I have in ``.bashrc``
+
+```bash
+dkrm ()
+{
+    NAME=$1;
+    ID=$(dkl | grep $NAME | awk '{print $1}');
+    docker stop $ID && docker rm -vf $ID
+}
+```
+
+and then restart these services directly as per instructions above.
+
+
+
