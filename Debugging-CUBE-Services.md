@@ -8,15 +8,16 @@ Due to the distributed and containerized nature of CUBE, debugging the ancillary
 
 ## Preconditions
 ### Volume linking
-Create the following paths on the host FS:
+Create the following paths on the host FS, in the ``ChRIS_ultron_backend`` dir:
 
 ```bash
-mkdir -p ~/tmp/remote # Simulate remote FS
-mkdir -p ~/tmp/local  # Simulate local FS
+mkdir -p ./FS/remote # Simulate remote FS
+mkdir -p ./FS/local  # Simulate local FS
 sudo mkdir /hostFS
-sudo ln -s ~/tmp/remote /hostFS/storeBase
-sudo ln -s ~/tmp/local  /hostFS/pfconFS
-mkdir -p /usr/users
+sudo ln -s ./FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh containers
+sudo ln -s ./FS/local  /hostFS/pfconFS      # Simulates the FS within the pfcon/cube containers
+
+mkdir -p /usr/users                         # Explicitly maps the CUBE internal path to host
 chmod 777 /usr/users
 ```
 
@@ -45,12 +46,6 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 | pfurl         | pfcon         | pfioh       | pman       |
 
 ### Run the services
-
-Set the ``HOST_IP`` in each terminal:
-
-```bash
-export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
-```
 
 In each terminal, ``cd`` to the ``bin`` dir of each, and run the respective service from terminal
 
