@@ -12,12 +12,18 @@ Create the following paths on the host FS, in the ``ChRIS_ultron_backend`` dir:
 
 ```bash
 mkdir -p ./FS/remote # Simulate remote FS
-mkdir -p ./FS/local  # Simulate local FS
+
+# To debug "local" services, uncomment the following
+# (Note that at first this is probably not necessary)
+# mkdir -p ./FS/local  # Simulate local FS
 
 sudo mkdir /hostFS
 sudo ln -s $(pwd)/FS/remote /hostFS/storeBase    # Simulates the FS within the pman/pfioh 
                                                  # containers
-sudo ln -s $(pwd)/FS/local  /hostFS/pfconFS      # Simulates the FS within the pfcon/cube 
+
+# If you are trying to debug *all* services, including 'local' ones, 
+# uncomment the below
+#sudo ln -s $(pwd)/FS/local  /hostFS/pfconFS     # Simulates the FS within the pfcon/cube 
                                                  # containers
 
 sudo mkdir -p /usr/users                         # Explicitly maps the CUBE internal path
