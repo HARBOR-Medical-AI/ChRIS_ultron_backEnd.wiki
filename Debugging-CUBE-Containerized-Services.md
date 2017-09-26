@@ -18,6 +18,38 @@ Assuming we want to debug ``pman``, in the ``docker-compose.yml`` add the follow
     - ../pman:/usr/local/pman
 ```
 
+### Adjust the container entry point
+
+By default, the ``docker-entrypoint.py`` will assume the command to run is located at
+
+```bash
+/usr/local/bin/pman
+```
+
+and has some code to that effect
+
+```python
+def pman_do(args, unknown):
+
+    str_otherArgs   = ' '.join(unknown)
+
+    str_CMD = "/usr/local/bin/pman %s" % (str_otherArgs)
+    # str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
+    return str_CMD
+```
+
+but by volume mounting the source tree into the container, this entry point needs to be changed to
+
+```python
+def pman_do(args, unknown):
+
+    str_otherArgs   = ' '.join(unknown)
+
+    # str_CMD = "/usr/local/bin/pman %s" % (str_otherArgs)
+    str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
+    return str_CMD
+```
+
 This assumes that the ``pman`` code is located one level up in the directory tree.
 
 ### Add a breakpoint to ``charm.py``
