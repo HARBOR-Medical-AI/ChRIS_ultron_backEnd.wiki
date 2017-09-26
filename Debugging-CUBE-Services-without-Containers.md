@@ -86,7 +86,7 @@ In debugging one often will repeat the same ``pfurl`` command and associated JSO
 The solution is to check on the swarm service using
 
 ```bash
-dsl <service>
+dsl
 ```
 
 and if it exists, to remove the service
