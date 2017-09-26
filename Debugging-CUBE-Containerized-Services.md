@@ -18,6 +18,8 @@ Assuming we want to debug ``pman``, in the ``docker-compose.yml`` add the follow
     - ../pman:/usr/local/pman
 ```
 
+This assumes that the ``pman`` code is located one level up in the directory tree.
+
 ### Adjust the container entry point
 
 By default, the ``docker-entrypoint.py`` will assume the command to run is located at
@@ -49,8 +51,6 @@ def pman_do(args, unknown):
     str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
     return str_CMD
 ```
-
-This assumes that the ``pman`` code is located one level up in the directory tree.
 
 ### Add a breakpoint to ``charm.py``
 
