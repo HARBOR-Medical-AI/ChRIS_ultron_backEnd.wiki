@@ -1,7 +1,7 @@
 # Debugging CUBE Containerized Services
 
 ## Abstract
-CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on starting each core service directly (i.e. not in containers) is provided.
+CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on stopping and rerunning ``pman`` within a container is provided as an example.
 
 ## Introduction
 Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. First, try and debug these services outside of ChRIS in a non-containerized setup. Once that has been done, you can move to debugging the services while containerized.
