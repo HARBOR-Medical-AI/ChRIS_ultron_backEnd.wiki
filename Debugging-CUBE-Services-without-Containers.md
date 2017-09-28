@@ -139,8 +139,8 @@ To find the status on a job, say job ``89`` as in the examples below, use
 '{  "action": "status",
     "meta": {
                 "remote": {
-                        "key":          "89"
-               }
+                               "key":          "89"
+                          },
                 "service":       "host"
             }
 }'
