@@ -44,7 +44,13 @@ export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 
 ### Gotchas!
 
-A source of some frustration can be the ``pfurl`` module which is used internally by ``pfcon``. If debugging ``pfurl`` code while debugging the interaction of the services, it is a good idea to link the ``pfurl.py`` module in the virtualenv to the file being edited.
+A source of some frustration can be the ``pfurl`` module which is used internally by ``pfcon``. If debugging ``pfurl`` code while debugging the interaction of the services, it is a good idea to link the ``pfurl.py`` module in the virtualenv to the file being edited. In my setup, this is effected by:
+
+```bash
+cd ~/src/python-env/chris_env/lib/python3.5/site-packages/pfurl
+mv pfurl.py pfurl.orig.py
+ln -s ~/src/pfurl/pfurl/pfurl.py .
+```
 
 Alternatively, if you make changes to ``pfurl`` and propagate these all the way through the git repo, docker hub, and up to PiPy, then you can install this laters ``pfurl`` in the virtualenv for ``pfcon`` to use:
 
