@@ -152,14 +152,64 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
-        {  
-            "action": "status",
-            "meta": {
-                    "key":      "jid",
-                    "value":    "89"
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
             },
-           "service": "host"
-'
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/data/dicomDIR"
+                },
+                "localTarget": {
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveopts /share/opts.json --dir ./",
+                "auid":     "rudolphpienaar",
+                "jid":      "89",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-simplefsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+'       }
 ```
 
 ### Simulate a DS plugin
