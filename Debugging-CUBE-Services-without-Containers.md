@@ -130,6 +130,21 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in t
             }
 }'
 ```
+### Status
+
+To find the status on a job, say job ``89`` as in the examples below, use
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+'{  "action": "hello",
+    "meta": {
+                "askAbout":     "sysinfo",
+                "echoBack":      "Hi there!",
+                "service":       "host"
+            }
+}'
+```
+
 
 ### Simulate an FS plugin
 
@@ -137,64 +152,13 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
-        {   "action": "coordinate",
-            "threadAction":     true,
-            "meta-store": {
-                        "meta":         "meta-compute",
-                        "key":          "jid"
+        {  
+            "action": "status",
+            "meta": {
+                    "key":      "jid",
+                    "value":    "89"
             },
-
-            "meta-data": {
-                "remote": {
-                        "key":          "%meta-store"
-                },
-                "localSource": {
-                        "path":         "/etc"
-                },
-                "localTarget": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
-                        "createDir":    true
-                },
-                "specialHandling": {
-                        "op":           "plugin",
-                        "cleanup":      true
-                },
-                "transport": {
-                    "mechanism":    "compress",
-                    "compress": {
-                        "encoding": "none",
-                        "archive":  "zip",
-                        "unpack":   true,
-                        "cleanup":  true
-                    }
-                },
-                "service":              "host"
-            },
-
-            "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveopts /share/opts.json --dir ./",
-                "auid":     "rudolphpienaar",
-                "jid":      "89",
-                "threaded": true,
-                "container":   {
-                        "target": {
-                            "image":            "fnndsc/pl-simplefsapp",
-                            "cmdParse":         true
-                        },
-                        "manager": {
-                            "image":            "fnndsc/swarm",
-                            "app":              "swarm.py",
-                            "env":  {
-                                "meta-store":   "key",
-                                "serviceType":  "docker",
-                                "shareDir":     "%shareDir",
-                                "serviceName":  "89"
-                            }
-                        }
-                },
-                "service":              "host"
-            }
-        }
+           "service": "host"
 '
 ```
 
