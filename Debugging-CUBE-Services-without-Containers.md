@@ -136,7 +136,7 @@ To find the status on a job, say job ``89`` as in the examples below, use
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
-'{  "action": "hello",
+'{  "action": "status",
     "meta": {
                 "key":           "jid",
                 "value":         "89",
