@@ -144,7 +144,7 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in t
                 "echoBack":      "Hi there!",
                 "service":       "host"
             }
-}'
+}' --quiet --jsonpprintindent 4
 ```
 
 ### Simulate an FS plugin
