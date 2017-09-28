@@ -102,7 +102,7 @@ The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature fo
 #### pfcon
 
 ```bash
-*make* -d pfcon
+*make* -r pfcon
 ```
 
 
