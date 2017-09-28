@@ -96,41 +96,26 @@ Once execution pauses at the breakpoint, stop the target services and restart in
 
 There is stop/restart order dependency. First ``pfcon``, then ``pfioh``, and then ``pman``.
 
+The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below.
+
 
 #### pfcon
 
 ```bash
-docker-compose stop pfcon_service && docker-compose rm -f pfcon_service
+*make* -d pfcon
 ```
 
-Once stopped, restart in interactive mode
-
-```bash
-docker-compose run --service-ports pfcon_service
-```
 
 #### pfioh
 
 ```bash
-docker-compose stop pfioh_service && docker-compose rm -f pfioh_service
-```
-
-Once stopped, restart in interactive mode
-
-```bash
-docker-compose run --service-ports pfioh_service
+*make* -r pfioh
 ```
 
 #### pman
 
 ```bash
-docker-compose stop pman_service && docker-compose rm -f pman_service
-```
-
-Once stopped, restart in interactive mode
-
-```bash
-docker-compose run --service-ports pman_service
+*make* -r pman
 ```
 
 ## Simulate CUBE calls
