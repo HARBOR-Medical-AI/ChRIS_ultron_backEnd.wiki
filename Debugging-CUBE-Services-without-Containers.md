@@ -165,7 +165,7 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
                         "key":          "%meta-store"
                 },
                 "localSource": {
-                        "path":         "/data/dicomDIR"
+                        "path":         "/data/dicomDir"
                 },
                 "localTarget": {
                         "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
