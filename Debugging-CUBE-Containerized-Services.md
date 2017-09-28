@@ -90,20 +90,23 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 | ------------- |:-------------:| -----------:| ----------:| 
 | pfurl         | pfcon         | pfioh       | pman       |
 
-### Stop service, e.g. ``pman``
+### Stop services and restart in interactive mode
 
-Once execution pauses at the breakpoint, stop the target service and restart in an interactive manner. This keeps the terminal output much more current.
+Once execution pauses at the breakpoint, stop the target services and restart in an interactive manner. This keeps the terminal output much more current.
 
-#### pman
+There is stop/restart order dependency. First ``pfcon``, then ``pfioh``, and then ``pman``.
+
+
+#### pfcon
 
 ```bash
-docker-compose stop pman_service && docker-compose rm -f pman_service
+docker-compose stop pfcon_service && docker-compose rm -f pfcon_service
 ```
 
 Once stopped, restart in interactive mode
 
 ```bash
-docker-compose run --service-ports pman_service
+docker-compose run --service-ports pfcon_service
 ```
 
 #### pfioh
@@ -118,16 +121,16 @@ Once stopped, restart in interactive mode
 docker-compose run --service-ports pfioh_service
 ```
 
-#### pfcon
+#### pman
 
 ```bash
-docker-compose stop pfcon_service && docker-compose rm -f pfcon_service
+docker-compose stop pman_service && docker-compose rm -f pman_service
 ```
 
 Once stopped, restart in interactive mode
 
 ```bash
-docker-compose run --service-ports pfcon_service
+docker-compose run --service-ports pman_service
 ```
 
 ## Simulate CUBE calls
