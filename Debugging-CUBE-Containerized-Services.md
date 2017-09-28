@@ -4,26 +4,39 @@
 CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on stopping and rerunning ``pman`` within a container is provided as an example.
 
 ## Introduction
-Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. First, try and debug these services outside of ChRIS in a non-containerized setup. Once that has been done, you can move to debugging the services while containerized.
+Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. An initial strategy is to first debug these services outside of ChRIS in a non-containerized setup. If all works "outside" of ChRIS, then a next step is running the services in containers and talking to them from another container, and finally, calling the services via CUBE.
 
-The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service to debug and restart in an interactive mode.
+The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service to debug and restart in an interactive mode. Using a ``docker logs --follow`` is often not reactive enough, hence the recommendation is to stop and restart each service.
 
 ## Preconditions
 
 ### Map the service source repo tree into the relevant container
 
-Assuming we want to debug ``pman``, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
+Assuming we want to debug the ``pman`` source code as well, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
 
+#### pman
 ```bash
     - ../pman:/usr/local/pman
 ```
 
-This assumes that the ``pman`` code is located one level up in the directory tree.
+This assumes that the ``pman`` code is located one level up in the directory tree. Repeat of course for other services if necessary
+
+#### pfioh
+```bash
+    - ../pfioh:/usr/local/pfioh
+```
+
+#### pfcon
+
+```bash
+    - ../pfcon:/usr/local/pfcon
+```
 
 ### Adjust the container entry point
 
 By default, the ``docker-entrypoint.py`` will assume the command to run is located at
 
+#### pman
 ```bash
 /usr/local/bin/pman
 ```
@@ -54,7 +67,9 @@ def pman_do(args, unknown):
 
 ### Add a breakpoint to ``charm.py``
 
-Add a ``pudb.set_trace()`` to a relevant line of code in ``charm.py``. At time of writing, I use a breakpoint on line 503.
+If the system needs to be debugged during testing, Add a ``pudb.set_trace()`` to a relevant line of code in ``charm.py``. At time of writing, I use a breakpoint on line 503.
+
+If tests run fine, but subsequent use cases, fail, then simply wait until CUBE has been fully instantiated.
 
 ### Run the dockerized CUBE
 
@@ -77,18 +92,43 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 
 ### Stop service, e.g. ``pman``
 
-Once execution pauses at the breakpoint, stop the target service, i.e. ``pman``
+Once execution pauses at the breakpoint, stop the target service and restart in an interactive manner. This keeps the terminal output much more current.
+
+#### pman
 
 ```bash
 docker-compose stop pman_service && docker-compose rm -f pman_service
 ```
 
-Once stopped, and assuming breakpoints are added to the ``pman`` source, run
+Once stopped, restart in interactive mode
 
 ```bash
 docker-compose run --service-ports pman_service
 ```
 
+#### pfioh
+
+```bash
+docker-compose stop pfioh_service && docker-compose rm -f pfioh_service
+```
+
+Once stopped, restart in interactive mode
+
+```bash
+docker-compose run --service-ports pfioh_service
+```
+
+#### pfcon
+
+```bash
+docker-compose stop pfcon_service && docker-compose rm -f pfcon_service
+```
+
+Once stopped, restart in interactive mode
+
+```bash
+docker-compose run --service-ports pfcon_service
+```
 
 ## Simulate CUBE calls
 
