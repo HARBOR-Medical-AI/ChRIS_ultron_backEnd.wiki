@@ -210,7 +210,7 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
                 },
                 "service":              "host"
             }
-'       }
+'       
 ```
 
 ### Simulate a DS plugin
