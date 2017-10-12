@@ -254,7 +254,7 @@ Here is a slightly more useful plugin, the "fake" ``dircopy`` container:
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir /data/dicomDir",
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir /share/incoming",
                 "auid":     "rudolphpienaar",
                 "jid":      "89",
                 "threaded": true,
