@@ -254,13 +254,13 @@ Here is a slightly more useful plugin, the "fake" ``dircopy`` container:
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir ./",
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir /data/dicomDir",
                 "auid":     "rudolphpienaar",
                 "jid":      "89",
                 "threaded": true,
                 "container":   {
                         "target": {
-                            "image":            "fnndsc/pl-simplefsapp",
+                            "image":            "fnndsc/pl-dircopy",
                             "cmdParse":         true
                         },
                         "manager": {
