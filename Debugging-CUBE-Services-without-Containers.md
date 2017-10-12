@@ -149,7 +149,9 @@ To find the status on a job, say job ``89`` as in the examples below, use
 
 ### Simulate an FS plugin
 
-In this call, be sure that the ``HOST_IP`` env variable is set correctly.
+In these calls, be sure that the ``HOST_IP`` env variable is set correctly.
+
+First, a ``simplefsapp`` plugin:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
@@ -212,6 +214,72 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
             }
 }'       
 ```
+
+Here is a slightly more useful plugin, the ``med2img`` container:
+
+```bash
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
+            },
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/data/dicomDir"
+                },
+                "localTarget": {
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir ./",
+                "auid":     "rudolphpienaar",
+                "jid":      "89",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-simplefsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+}'       
+```
+
+
 
 ### Simulate a DS plugin
 
