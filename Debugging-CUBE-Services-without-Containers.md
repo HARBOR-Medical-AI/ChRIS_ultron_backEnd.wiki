@@ -215,7 +215,7 @@ First, a ``simplefsapp`` plugin:
 }'       
 ```
 
-Here is a slightly more useful plugin, the ``med2img`` container:
+Here is a slightly more useful plugin, the "fake" ``dircopy`` container:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
