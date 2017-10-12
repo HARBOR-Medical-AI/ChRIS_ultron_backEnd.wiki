@@ -188,7 +188,7 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveopts /share/opts.json --dir ./",
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir ./",
                 "auid":     "rudolphpienaar",
                 "jid":      "89",
                 "threaded": true,
