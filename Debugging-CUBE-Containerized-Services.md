@@ -64,6 +64,7 @@ def pman_do(args, unknown):
     str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
     return str_CMD
 ```
+Note -- you will need to rebuild the container after changing the docker entry point script.
 
 ### Add a breakpoint to ``charm.py``
 
