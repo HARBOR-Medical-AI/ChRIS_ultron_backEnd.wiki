@@ -283,73 +283,7 @@ Here is a slightly more useful plugin, the "fake" ``dircopy`` container:
 
 ### Simulate a DS plugin
 
-In this call, be sure that the ``HOST_IP`` env variable is set correctly.
-
-```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
-        {   "action": "coordinate",
-            "threadAction":     true,
-            "meta-store": {
-                        "meta":         "meta-compute",
-                        "key":          "jid"
-            },
-
-            "meta-data": {
-                "remote": {
-                        "key":          "%meta-store"
-                },
-                "localSource": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data"
-                },
-                "localTarget": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/med2img/data,
-                        "createDir":    true
-                },
-                "specialHandling": {
-                        "op":           "plugin",
-                        "cleanup":      true
-                },
-                "transport": {
-                    "mechanism":    "compress",
-                    "compress": {
-                        "encoding": "none",
-                        "archive":  "zip",
-                        "unpack":   true,
-                        "cleanup":  true
-                    }
-                },
-                "service":              "host"
-            },
-
-            "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec --outputFileType jpg --sliceToConvert -1 --func invertIntensities /share/incoming /share/outgoing",
-                "auid":     "rudolphpienaar",
-                "jid":      "90",
-                "threaded": true,
-                "container":   {
-                        "target": {
-                            "image":            "fnndsc/pl-med2img",
-                            "cmdParse":         true
-                        },
-                        "manager": {
-                            "image":            "fnndsc/swarm",
-                            "app":              "swarm.py",
-                            "env":  {
-                                "meta-store":   "key",
-                                "serviceType":  "docker",
-                                "shareDir":     "%shareDir",
-                                "serviceName":  "89"
-                            }
-                        }
-                },
-                "service":              "host"
-            }
-        }
-'
-```
-
-A more meaningful example, using the ``pl-med2img`` plugin:
-
+In this call, be sure that the ``HOST_IP`` env variable is set correctly. Now, a call to the ``pl-simpledsapp``:
 
 ```bash
 pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
@@ -395,6 +329,71 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
                 "container":   {
                         "target": {
                             "image":            "fnndsc/pl-simpledsapp",
+                            "cmdParse":         true
+                        },
+                        "manager": {
+                            "image":            "fnndsc/swarm",
+                            "app":              "swarm.py",
+                            "env":  {
+                                "meta-store":   "key",
+                                "serviceType":  "docker",
+                                "shareDir":     "%shareDir",
+                                "serviceName":  "89"
+                            }
+                        }
+                },
+                "service":              "host"
+            }
+        }
+'
+```
+
+A more meaningful example, using the ``pl-med2img`` plugin:
+
+```bash
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action": "coordinate",
+            "threadAction":     true,
+            "meta-store": {
+                        "meta":         "meta-compute",
+                        "key":          "jid"
+            },
+
+            "meta-data": {
+                "remote": {
+                        "key":          "%meta-store"
+                },
+                "localSource": {
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data"
+                },
+                "localTarget": {
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/med2img/data,
+                        "createDir":    true
+                },
+                "specialHandling": {
+                        "op":           "plugin",
+                        "cleanup":      true
+                },
+                "transport": {
+                    "mechanism":    "compress",
+                    "compress": {
+                        "encoding": "none",
+                        "archive":  "zip",
+                        "unpack":   true,
+                        "cleanup":  true
+                    }
+                },
+                "service":              "host"
+            },
+
+            "meta-compute":  {
+                "cmd":      "$execshell $selfpath/$selfexec --outputFileType jpg --sliceToConvert -1 --func invertIntensities /share/incoming /share/outgoing",
+                "auid":     "rudolphpienaar",
+                "jid":      "90",
+                "threaded": true,
+                "container":   {
+                        "target": {
+                            "image":            "fnndsc/pl-med2img",
                             "cmdParse":         true
                         },
                         "manager": {
