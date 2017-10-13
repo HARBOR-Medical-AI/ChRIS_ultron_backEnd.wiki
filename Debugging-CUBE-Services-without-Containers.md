@@ -367,7 +367,7 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
                         "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data"
                 },
                 "localTarget": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/med2img/data,
+                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/med2img/data",
                         "createDir":    true
                 },
                 "specialHandling": {
