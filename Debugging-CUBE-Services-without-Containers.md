@@ -388,13 +388,13 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec --prefix test- --sleepLength 0 /share/incoming /share/outgoing",
+                "cmd":      "$execshell $selfpath/$selfexec --outputFileType jpg --sliceToConvert -1 --func invertIntensities /share/incoming /share/outgoing",
                 "auid":     "rudolphpienaar",
                 "jid":      "89",
                 "threaded": true,
                 "container":   {
                         "target": {
-                            "image":            "fnndsc/pl-simpledsapp",
+                            "image":            "fnndsc/pl-med2img",
                             "cmdParse":         true
                         },
                         "manager": {
