@@ -36,7 +36,7 @@ The ``storeBase`` will be used by ``pfioh`` and ``pman`` and simulates the remot
 
 ### HOST_IP
 
-You *must* export an environment variable, <tt>HOST_IP</tt> to the terminal running ``pfurl`` and ``pfcon```. On Linux this is:
+You *must* export an environment variable, <tt>HOST_IP</tt> to the terminal running ``pfurl`` and ``pfcon``. On Linux this is:
 
 ```bash
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
