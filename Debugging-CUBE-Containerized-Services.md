@@ -64,7 +64,7 @@ def pman_do(args, unknown):
     str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
     return str_CMD
 ```
-Note -- you will need to rebuild the container after changing the docker entry point script.
+**Note -- you will need to rebuild the container after changing the docker entry point script.**
 
 ### Add a breakpoint to ``charm.py``
 
@@ -103,20 +103,20 @@ The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature fo
 #### pfcon
 
 ```bash
-*make* -r pfcon
+*make* -r pfcon local
 ```
 
 
 #### pfioh
 
 ```bash
-*make* -r pfioh
+*make* -r pfioh local
 ```
 
 #### pman
 
 ```bash
-*make* -r pman
+*make* -r pman local
 ```
 
 ## Simulate CUBE calls
