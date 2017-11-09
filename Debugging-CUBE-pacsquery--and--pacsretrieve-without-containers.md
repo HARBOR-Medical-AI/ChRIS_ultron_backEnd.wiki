@@ -234,10 +234,10 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
                         "key":          "%meta-store"
                 },
                 "localSource": {
-                        "path":         "/hostFS/pfconFS/chris/feed_1/data
+                        "path":         "/hostFS/pfconFS/chris/feed_1/data"
                 },
                 "localTarget": {
-                        "path":         "/hostFS/pfconFS/chris/feed_1/pl-pacsretrieve/data,
+                        "path":         "/hostFS/pfconFS/chris/feed_1/pl-pacsretrieve/data",
                         "createDir":    true
                 },
                 "specialHandling": {
