@@ -1,12 +1,14 @@
-# Debugging CUBE Services without Containers
+# Debugging CUBE pacsquery  and  pacsretrieve without containers
 
 ## Abstract
-CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on starting each core service directly (i.e. not in containers) is provided.
+
+This page documents the control of the containerized pacsquery and pacretrieve plugins outside of the whole containerized CUBE. In other words, all services are instantiated "on the metal" to allow for better flow understanding and debugging.
 
 ## Introduction
 Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. The most effective method of debugging is to run the services non-containerized, but preserving the pattern of volume mounts using symbolic links in the host filesystem, followed by a typical CUBE directive.
 
 ## Preconditions
+
 ### Volume linking
 Create the following paths on the host FS -- in any directory. I typically do this in the ``ChRIS_ultron_backend`` dir, but for debugging the services outside of ChRIS, any directory (like ``~/tmp``) will be fine:
 
@@ -113,7 +115,6 @@ and ``dss`` (docker service stop) another alias
 alias dss="docker service rm "
 ```
 
-
 ## Simulate CUBE calls
 
 ### ``hello``
@@ -147,7 +148,7 @@ To find the status on a job, say job ``89`` as in the examples below, use
 ```
 
 
-### Simulate an FS plugin
+### Call a pl-pacsqery FS plugin
 
 In these calls, be sure that the ``HOST_IP`` env variable is set correctly.
 
@@ -170,7 +171,7 @@ First, a ``simplefsapp`` plugin:
                         "path":         "/data/dicomDir"
                 },
                 "localTarget": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
+                        "path":         "/hostFS/pfconFS/chris/feed_1/data",
                         "createDir":    true
                 },
                 "specialHandling": {
@@ -190,13 +191,13 @@ First, a ``simplefsapp`` plugin:
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir ./",
+                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --pfdcm 10.17.24.163 --PatientID LILLA-9731 --PACSservice orthanc --pfurlQuiet --summaryKeys PatientID,PatientAge --summaryFile summary.txt --resultFile results.json --numberOfHitsFile hits.txt",
                 "auid":     "rudolphpienaar",
-                "jid":      "89",
+                "jid":      "1",
                 "threaded": true,
                 "container":   {
                         "target": {
-                            "image":            "fnndsc/pl-simplefsapp",
+                            "image":            "fnndsc/pl-pacsquery",
                             "cmdParse":         true
                         },
                         "manager": {
@@ -206,7 +207,7 @@ First, a ``simplefsapp`` plugin:
                                 "meta-store":   "key",
                                 "serviceType":  "docker",
                                 "shareDir":     "%shareDir",
-                                "serviceName":  "89"
+                                "serviceName":  "1"
                             }
                         }
                 },
