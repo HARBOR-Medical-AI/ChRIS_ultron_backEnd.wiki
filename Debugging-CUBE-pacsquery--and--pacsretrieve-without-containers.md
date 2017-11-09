@@ -150,9 +150,9 @@ To find the status on a job, say job ``89`` as in the examples below, use
 
 ### Call a pl-pacsqery FS plugin
 
-In these calls, be sure that the ``HOST_IP`` env variable is set correctly.
+In these calls, be sure that the ``HOST_IP`` env variable is set correctly, also make sure that the ``pfdcm`` server is in fact running and so too the ``orthanc`` server!
 
-First, a ``simplefsapp`` plugin:
+First, a ``pl-pacsquerry`` plugin:
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
@@ -216,75 +216,9 @@ First, a ``simplefsapp`` plugin:
 }'       
 ```
 
-Here is a slightly more useful plugin, the "fake" ``dircopy`` container:
+### Now call the pl-pacsretrieve
 
-```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
-        {   "action": "coordinate",
-            "threadAction":     true,
-            "meta-store": {
-                        "meta":         "meta-compute",
-                        "key":          "jid"
-            },
-
-            "meta-data": {
-                "remote": {
-                        "key":          "%meta-store"
-                },
-                "localSource": {
-                        "path":         "/data/dicomDir"
-                },
-                "localTarget": {
-                        "path":         "/usr/users/test/foo/feed_90/simplefsapp_90/data",
-                        "createDir":    true
-                },
-                "specialHandling": {
-                        "op":           "plugin",
-                        "cleanup":      true
-                },
-                "transport": {
-                    "mechanism":    "compress",
-                    "compress": {
-                        "encoding": "none",
-                        "archive":  "zip",
-                        "unpack":   true,
-                        "cleanup":  true
-                    }
-                },
-                "service":              "host"
-            },
-
-            "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec /share/outgoing --saveinputmeta --dir /share/incoming",
-                "auid":     "rudolphpienaar",
-                "jid":      "89",
-                "threaded": true,
-                "container":   {
-                        "target": {
-                            "image":            "fnndsc/pl-dircopy",
-                            "cmdParse":         true
-                        },
-                        "manager": {
-                            "image":            "fnndsc/swarm",
-                            "app":              "swarm.py",
-                            "env":  {
-                                "meta-store":   "key",
-                                "serviceType":  "docker",
-                                "shareDir":     "%shareDir",
-                                "serviceName":  "89"
-                            }
-                        }
-                },
-                "service":              "host"
-            }
-}'       
-```
-
-
-
-### Simulate a DS plugin
-
-In this call, be sure that the ``HOST_IP`` env variable is set correctly. Now, a call to the ``pl-simpledsapp``:
+In this call, be sure that the ``HOST_IP`` env variable is set correctly. Now, a call to the ``pl-pacsretrieve``:
 
 ```bash
 pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
@@ -300,10 +234,10 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
                         "key":          "%meta-store"
                 },
                 "localSource": {
-                        "path":         "/neuro/users/rudolphpienaar/Pictures"
+                        "path":         "/hostFS/pfconFS/chris/feed_1/data
                 },
                 "localTarget": {
-                        "path":         "/home/rudolph/tmp/Pictures",
+                        "path":         "/hostFS/pfconFS/chris/feed_1/pl-pacsretrieve/data,
                         "createDir":    true
                 },
                 "specialHandling": {
@@ -323,13 +257,13 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
             },
 
             "meta-compute":  {
-                "cmd":      "$execshell $selfpath/$selfexec --sleepLength 0 --prefix out- /share/incoming /share/outgoing",
+                "cmd":      "$execshell $selfpath/$selfexec --pfdcm 10.17.24.163:5015 --PACSservice orthanc --pfurlQuiet --priorHitsTable results.json --indexList 1,2,3  /share/incoming /share/outgoing",
                 "auid":     "rudolphpienaar",
-                "jid":      "89",
+                "jid":      "2",
                 "threaded": true,
                 "container":   {
                         "target": {
-                            "image":            "fnndsc/pl-simpledsapp",
+                            "image":            "fnndsc/pl-pacsretrieve",
                             "cmdParse":         true
                         },
                         "manager": {
@@ -339,7 +273,7 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
                                 "meta-store":   "key",
                                 "serviceType":  "docker",
                                 "shareDir":     "%shareDir",
-                                "serviceName":  "89"
+                                "serviceName":  "2"
                             }
                         }
                 },
