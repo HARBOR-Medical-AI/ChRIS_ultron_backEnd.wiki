@@ -122,7 +122,9 @@ alias dss="docker service rm "
 Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in turn ask each of ``pfioh`` and ``pman`` ``hello`` and return the response.
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+        --httpResponseBodyParse \
+        --jsonwrapper 'payload' --msg \
 '{  "action": "hello",
     "meta": {
                 "askAbout":     "sysinfo",
@@ -136,7 +138,9 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in t
 To find the status on a job, say job ``2`` as in the ``pl-pacsretrieve`` examples below, use
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+        --httpResponseBodyParse --jsonwrapper 'payload' \
+        --msg \
 '{  "action": "status",
     "meta": {
                 "remote": {
@@ -155,7 +159,10 @@ In these calls, be sure that the ``HOST_IP`` env variable is set correctly, also
 First, a ``pl-pacsquerry`` plugin:
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+./pfurl --verb POST --raw \
+        --http ${HOST_IP}:5005/api/v1/cmd \
+        --httpResponseBodyParse --jsonwrapper 'payload' \
+        --msg '
         {   "action": "coordinate",
             "threadAction":     true,
             "meta-store": {
@@ -221,7 +228,10 @@ First, a ``pl-pacsquerry`` plugin:
 In this call, be sure that the ``HOST_IP`` env variable is set correctly. Now, a call to the ``pl-pacsretrieve``:
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+pfurl --verb POST --raw \
+      --http ${HOST_IP}:5005/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload' \
+      --msg '
         {   "action": "coordinate",
             "threadAction":     true,
             "meta-store": {
