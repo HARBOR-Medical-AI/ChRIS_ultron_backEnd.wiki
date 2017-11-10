@@ -133,14 +133,14 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in t
 ```
 ### Status
 
-To find the status on a job, say job ``89`` as in the examples below, use
+To find the status on a job, say job ``2`` as in the ``pl-pacsretrieve`` examples below, use
 
 ```bash
 ./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg \
 '{  "action": "status",
     "meta": {
                 "remote": {
-                               "key":          "89"
+                               "key":          "2"
                           },
                 "service":       "host"
             }
