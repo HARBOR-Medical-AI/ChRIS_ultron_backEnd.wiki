@@ -412,6 +412,22 @@ pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyPars
         }
 '
 ```
+## Checking on the status of a job
+
+To check on the status of a job, use the key store jid as a key:
+
+```
+        pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+        {   "action":           "status",
+            "threadAction":     true,
+            "meta": {
+                "remote": {
+                        "key":          "89"
+                }
+            }
+        }'
+```
+
 
 ## Debugging without using containers
 
