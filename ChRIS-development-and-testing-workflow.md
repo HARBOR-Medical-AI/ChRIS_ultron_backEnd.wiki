@@ -34,7 +34,7 @@ Open another terminal and run
 ```bash
 docker ps
 ```
-Find from the previous output the name of the container running the Django server in interactive mode (usually *chrisultronbackend_chris_dev_run_1*) and run the tests within that container. Eg.:
+Find out from the previous output the name of the container running the Django server in interactive mode (usually *chrisultronbackend_chris_dev_run_1*) and run the tests within that container. Eg.:
 
 ```bash
 docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test
