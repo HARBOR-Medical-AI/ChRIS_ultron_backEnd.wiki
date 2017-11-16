@@ -2,7 +2,7 @@
 
 ## Abstract
 
-This page describes how to quickly get the set of services comprising the backend up and running fro development and how to run the automated tests.
+This page describes how to quickly get the set of services comprising the backend up and running for development and how to run the automated tests.
 
 ## Preconditions
 
