@@ -1,0 +1,41 @@
+# ChRIS development and testing
+
+## Abstract
+
+This page describes how to quickly get the set of services comprising the backend up and running fro development and how to run the automated tests.
+
+## Preconditions
+
+### Backend user
+
+At least one user with name/password combination as
+
+* ``chris``/``chris1234``
+
+### Containerized data/processing services:
+
+* ``pfcon``
+* ``pfioh``
+* ``pman``
+
+### Instantiate CUBE
+
+Start CUBE from the repository source directory, running
+
+```bash
+*make*
+```
+
+After running this script all the automated tests should have successfully run and a Django development server should be running in interactive mode in this terminal.
+
+## Rerun automated tests after modifying source code
+
+Open another terminal and run 
+```bash
+docker ps
+```
+Find from the previous output the name of the container running the Django server in interactive mode (usually *chrisultronbackend_chris_dev_run_1*) and run the tests within that container. Eg.:
+
+```bash
+docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test
+```
