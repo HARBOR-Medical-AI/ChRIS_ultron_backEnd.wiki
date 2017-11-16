@@ -25,7 +25,7 @@ must be created when prompted to by the following make script
 
 ### Instantiate CUBE
 
-Start CUBE from the repository source directory, running the make bash script
+Start CUBE from the repository source directory by running the make bash script
 
 ```bash
 ./docker-make-chris_dev.sh
