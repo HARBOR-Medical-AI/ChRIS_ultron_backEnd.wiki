@@ -9,26 +9,28 @@ This page describes how to quickly get the set of services comprising the backen
 ### Currently tested platforms
 Ubuntu (16.04/17.04/17.10) and MAC OS X 10.11+
 
-### Backend user
-
-At least one user with name/password combination as
-
-* ``chris``/``chris1234``
-
 ### Containerized data/processing services:
 
 * ``pfcon``
 * ``pfioh``
 * ``pman``
 
+### Backend user
+
+At least one user with name/password combination as
+
+* ``chris``/``chris1234``
+
+must be created when prompted to by the following make script
+
 ### Instantiate CUBE
 
-Start CUBE from the repository source directory, running
+Start CUBE from the repository source directory, running the make bash script
 
 ```bash
 ./docker-make-chris_dev.sh
 ```
-All the steps performed by the above bash script are properly documented in the script itself. 
+All the steps performed by the above script are properly documented in the script itself. 
 
 After running this script all the automated tests should have successfully run and a Django development server should be running in interactive mode in this terminal.
 
