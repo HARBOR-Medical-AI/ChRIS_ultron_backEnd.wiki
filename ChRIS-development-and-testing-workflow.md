@@ -23,8 +23,9 @@ At least one user with name/password combination as
 Start CUBE from the repository source directory, running
 
 ```bash
-*make*
+./docker-make-chris_dev.sh
 ```
+All the steps performed by the above bash script are properly documented in the script itself. 
 
 After running this script all the automated tests should have successfully run and a Django development server should be running in interactive mode in this terminal.
 
