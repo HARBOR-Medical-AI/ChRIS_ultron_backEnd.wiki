@@ -43,3 +43,5 @@ Find out from the previous output the name of the container running the Django s
 ```bash
 docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test
 ```
+
+After running the tests the ./FS/remote directory **must** be empty otherwise it means some error has occurred.
