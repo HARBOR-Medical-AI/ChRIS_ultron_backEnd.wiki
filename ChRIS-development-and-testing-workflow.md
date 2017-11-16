@@ -23,7 +23,7 @@ At least one user with name/password combination as
 
 must be created when prompted to by the following make script
 
-### Instantiate CUBE
+## Instantiate CUBE
 
 Start CUBE from the repository source directory by running the make bash script
 
