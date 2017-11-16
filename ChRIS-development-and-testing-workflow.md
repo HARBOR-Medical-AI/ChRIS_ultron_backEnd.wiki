@@ -7,9 +7,9 @@ This page describes how to quickly get the set of services comprising the backen
 ## Preconditions
 
 ### Currently tested platforms
-*``Docker 17.04.0+``
-*``Docker Compose 1.10.0+``
-*``Ubuntu (16.04/17.04/17.10) and MAC OS X 10.11+``
+* ``Docker 17.04.0+``
+* ``Docker Compose 1.10.0+``
+* ``Ubuntu (16.04/17.04/17.10) and MAC OS X 10.11+``
 
 ### Containerized data/processing services:
 
