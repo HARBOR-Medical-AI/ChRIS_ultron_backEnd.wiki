@@ -6,6 +6,9 @@ This page describes how to quickly get the set of services comprising the backen
 
 ## Preconditions
 
+### Currently tested platforms
+Ubuntu (16.04/17.04/17.10) and MAC OS X 10.11+
+
 ### Backend user
 
 At least one user with name/password combination as
