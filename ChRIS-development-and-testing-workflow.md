@@ -42,10 +42,22 @@ Open another terminal and run
 ```bash
 docker ps
 ```
-Find out from the previous output the name of the container running the Django server in interactive mode (usually *chrisultronbackend_chris_dev_run_1*) and run the tests within that container. Eg.:
+Find out from the previous output the name of the container running the Django server in interactive mode (usually *chrisultronbackend_chris_dev_run_1*) and run the Unit tests and Integration tests within that container. For instance to run only the Unit tests:
 
 ```bash
-docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test
+docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test --exclude-tag integration
 ```
 
-After running the tests the ./FS/remote directory **must** be empty otherwise it means some error has occurred and you should manually empty it.
+To run only the Integration tests:
+
+```bash
+docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test --tag integration
+```
+
+To run all the tests:
+
+```bash
+docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test 
+```
+
+After running the Integration tests the ./FS/remote directory **must** be empty otherwise it means some error has occurred and you should manually empty it.
