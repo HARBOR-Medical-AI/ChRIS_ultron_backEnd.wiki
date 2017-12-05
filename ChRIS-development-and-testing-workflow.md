@@ -61,3 +61,11 @@ docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test
 ```
 
 After running the Integration tests the ./FS/remote directory **must** be empty otherwise it means some error has occurred and you should manually empty it.
+
+## Check code coverage of the automated tests
+Make sure the **chris_backend/** dir is writable. Then type:
+
+```bash
+docker exec -it chrisultronbackend_chris_dev_run_1 coverage run --source=feeds,plugins manage.py test
+docker exec -it chrisultronbackend_chris_dev_run_1 coverage report
+```
