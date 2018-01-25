@@ -34,9 +34,13 @@ Repeat for other services if/as necessary
     - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon/pfcon.py
 ```
 
-### Add a breakpoint to ``charm.py``
+### Add a break to processing flow
 
-If the system needs to be debugged during testing, Add a ``pudb.set_trace()`` to a relevant line of code in ``charm.py``. At time of writing, I use a breakpoint on line 503.
+It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* meaningful processing has started. In the current CUBE, there is a logical break in "Step 10 -- Running the django unit tests" where the script stops to ask if it should delete a prior database. This of course assumes that CUBE has been at least *once* prior. 
+
+#### Add a breakpoint to ``charm.py``
+
+Alternatively. add a breakpoint to ``charm.py``. with a ``pudb.set_trace()`` to a relevant line of code. At time of writing, I use a breakpoint in the ``app_service()`` method before the conditional call to ``self.app_service_fsplugin_setup()`` (around line 495).
 
 If tests run fine, but subsequent use cases, fail, then simply wait until CUBE has been fully instantiated.
 
