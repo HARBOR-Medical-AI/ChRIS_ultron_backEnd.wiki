@@ -40,7 +40,7 @@ It is important to meaningfully pause/stop the flow of setup execution in CUBE. 
 
 #### Add a breakpoint to ``charm.py``
 
-Alternatively. add a breakpoint to ``charm.py``. with a ``pudb.set_trace()`` to a relevant line of code. At time of writing, I use a breakpoint in the ``app_service()`` method before the conditional call to ``self.app_service_fsplugin_setup()`` (around line 495).
+Alternatively. add a breakpoint to ``charm.py`` with a ``pudb.set_trace()`` to a relevant line of code. At time of writing, I use a breakpoint in the ``app_service()`` method before the conditional call to ``self.app_service_fsplugin_setup()`` (around line 495).
 
 If tests run fine, but subsequent use cases, fail, then simply wait until CUBE has been fully instantiated.
 
@@ -67,7 +67,7 @@ The simplest way to debug is to open four terminals. Each terminal will be used 
 
 Once execution pauses at the breakpoint, stop the target services and restart in an interactive manner. This keeps the terminal output much more current.
 
-There is stop/restart order dependency. First ``pfcon``, then ``pfioh``, and then ``pman``.
+There is stop/restart order dependency. First ``pfcon``, then ``pfioh`` and  ``pman`` in any order (or even together).
 
 The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below.
 
