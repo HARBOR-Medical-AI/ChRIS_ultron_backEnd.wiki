@@ -31,7 +31,7 @@ Repeat for other services if/as necessary
 #### pfcon
 
 ```bash
-    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon
+    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon/pfcon.py
 ```
 
 ### Add a breakpoint to ``charm.py``
