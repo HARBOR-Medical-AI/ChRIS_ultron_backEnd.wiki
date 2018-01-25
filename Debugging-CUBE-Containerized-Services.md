@@ -1,70 +1,38 @@
 # Debugging CUBE Containerized Services
 
 ## Abstract
-CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services. Essentially, instructions on stopping and rerunning ``pman`` within a container is provided as an example.
+CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services ``pfcon``, ``pfioh``, and ``pfcon`` *within* their respective containers.
 
 ## Introduction
 Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. An initial strategy is to first debug these services outside of ChRIS in a non-containerized setup. If all works "outside" of ChRIS, then a next step is running the services in containers and talking to them from another container, and finally, calling the services via CUBE.
 
-The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service to debug and restart in an interactive mode. Using a ``docker logs --follow`` is often not reactive enough, hence the recommendation is to stop and restart each service.
+The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service to debug and restart in an interactive mode.
+
+Also, in order to fully debug, the source code of the particular service needs to be volume mapped into its respective container in the correct place. This necessitates small transitory changes to the ``docker-compose.yml``.
 
 ## Preconditions
 
 ### Map the service source repo tree into the relevant container
 
-Assuming we want to debug the ``pman`` source code as well, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
+Let's assume we want to debug the ``pman`` source code in a running active ``pman`` container. Further, let's assume we have checked out the ``pman`` repository at the same tree level as the ``ChRIS_ultron_backend`` repo. Now, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
 
 #### pman
 ```bash
-    - ../pman:/usr/local/pman
+      - ../pman/pman/pman.py:/usr/local/lib/python3.5/dist-packages/pman/pman.py
 ```
 
-This assumes that the ``pman`` code is located one level up in the directory tree. Repeat of course for other services if necessary
+Repeat for other services if/as necessary
 
 #### pfioh
 ```bash
-    - ../pfioh:/usr/local/pfioh
+    - ../pfioh/pfioh/pfioh.py:/usr/lib/python3.5/site-packages/pfioh/pfioh.py
 ```
 
 #### pfcon
 
 ```bash
-    - ../pfcon:/usr/local/pfcon
+    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon
 ```
-
-### Adjust the container entry point
-
-By default, the ``docker-entrypoint.py`` will assume the command to run is located at
-
-#### pman
-```bash
-/usr/local/bin/pman
-```
-
-and has some code to that effect
-
-```python
-def pman_do(args, unknown):
-
-    str_otherArgs   = ' '.join(unknown)
-
-    str_CMD = "/usr/local/bin/pman %s" % (str_otherArgs)
-    # str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
-    return str_CMD
-```
-
-but by volume mounting the source tree into the container, this entry point needs to be changed to
-
-```python
-def pman_do(args, unknown):
-
-    str_otherArgs   = ' '.join(unknown)
-
-    # str_CMD = "/usr/local/bin/pman %s" % (str_otherArgs)
-    str_CMD = "/usr/local/pman/bin/pman %s" % (str_otherArgs)
-    return str_CMD
-```
-**Note -- you will need to rebuild the container after changing the docker entry point script.**
 
 ### Add a breakpoint to ``charm.py``
 
@@ -141,7 +109,9 @@ Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in t
 In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+        --httpResponseBodyParse --jsonwrapper 'payload'     \
+        --msg '
         {   "action": "coordinate",
             "threadAction":     true,
             "meta-store": {
@@ -208,7 +178,9 @@ In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload'     \
+      --msg '
         {   "action": "coordinate",
             "threadAction":     true,
             "meta-store": {
