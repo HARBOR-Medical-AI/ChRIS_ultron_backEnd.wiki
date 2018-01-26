@@ -55,6 +55,12 @@ From the CUBE repo dir, run
 *make* local
 ```
 
+or, if you have *local* docker images:
+
+```bash
+*make* local
+```
+
 ## Debug setup
 
 ### Create an "environment"
@@ -72,7 +78,9 @@ Once execution pauses at the breakpoint, stop the target services and restart in
 
 There is stop/restart order dependency. First ``pfcon``, then ``pfioh`` and  ``pman`` in any order (or even together).
 
-The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below.
+The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below. Also, the *local* in the below is only for cases where you have actually built local docker images (see the ``Dockerfile``) of each repo. 
+
+In many cases, esp with a source file mapping, the *local* is not needed.
 
 
 #### pfcon
