@@ -34,6 +34,9 @@ Repeat for other services if/as necessary
     - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon/pfcon.py
 ```
 
+Note that though these service comprise many files (as witnessed in their respective repos), for the overwhelming majority of debug cases you will be interested in only one file per service as shown above.
+
+
 ### Add a break to processing flow
 
 It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* meaningful processing has started. In the current CUBE, there is a logical break in "Step 10 -- Running the django unit tests" where the script stops to ask if it should delete a prior database. This of course assumes that CUBE has been at least *once* prior. 
