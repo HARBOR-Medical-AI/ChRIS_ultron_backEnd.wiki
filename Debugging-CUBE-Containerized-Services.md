@@ -39,7 +39,13 @@ Note that though these service comprise many files (as witnessed in their respec
 
 ### Add a break to processing flow
 
-It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* real processing has started. In the current CUBE, there is a logical break in "Step 10 -- Running the django unit tests" where the script stops to ask if it should delete a prior database. This of course assumes that CUBE has been at least *once* prior. 
+It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* real processing has started. In the current CUBE, this is best effected by starting the management script with a ``-p`` flag, 
+
+```
+*make* -p
+```
+
+and when execution pauses, to remove and restart the relevant services (see below).
 
 #### Add a breakpoint to ``charm.py``
 
@@ -52,7 +58,7 @@ If tests run fine, but subsequent use cases, fail, then simply wait until CUBE h
 From the CUBE repo dir, run
 
 ```bash
-*make* local
+*make*
 ```
 
 or, if you have *local* docker images:
@@ -81,7 +87,6 @@ There is stop/restart order dependency. First ``pfcon``, then ``pfioh`` and  ``p
 The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below. Also, the *local* in the below is only for cases where you have actually built local docker images (see the ``Dockerfile``) of each repo. 
 
 In many cases, esp with a source file mapping, the *local* is not needed.
-
 
 #### pfcon
 
