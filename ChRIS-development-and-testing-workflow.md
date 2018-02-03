@@ -54,6 +54,13 @@ To run only the Integration tests:
 docker exec -it chrisultronbackend_chris_dev_run_1 python manage.py test --tag integration
 ```
 
+To run only the Integration tests if the environment has not been restarted in interactive mode (usual for debugging when the make script has been passed a ``-i``:
+
+```bash
+docker exec -it chrisultronbackend_chris_dev_1 python manage.py test --tag integration
+```
+
+
 To run all the tests:
 
 ```bash
