@@ -10,20 +10,13 @@ This page describes how to quickly get the set of services comprising the backen
 * ``Docker 17.04.0+``
 * ``Docker Compose 1.10.0+``
 * ``Ubuntu (16.04/17.04/17.10) and MAC OS X 10.11+``
+* Make sure to add your computer user to the ``docker group`` in your machine
 
 ### Containerized data/processing services:
 
 * ``pfcon``
 * ``pfioh``
 * ``pman``
-
-### Backend user
-
-At least one user with name/password combination as
-
-* ``chris``/``chris1234``
-
-must be created when prompted to by the following make script
 
 ## Instantiate CUBE
 
