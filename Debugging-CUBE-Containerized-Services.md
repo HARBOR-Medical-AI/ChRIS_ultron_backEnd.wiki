@@ -14,7 +14,7 @@ In order to fully debug, the source code of the particular service needs to be v
 
 ### Create a host entry for ``pfcon_service``
 
-The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in your ``/etc/hosts`` for host called ``pfcon_service``. For example,
+The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in your ``/etc/hosts`` for a host called ``pfcon_service``. For example,
 
 ```bash
     10.17.24.108    pfcon_service
