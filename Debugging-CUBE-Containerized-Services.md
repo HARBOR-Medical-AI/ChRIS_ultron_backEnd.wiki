@@ -12,6 +12,16 @@ In order to fully debug, the source code of the particular service needs to be v
 
 ## Preconditions
 
+### Create a host entry for ``pfcon_service``
+
+The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in your ``/etc/hosts`` for host called ``pfcon_service``. For example,
+
+```bash
+    10.17.24.108    pfcon_service
+```
+
+where the IP *must* be the IP of the machine you are running on.
+
 ### Map the service source repo tree into the relevant container
 
 Let's assume we want to debug the ``pman`` source code in a running active ``pman`` container. Further, let's assume we have checked out the ``pman`` repository at the same tree level as the ``ChRIS_ultron_backend`` repo. Now, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
