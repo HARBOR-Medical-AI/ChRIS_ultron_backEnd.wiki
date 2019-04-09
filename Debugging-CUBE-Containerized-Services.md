@@ -14,13 +14,13 @@ In order to fully debug, the source code of the particular service needs to be v
 
 ### Create a host entry for ``pfcon_service``
 
-The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in your ``/etc/hosts`` for a host called ``pfcon_service``. For example,
+The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in the ``/etc/hosts`` of the ``chris_dev_backend`` container for a host ``pfcon_service``. For example,
 
 ```bash
     10.17.24.108    pfcon_service
 ```
 
-where the IP *must* be the IP of the machine you are running on.
+where the IP *must* be the hots IP of the machine you are running on.
 
 ### Map the service source repo tree into the relevant container
 
@@ -28,20 +28,20 @@ Let's assume we want to debug the ``pman`` source code in a running active ``pma
 
 #### pman
 ```bash
-      - ../pman/pman/pman.py:/usr/local/lib/python3.5/dist-packages/pman/pman.py
+      - ../pman/pman/pman.py:/usr/local/lib/python3.6/dist-packages/pman/pman.py
 ```
 
 Repeat for other services if/as necessary
 
 #### pfioh
 ```bash
-    - ../pfioh/pfioh/pfioh.py:/usr/lib/python3.5/site-packages/pfioh/pfioh.py
+    - ../pfioh/pfioh/pfioh.py:/usr/lib/python3.6/site-packages/pfioh/pfioh.py
 ```
 
 #### pfcon
 
 ```bash
-    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.5/dist-packages/pfcon/pfcon.py
+    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.6/dist-packages/pfcon/pfcon.py
 ```
 
 Note that though these service comprise many files (as witnessed in their respective repos), for the overwhelming majority of debug cases you will be interested in only one file per service as shown above.
