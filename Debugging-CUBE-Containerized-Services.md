@@ -17,10 +17,15 @@ In order to fully debug, the source code of the particular service needs to be v
 The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in the ``/etc/hosts`` of the ``chris_dev_backend`` container for a host ``pfcon_service``. For example,
 
 ```bash
-    10.17.24.108    pfcon_service
+    10.23.130.106    pfcon_service
 ```
 
-where the IP *must* be the hots IP of the machine you are running on.
+where the IP *must* be the host IP of the machine you are running on. If you are using the standard FNNDSC bash environment with appropriate aliases, you could do:
+
+```bash
+    dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"
+    dkee chris_dev "cat /etc/hosts"
+```
 
 ### Map the service source repo tree into the relevant container
 
