@@ -117,10 +117,10 @@ Now, do
 
 | Terminal 1        | Terminal 2       |
 | ---------------   | ---------------- | 
-| `*destroy* ;      |                  |
+| `*destroy* ;`     |                  |
 | `sudo rm -fr FS ;`|                  |
-| `rm -fr FS ;      |                  |
-| *make* -d -p`     | (nothing)        |
+| `rm -fr FS ;`     |                  |
+| `*make* -d -p`    | (nothing)        |
 
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
@@ -143,14 +143,14 @@ export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 
 | Terminal 1        | Terminal 2       |
 | ---------------   | ---------------- | 
-|                   | # First do this  |
-|                   | dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"             |
-|  (wait)           | *make* -r pfcon local |
+|                   | `# First do this`  |
+|                   | `dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"`             |
+|  (wait)           | `*make* -r pfcon local` |
 
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
-| # Then do this  | # And finally    | 
-| *make* -r pfioh | *make* -r pman   |
+| `# Then do this`  | `# And finally`    | 
+| `*make* -r pfioh` | `*make* -r pman`   |
 
 
 ## Simulate CUBE calls
