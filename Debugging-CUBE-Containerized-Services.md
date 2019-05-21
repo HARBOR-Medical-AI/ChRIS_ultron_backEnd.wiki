@@ -27,6 +27,19 @@ where the IP *must* be the host IP of the machine you are running on. If you are
     dkee chris_dev "cat /etc/hosts"
 ```
 
+where
+
+```bash
+function dkee {
+        NAME=$1
+        CMD="$2"
+        ID=$(dkl | grep $NAME | head -n 1 | awk '{print $1}')
+        docker exec $ID  bash -c "$CMD"
+}
+```
+
+and ``dkee`` is a function that "executes" and "exits" some command within a container regex.
+
 ### Map the service source repo tree into the relevant container
 
 Let's assume we want to debug the ``pman`` source code in a running active ``pman`` container. Further, let's assume we have checked out the ``pman`` repository at the same tree level as the ``ChRIS_ultron_backend`` repo. Now, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
