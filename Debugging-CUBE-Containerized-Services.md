@@ -4,7 +4,7 @@
 CUBE is a complex software infrastructure, comprising the main core backend, as well as a constellation of ancillary services. Usually, if things break, the first place to start debugging is to make sure the ancillary services are all OK. This page documents a workflow that can be useful in debugging these CUBE services ``pfcon``, ``pfioh``, and ``pman`` *within* their respective containers.
 
 ## Introduction
-Due to the distributed and containerized nature of CUBE, debugging the ancillary services, ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. An initial strategy is to first debug these services outside of ChRIS in a non-containerized setup. If all works "outside" of ChRIS, then a next step is running the services in containers and talking to them from another container, and finally, calling the services via CUBE.
+Due to the distributed and containerized nature of CUBE, debugging the ancillary services ``pfcon``, ``pfioh``, and ``pman`` can be particularly difficult. An initial strategy is to first debug these services outside of ChRIS in a non-containerized setup. If all works "outside" of ChRIS, then a next step is running the services in containers and talking to them from another container, and finally, calling the services via CUBE.
 
 The workflow is to start the whole CUBE system containerized. Then, once all the services are up, to pause and take down each service in turn and restart in an interactive mode. This allows for much more responsive console response, and, if a source file mapping is effected into the container (see below), allows for interactive debugging.
 
@@ -77,13 +77,13 @@ and when execution pauses, to remove and restart the relevant services (see belo
 
 #### Add a breakpoint to ``charm.py``
 
-Alternatively. add a breakpoint to ``charm.py`` with a ``pudb.set_trace()`` to a relevant line of code. At time of writing, I use a breakpoint in the ``app_service()`` method before the conditional call to ``self.app_service_fsplugin_setup()`` (around line 495).
+Additionally. add a breakpoint to ``charm.py`` with a ``pudb.set_trace()`` to a relevant line of code. At time of writing (May 2019), a good place to "break" is in the ``app_service_call()`` method of ``charm.py``.
 
 If tests run fine, but subsequent use cases, fail, then simply wait until CUBE has been fully instantiated.
 
 ### Run the dockerized CUBE
 
-From the CUBE repo dir, run
+From the CUBE repo dir, run (add a ``-d`` for debugging verbosity)
 
 ```bash
 *make*
@@ -99,14 +99,33 @@ or, if you have *local* docker images:
 
 ### Create an "environment"
 
-The simplest way to debug is to open four terminals. Each terminal will be used to run a specific service. Typically from left to right the terminals should be anchored in the following source repositories:
+The simplest way to debug is to open four terminals, say in a grid. In each terminal `cd` to the `CUBE` source repo. 
 
+Each terminal will be used to run a specific service. 
 
-| Terminal 1    | Terminal 2    | Terminal 3  | Terminal 4 |
-| ------------- |:-------------:| -----------:| ----------:| 
-| pfurl         | pfcon         | pfioh       | pman       |
+| Terminal 1      | Terminal 2       |
+| --------------- | ---------------- | 
+| `cd <CUBErepo>` | `cd <CUBErepo>`  |
+
+| Terminal 2      | Terminal 3       |
+| --------------- | ---------------- | 
+| `cd <CUBErepo>` | `cd <CUBErepo>`  | 
 
 ### Stop services and restart in interactive mode
+
+Now, do
+
+| Terminal 1        | Terminal 2       |
+| ---------------   | ---------------- | 
+| `*destroy* ;      |                  |
+| `sudo rm -fr FS ;`|                  |
+| `rm -fr FS ;      |                  |
+| *make* -d -p`     | (nothing)        |
+
+| Terminal 2      | Terminal 3       |
+| --------------- | ---------------- | 
+| (nothing) | (nothing) | 
+
 
 Once execution pauses at the breakpoint, stop the target services and restart in an interactive manner. This keeps the terminal output much more current.
 
@@ -116,24 +135,23 @@ The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature fo
 
 In many cases, esp with a source file mapping, the *local* is not needed.
 
-#### pfcon
+Now, do
 
 ```bash
-*make* -r pfcon local
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 ```
 
+| Terminal 1        | Terminal 2       |
+| ---------------   | ---------------- | 
+|                   | # First do this  |
+|                   | dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"             |
+|  (wait)           | *make* -r pfcon local |
 
-#### pfioh
+| Terminal 2      | Terminal 3       |
+| --------------- | ---------------- | 
+| # Then do this  | # And finally    | 
+| *make* -r pfioh | *make* -r pman   |
 
-```bash
-*make* -r pfioh local
-```
-
-#### pman
-
-```bash
-*make* -r pman local
-```
 
 ## Simulate CUBE calls
 
