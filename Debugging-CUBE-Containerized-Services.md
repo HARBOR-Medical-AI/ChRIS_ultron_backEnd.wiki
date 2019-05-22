@@ -12,34 +12,6 @@ In order to fully debug, the source code of the particular service needs to be v
 
 ## Preconditions
 
-### Create a host entry for ``pfcon_service``
-
-The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in the ``/etc/hosts`` of the ``chris_dev_backend`` container for a host ``pfcon_service``. For example,
-
-```bash
-    10.23.130.106    pfcon_service
-```
-
-where the IP *must* be the host IP of the machine you are running on. If you are using the standard FNNDSC bash environment with appropriate aliases, you could do:
-
-```bash
-    dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"
-    dkee chris_dev "cat /etc/hosts"
-```
-
-where
-
-```bash
-function dkee {
-        NAME=$1
-        CMD="$2"
-        ID=$(dkl | grep $NAME | head -n 1 | awk '{print $1}')
-        docker exec $ID  bash -c "$CMD"
-}
-```
-
-and ``dkee`` is a function that "executes" and "exits" some command within a container regex.
-
 ### Map the service source repo tree into the relevant container
 
 Let's assume we want to debug the ``pman`` source code in a running active ``pman`` container. Further, let's assume we have checked out the ``pman`` repository at the same tree level as the ``ChRIS_ultron_backend`` repo. Now, in the ``docker-compose.yml`` add the following line to the ``volumes:`` section of the ``pman_service``:
@@ -140,6 +112,35 @@ Now, do
 ```bash
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 ```
+
+### Create a host entry for ``pfcon_service``
+
+The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in the ``/etc/hosts`` of the ``chris_dev_backend`` container for a host ``pfcon_service``. For example,
+
+```bash
+    10.23.130.106    pfcon_service
+```
+
+where the IP *must* be the host IP of the machine you are running on. If you are using the standard FNNDSC bash environment with appropriate aliases, you could do (use appropriate IP for your host):
+
+```bash
+    dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"
+    dkee chris_dev "cat /etc/hosts"
+```
+
+where
+
+```bash
+function dkee {
+        NAME=$1
+        CMD="$2"
+        ID=$(dkl | grep $NAME | head -n 1 | awk '{print $1}')
+        docker exec $ID  bash -c "$CMD"
+}
+```
+
+and ``dkee`` is a function that "executes" and "exits" some command within a container regex.
+
 
 | Terminal 1        | Terminal 2       |
 | ---------------   | ---------------- | 
