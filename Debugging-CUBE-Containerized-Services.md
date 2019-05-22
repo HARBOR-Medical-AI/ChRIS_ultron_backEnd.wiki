@@ -151,7 +151,7 @@ and ``dkee`` is a function that "executes" and "exits" some command within a con
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
 | `# Then do this`  | `# And finally`    | 
-| `*make* -r pfioh` | `*make* -r pman`   |
+| `*make* -r pfioh local` | `*make* -r pman local`   |
 
 
 ## Simulate CUBE calls
