@@ -131,6 +131,7 @@ where the IP *must* be the host IP of the machine you are running on. If you are
 where
 
 ```bash
+alias dkl='docker ps -a'
 function dkee {
         NAME=$1
         CMD="$2"
