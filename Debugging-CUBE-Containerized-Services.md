@@ -99,6 +99,12 @@ Now, do
 | (nothing) | (nothing) | 
 
 
+for ease of copy/paste, the command in terminal 1 is
+
+```bash
+*destroy* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p local
+```
+
 Once execution pauses at the breakpoint, stop the target services and restart in an interactive manner. This keeps the terminal output much more current.
 
 There is stop/restart order dependency. First ``pfcon``, then ``pfioh`` and  ``pman`` in any order (or even together).
