@@ -130,7 +130,7 @@ The idea behind this debugging approach is to first start services with ``docker
 where the IP *must* be the host IP of the machine you are running on. If you are using the standard FNNDSC bash environment with appropriate aliases, you could do (use appropriate IP for your host):
 
 ```bash
-    dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"
+    dkee chris_dev "echo '${HOST_IP}   pfcon_service' >> /etc/hosts"
     dkee chris_dev "cat /etc/hosts"
 ```
 
