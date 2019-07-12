@@ -152,7 +152,7 @@ and ``dkee`` is a function that "executes" and "exits" some command within a con
 | Terminal 1        | Terminal 2       |
 | ---------------   | ---------------- | 
 |                   | `# First do this`  |
-|                   | `dkee chris_dev "echo '10.23.130.106   pfcon_service' >> /etc/hosts"`             |
+|                   | `dkee chris_dev "echo '${HOST_IP}   pfcon_service' >> /etc/hosts"`             |
 |  (wait)           | `*make* -r pfcon local` |
 
 | Terminal 2      | Terminal 3       |
