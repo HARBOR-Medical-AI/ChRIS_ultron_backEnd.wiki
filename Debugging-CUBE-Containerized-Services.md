@@ -92,7 +92,7 @@ Now, do
 | `*destroy* ;`     |                  |
 | `sudo rm -fr FS ;`|                  |
 | `rm -fr FS ;`     |                  |
-| `*make* -d -p` local   | (nothing)        |
+| `*make* -d -p local`   | (nothing)        |
 
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
