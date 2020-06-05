@@ -90,7 +90,7 @@ pfurl --auth chris:chris1234                               \
 
 ```
 
-## Register first DS plugin
+## Upload and register first DS plugin
 
 ```
 
