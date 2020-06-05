@@ -1,5 +1,26 @@
 # ChRIS FS->DS->DS plugin workflow summary
 
+## Abstract
+ The MICCAI work flow consists of 3 plug-ins.
+ 1) An FS plug-in `pl-test_data_generator` that initializes the feed and contains the test data
+ 2) A DS plug-in `pl-classification_test` that tests the classifier on the test data from the previous plug-in
+ 3) A DS plug-in `pl-cni_challenge_evaluation` that evaluates the test results from the previous plug-in and generates an accuracy score
+
+The overall linear work-flow looks like the below
+
+```
+`pl-test_data_generator` -> `pl-classification_test` -> `pl-cni_challenge_evaluation`
+```
+
+
+## Assumptions
+1. You have a CUBE instance already up and running and listening at port 8080
+2. You have instantiated CUBE without integration tests
+3. You are using a python virtual environment to execute the following commands
+4. You have libraries like pfurl, httpie, swift-client, installed in the virtual env
+
+Open a new terminal and get inside the python virtual environment and follow the below steps in order
+
 ## Set some convenience environment variables
 
 ```
