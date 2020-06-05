@@ -7,8 +7,9 @@ alias pfurl='docker run --rm --name pfurl fnndsc/pfurl'
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
 
+docker run --rm -v /tmp/json:/json sandip117/pl-test_data_generator test_data_generator.py --savejson /json
 
-./swiftCtl.sh -A push -D $(pwd)/ai_test -P chris/uploads/DICOM/dataset1
+http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_image=sandip117/pl-test_data_generator descriptor_file@/tmp/json/Test_data_generator.json public_repo=https://github.com/sandip117/pl-test_data_generator name=test_data_generator 
 
 
 
@@ -28,13 +29,13 @@ pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
 
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-pfurl --auth chris:chris1234 --verb POST                         \
-      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/5/instances/ \
-      --content-type application/vnd.collection+json             \
+pfurl --auth chris:chris1234 --verb POST                          \
+      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/13/instances/ \
+      --content-type application/vnd.collection+json              \
       --jsonwrapper 'template' --msg '
 {"data":
     [{"name":"dir",
-      "value":"chris/uploads/DICOM/dataset1"}
+      "value":"/usr/src/data"}
     ]
 }' \
 --quiet --jsonpprintindent 4
