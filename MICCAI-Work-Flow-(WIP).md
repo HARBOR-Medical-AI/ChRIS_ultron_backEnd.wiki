@@ -11,16 +11,17 @@ alias pfurl='docker run --rm --name pfurl fnndsc/pfurl'
 
 ```
 
+## Upload and register the FS plugin
+```
 docker run --rm -v /tmp/json:/json sandip117/pl-test_data_generator test_data_generator.py --savejson /json
 
 http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_image=sandip117/pl-test_data_generator descriptor_file@/tmp/json/Test_data_generator.json public_repo=https://github.com/sandip117/pl-test_data_generator name=test_data_generator 
 
-
-
-
-
 ```
 
+## Clear pman DB
+
+```
 pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
       --jsonwrapper 'payload' --msg \
  '{  "action": "DBctl",
@@ -29,7 +30,10 @@ pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
          }
  }' --quiet --jsonpprintindent 4
 
-//////////////////////////////////////////////////////////////////////////////////////////////
+```
+## Create the Feed
+
+```
 
 pfurl --auth chris:chris1234 --verb POST                          \
       --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/13/instances/ \
@@ -41,17 +45,21 @@ pfurl --auth chris:chris1234 --verb POST                          \
     ]
 }' \
 --quiet --jsonpprintindent 4
+```
 
-/////////////////////////////////////////////////////////////////////////////////////////////
+## Query and register output files
 
+```
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
       --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/instances/1/   \
       --content-type application/vnd.collection+json       \
       --quiet --jsonpprintindent 4
 
-/////////////////////////////////////////////////////////////////////////////////////////////
+```
+## Check the list of the files
 
+```
 
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
@@ -59,8 +67,11 @@ pfurl --auth chris:chris1234                               \
       --content-type application/vnd.collection+json       \
       --quiet --jsonpprintindent 4
 
+```
 
-//////////////////////////////////////////////////////////////////////////////////////////////
+## Register first DS plugin
+
+```
 
 docker run --rm -v /tmp/json:/json aiwc/classification_test classification_test.py --savejson /json
 
@@ -68,10 +79,10 @@ docker run --rm -v /tmp/json:/json aiwc/classification_test classification_test.
 
 http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_image=aiwc/classification_test descriptor_file@/tmp/json/classification_test.json public_repo=https://github.com/aichung/pl-classification_test name=classification_test
 
+```
+## Run the DS plugin
 
-
-///////////////////////////////////////////////////////////////////////////////////////////
-
+```
 http -a chris:chris1234 POST http://${HOST_IP}:8000/api/v1/plugins/13/instances/ \
 Content-Type:application/vnd.collection+json \
 Accept:application/vnd.collection+json \
@@ -81,8 +92,11 @@ template:='{"data":
       "value":"1"}
     ]
 }'
+```
 
-/////////////////////////////////////////////////////////////////////////////////////////////
+## Query and register output files
+
+```
 
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
@@ -92,7 +106,10 @@ pfurl --auth chris:chris1234                               \
 
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////
+```
+## View the list of the files
+
+```
 
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
@@ -100,8 +117,7 @@ pfurl --auth chris:chris1234                               \
       --content-type application/vnd.collection+json       \
       --quiet --jsonpprintindent 4
 
-
-/////////////////////////////////////////////////////////////////////////////////////////////
+```
 
 docker run --rm -v /tmp/json:/json aiwc/cni_challenge_evaluation cni_challenge_evaluation.py --savejson /json
 
