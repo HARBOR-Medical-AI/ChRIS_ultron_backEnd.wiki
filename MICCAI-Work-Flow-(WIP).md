@@ -1,5 +1,7 @@
 # ChRIS FS->DS->DS plugin workflow summary
 
+## Set some convenience environment variables
+
 ```
 
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
