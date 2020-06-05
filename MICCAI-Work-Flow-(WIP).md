@@ -119,14 +119,21 @@ pfurl --auth chris:chris1234                               \
 
 ```
 
+## Upload and register the second DS plugin
+
+```
+
 docker run --rm -v /tmp/json:/json aiwc/cni_challenge_evaluation cni_challenge_evaluation.py --savejson /json
 
 
 
 http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_image=aiwc/cni_challenge_evaluation descriptor_file@/tmp/json/cni_challenge_evaluation.json public_repo=https://github.com/aichung/pl-cni_challenge_evaluation name=cni_challenge_evaluation
 
+```
 
-/////////////////////////////////////////////////////////////////////////////////////////////
+## Run the second DS plug-in
+
+```
 
 http -a chris:chris1234 POST http://${HOST_IP}:8000/api/v1/plugins/14/instances/ \
 Content-Type:application/vnd.collection+json \
@@ -138,8 +145,11 @@ template:='{"data":
     ]
 }'
 
+```
 
-///////////////////////////////////////////////////////////////////////////////////////////////
+## Query and register the output files
+
+```
 
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
@@ -147,13 +157,27 @@ pfurl --auth chris:chris1234                               \
       --content-type application/vnd.collection+json       \
       --quiet --jsonpprintindent 4
 
+```
 
-//////////////////////////////////////////////////////////////////////////////////////////////
+## View the list of the files created
 
+```
 
 pfurl --auth chris:chris1234                               \
       --verb GET                                           \
       --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/instances/3/files/       \
       --content-type application/vnd.collection+json       \
       --quiet --jsonpprintindent 4
+
+```
+
+## The over all workflow ends here
+ You can view the output files generated in the swift storage by 
+
+```
+cd ChRIS_ultron_backEnd/utils/scripts
+./swiftCtl.sh
+
+```
+You should see the list of the output files inside the storage
 
