@@ -1,11 +1,13 @@
-///////////////////////////////////////////////////////////////////////////////////////////////
+# ChRIS FS->DS->DS plugin workflow summary
+
+```
 
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 export HOST_PORT=8000
 
 alias pfurl='docker run --rm --name pfurl fnndsc/pfurl'
-///////////////////////////////////////////////////////////////////////////////////////////////
 
+```
 
 docker run --rm -v /tmp/json:/json sandip117/pl-test_data_generator test_data_generator.py --savejson /json
 
@@ -15,9 +17,7 @@ http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_imag
 
 
 
-
-
-///////////////////////////////////////////////////////////////////////////////////////////////
+```
 
 pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
       --jsonwrapper 'payload' --msg \
