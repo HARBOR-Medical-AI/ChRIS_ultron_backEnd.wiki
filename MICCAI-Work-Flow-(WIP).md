@@ -14,7 +14,7 @@ The overall linear work-flow looks like the below
 
 
 ## Assumptions
-1. You have a CUBE instance already up and running and listening at port 8080
+1. You have a CUBE instance already up and running and listening at port 8000
 2. You have instantiated CUBE without integration tests
 3. You are using a python virtual environment to execute the following commands
 4. You have libraries like pfurl, httpie, swift-client, installed in the virtual env
