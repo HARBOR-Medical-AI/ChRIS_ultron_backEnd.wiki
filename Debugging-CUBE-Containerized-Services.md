@@ -18,7 +18,7 @@ Let's assume we want to debug the ``pman`` source code in a running active ``pma
 
 #### pman
 ```bash
-      - ../pman/pman/pman.py:/usr/local/lib/python3.6/dist-packages/pman/pman.py
+      - ../pman/pman/pman.py:/usr/local/lib/python3.8/dist-packages/pman/pman.py
 ```
 
 Repeat for other services if/as necessary
