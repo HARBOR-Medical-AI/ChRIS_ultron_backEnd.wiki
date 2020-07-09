@@ -31,7 +31,7 @@ Repeat for other services if/as necessary
 #### pfcon
 
 ```bash
-    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.6/dist-packages/pfcon/pfcon.py
+    - ../pfcon/pfcon/pfcon.py:/usr/local/lib/python3.8/dist-packages/pfcon/pfcon.py
 ```
 
 Note that though these service comprise many files (as witnessed in their respective repos), for the overwhelming majority of debug cases you will be interested in only one file per service as shown above.
