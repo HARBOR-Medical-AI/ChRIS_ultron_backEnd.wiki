@@ -25,7 +25,7 @@ mkdir secrets
 
 ```bash
 DJANGO_SETTINGS_MODULE=config.settings.production
-DJANGO_ALLOWED_HOSTS=*  
+DJANGO_ALLOWED_HOSTS=*
 DJANGO_SECRET_KEY="key1"
 DJANGO_CORS_ORIGIN_ALLOW_ALL=true
 DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
@@ -35,10 +35,8 @@ DATABASE_PORT=3306
 CHRIS_STORE_URL=http://chrisstore:8010/api/v1/
 SWIFT_CONTAINER_NAME=users
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
-CELERY_BROKER_URL=pyamqp://queue:5672
-PFCON_HOST=pfcon_service
-PFCON_PORT=5005
-CHRIS_DEBUG_QUIET=true
+CELERY_BROKER_URL=amqp://queue:5672
+PFCON_URL=http://pfcon_service:5005
 ```
 
 ### ``.chris_db.env``
