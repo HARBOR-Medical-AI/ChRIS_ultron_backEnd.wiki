@@ -1,3 +1,7 @@
+# Installation
+
+[fnndsc/pl-dircopy](https://github.com/FNNDSC/pl-dircopy) is required for the UI's _file upload_ feature.
+
 # Reverse Proxy
 
 ## Introduction
@@ -57,7 +61,7 @@ Web browsers might block "mixed" requests, i.e. HTTP AJAX from an HTTPS origin.
 4. Change [`docker-compose.yml`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/docker-compose.yml) to make sure your new images are being used.
 5. Re-run.
 
-# Caddy Example
+## Caddy Example
 
 _Caddy_ sets up HTTPS automatically with _Let's Encrypt_ and its configuration syntax is easy to understand.
 
