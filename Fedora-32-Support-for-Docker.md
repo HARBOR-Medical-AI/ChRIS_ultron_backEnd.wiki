@@ -178,7 +178,7 @@ vagrant ssh -c 'cd ChRIS_ultron_backEnd && sudo ./make.sh'
 
 ### Results
 
-One (technically two but they're about the same underlying problem) integration test fails, though I think it's safe to ignore.
+One (technically two but they're about the same underlying problem) integration test fails, though might be ignorable.
 
 ```
 FAIL: test_integration_mananger_can_check_plugin_instance_app_exec_status (plugininstances.tests.test_manager.PluginInstanceManagerTests)
