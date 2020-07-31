@@ -198,6 +198,14 @@ Starting development server at http://0.0.0.0:8000/
 Quit the server with CONTROL-C.
 ```
 
+### Machine Information
+
+```bash
+$ vagrant ssh -c 'cat /etc/fedora-release && getenforce'
+Fedora release 32 (Thirty Two)
+Enforcing
+```
+
 # Comments
 
 I tried Fedora 30 but `docker-compose` did not work out of the box.
