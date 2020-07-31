@@ -1,4 +1,4 @@
-tl;dr Fedora 32 does not support Docker. Use a VM or moby-engine.
+tl;dr Fedora 32 does not support Docker. Use a VM or moby.
 
 # Background
 
