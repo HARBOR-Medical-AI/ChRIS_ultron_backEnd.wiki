@@ -62,6 +62,9 @@ vagrant ssh -c 'cd /vagrant && sudo ./make.sh'
 
 Relevant to Fedora, RHEL, CentOS.
 
+SELinux enforcing and docker volumes will give you "permission denied" errors.
+https://github.com/FNNDSC/ChRIS_ultron_backEnd/issues/214
+
 According to `man docker-run`
 
 > Labeling systems like SELinux require that proper labels are placed on volume content mounted into a container. Without a label, the security system might prevent the processes running inside the container from using the content. By default, Docker does not change the labels set by the OS.
@@ -179,6 +182,7 @@ vagrant ssh -c 'cd ChRIS_ultron_backEnd && sudo ./make.sh'
 ### Results
 
 One (technically two but they're about the same underlying problem) integration test fails, though might be ignorable.
+These tests fail on the [Debian vagrant box above](#hands-off-vagrant-example) as well, so it could be a (harmless) race condition caused by VM performance overhead.
 
 ```
 FAIL: test_integration_mananger_can_check_plugin_instance_app_exec_status (plugininstances.tests.test_manager.PluginInstanceManagerTests)
