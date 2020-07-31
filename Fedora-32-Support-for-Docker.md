@@ -182,7 +182,7 @@ vagrant ssh -c 'cd ChRIS_ultron_backEnd && sudo ./make.sh'
 ### Results
 
 One (technically two but they're about the same underlying problem) integration test fails, though might be ignorable.
-These tests fail on the [Debian vagrant box above](#hands-off-vagrant-example) as well, so it could be a (harmless) race condition caused by VM performance overhead.
+These tests fail on the [Debian vagrant box above running master](#hands-off-vagrant-example) as well, so it could be a (harmless) race condition caused by VM performance overhead. They didn't fail when running `./make.sh` on Docker on bare metal.
 
 ```
 FAIL: test_integration_mananger_can_check_plugin_instance_app_exec_status (plugininstances.tests.test_manager.PluginInstanceManagerTests)
