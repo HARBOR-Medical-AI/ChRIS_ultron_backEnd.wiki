@@ -6,7 +6,7 @@
 
 # Required Plugins
 
-- [fnndsc/pl-dircopy](https://github.com/FNNDSC/pl-dircopy) (is [hard-coded into ChRIS_ui](https://github.com/FNNDSC/ChRIS_ui/blob/1efb856c2764d1f87bf077a44ee878f03e6bff1a/src/components/feed/CreateFeed/utils/createFeed.ts#L92))
+- [fnndsc/pl-dircopy](https://github.com/FNNDSC/pl-dircopy) (is [hard-coded](https://github.com/FNNDSC/ChRIS_ui/blob/1efb856c2764d1f87bf077a44ee878f03e6bff1a/src/components/feed/CreateFeed/utils/createFeed.ts#L92) in [ChRIS_ui](https://github.com/FNNDSC/ChRIS_ui))
 
 
 
