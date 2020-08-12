@@ -85,7 +85,7 @@ SWIFT_USERNAME=chris:password5
 SWIFT_KEY=key3
 ```
 
-### Automatic Script
+## Automatic Script
 
 If you're using `./docker-deploy.sh` and want things to "just work," use this script to set random values to all the required variables.
 
