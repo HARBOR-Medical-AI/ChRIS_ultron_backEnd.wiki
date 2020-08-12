@@ -94,20 +94,12 @@ If you're using `./docker-deploy.sh` and want things to "just work," use this sc
 # purpose: set up secrets/*.env
 # https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/ChRIS-backend-production-services-secret-configuration-files
 
+DJANGO_CORS_ORIGIN_ALLOW_ALL=${DJANGO_CORS_ORIGIN_ALLOW_ALL:-true}
+DJANGO_CORS_ORIGIN_WHITELIST=${DJANGO_CORS_ORIGIN_WHITELIST:-"babymri.org"}
 
 # Create a random mixed-case alphanumieric string of given length (default 60)
 function generate_password () {
   head /dev/urandom | tr -dc A-Za-z0-9 | head -c "${1:-60}"
-}
-
-# check that a list of variables have all been set
-function assert_declared () {
-  for var; do
-    if [ ! -v $var ]; then
-      echo "$var is a required variable"
-      return 1
-    fi
-  done
 }
 
 source_dir=$(dirname "$(readlink -f "$0")")
@@ -117,18 +109,6 @@ if [ -d "$secrets_dir" ]; then
   echo $secrets_dir already exists
   exit 1
 fi
-
-required_variable_names=(
-)
-
-optional_variable_names=(
-  DJANGO_CORS_ORIGIN_ALLOW_ALL
-  DJANGO_CORS_ORIGIN_WHITELIST
-)
-
-assert_declared $required_variable_names || exit $?
-DJANGO_CORS_ORIGIN_ALLOW_ALL=${DJANGO_CORS_ORIGIN_ALLOW_ALL:-true}
-DJANGO_CORS_ORIGIN_WHITELIST=${DJANGO_CORS_ORIGIN_WHITELIST:-"babymri.org"}
 
 mkdir $secrets_dir
 cd $secrets_dir
