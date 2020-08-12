@@ -75,7 +75,7 @@ I created a branch [z-vol](https://github.com/FNNDSC/ChRIS_ultron_backEnd/compar
 
 # Running `./make.sh` on docker-ce in Fedora 31
 
-For the sake of showing how it is possible to run ChRIS on a Fedora machine with SELinux enabled, we will use a virtual machine.
+For the sake of showing how it is possible to run ChRIS on a Fedora machine with SELinux enabled, we will use a virtual machine. This section serves as just a proof, there's not much point in following these steps.
 
 Use Vagrant to provision a lightweight **Fedora 31** VM and correctly install Docker.
 https://docs.docker.com/engine/install/fedora/#install-docker-engine
