@@ -36,7 +36,7 @@ alias pfurl='docker run --rm --name pfurl fnndsc/pfurl'
 ```
 docker run --rm -v /tmp/json:/json sandip117/pl-test_data_generator test_data_generator.py --savejson /json
 
-http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/ dock_image=sandip117/pl-test_data_generator descriptor_file@/tmp/json/Test_data_generator.json public_repo=https://github.com/sandip117/pl-test_data_generator name=test_data_generator 
+http -a cubeadmin:cubeadmin1234 -f POST http://${HOST_IP}:8010/api/v1/plugins/ dock_image=sandip117/pl-test_data_generator descriptor_file@/tmp/json/Test_data_generator.json public_repo=https://github.com/sandip117/pl-test_data_generator name=test_data_generator 
 
 ```
 
