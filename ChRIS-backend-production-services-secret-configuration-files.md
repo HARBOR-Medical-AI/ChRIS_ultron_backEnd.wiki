@@ -7,7 +7,6 @@ This page describes the configuration files required by the single-machine produ
 * ``.chris_db.env``
 * ``.chris_store.env``
 * ``.chris_store_db.env``
-* ``.pfcon_service.env``
 * ``.swift_service.env``
 
 Those files should be copied within a ``secrets`` folder created inside the source of the repo, like:
@@ -71,13 +70,6 @@ MYSQL_USER=chris
 MYSQL_PASSWORD=password4
 ```
 
-### ``.pfcon_service.env``
-
-```bash
-PFCON_USER=
-PFCON_PASSWORD=
-```
-
 ### ``.swift_service.env``
 
 ```bash
@@ -126,7 +118,6 @@ CHRIS_STORE_URL=http://chrisstore:8010/api/v1/
 SWIFT_CONTAINER_NAME=users
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 CELERY_BROKER_URL=amqp://queue:5672
-PFCON_URL=http://pfcon_service:5005
 EOF
 
 cat > .chris_db.env << EOF
@@ -153,11 +144,6 @@ MYSQL_ROOT_PASSWORD=$(generate_password)
 MYSQL_DATABASE=chris_store
 MYSQL_USER=chris
 MYSQL_PASSWORD=$(generate_password)
-EOF
-
-cat > .pfcon_service.env << EOF
-PFCON_USER=
-PFCON_PASSWORD=
 EOF
 
 # this is hard coded
