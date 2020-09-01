@@ -8,7 +8,9 @@
 
 - [fnndsc/pl-dircopy](https://github.com/FNNDSC/pl-dircopy) (is [hard-coded](https://github.com/FNNDSC/ChRIS_ui/blob/1efb856c2764d1f87bf077a44ee878f03e6bff1a/src/components/feed/CreateFeed/utils/createFeed.ts#L92) in [ChRIS_ui](https://github.com/FNNDSC/ChRIS_ui))
 
-# CSRF Token Problems
+# Token Problems
+
+Serving CUBE and ChRIS_ui on the same domain can cause session cookie collision, e.g. while logged into `/chris-admin/` you are barred from logging in to `/` (ChRIS_ui) unless you log out of `/chris-admin/` or delete the `sessionid` cookie.
 
 Try serving CUBE and ChRIS UI on different domains.
 
