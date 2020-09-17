@@ -75,6 +75,15 @@ The simplest way to debug is to open four terminals, say in a grid. In each term
 
 Each terminal will be used to run a specific service. 
 
+```bash
+┌────────────┐
+│ terminal 1 │
+├────────────┴────────────────────────────┐
+│  ssh chris-local@titan.tch.harvard.edu  │
+└─────────────────────────────────────────┘
+
+```
+
 | Terminal 1      | Terminal 2       |
 | --------------- | ---------------- | 
 | `cd <CUBErepo>` | `cd <CUBErepo>`  |
@@ -96,7 +105,7 @@ Now, do
 
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
-| (nothing)              | (nothing) | 
+| | (nothing) | 
 
 
 for ease of copy/paste, the command in terminal 1 is
