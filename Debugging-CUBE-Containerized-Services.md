@@ -135,8 +135,8 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
 ### Stop/restart `pfcon`
 
 ```bash
-                                                     ┌─────────────────────┐                                 
-                                                     │ terminal 2 -- pfcon │                                 
+                                                     ┌─────────────────────┐                            
+                                                     │ terminal 2 -- pfcon │                            
                                                      ├─────────────────────┴────────────────────────────┐
                                                      │ $> make.sh -s -r pfcon                           │
                                                      └──────────────────────────────────────────────────┘
@@ -152,7 +152,7 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
 ├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
 │ $>make.sh -s -r pfioh                            │ │ $>make.sh -s -r pman                             │
 └──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
-
+```
 
 ## Simulate CUBE calls
 
