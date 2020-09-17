@@ -25,7 +25,7 @@ Repeat for other services if/as necessary
 
 #### pfioh
 ```bash
-    - ../pfioh/pfioh/pfioh.py:/usr/lib/python3.6/site-packages/pfioh/pfioh.py
+    - ../pfioh/pfioh/pfioh.py:/usr/local/lib/python3.8/dist-packages/pfioh/pfioh.py
 ```
 
 #### pfcon
