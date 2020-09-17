@@ -79,29 +79,41 @@ Each terminal will be used to run a specific service.
 ┌────────────────────┐                                 ┌─────────────────────┐
 │ terminal 1 -- CUBE │                                 │ terminal 2 -- pfcon │
 ├────────────────────┴─────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
-│ *unmake* ; sudo rm -fr FS ; rm -fr FS            │   │ *unmake* ; sudo rm -fr FS ; rm -fr FS  │
- ; *make* -d -p local                           *make* -d -p local
+│ $>cd $CUBE_source_repo                           │   │ $>cd $CUBE_source_repo                           │
 └──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
 
-┌─────────────────────┐                                          
-│ terminal 3 -- pfioh │                                          
-├─────────────────────┴──────────────────────────────────────┐   
-│ *unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p local │   
-└────────────────────────────────────────────────────────────┘
-
-
-
+┌─────────────────────┐                                ┌─────────────────────┐
+│ terminal 3 -- pfioh │                                │ terminal 2 -- pman  │
+├─────────────────────┴────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
+│ $>cd $CUBE_source_repo                           │   │ $>cd $CUBE_source_repo                           │
+└──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
 ```
 
-| Terminal 1      | Terminal 2       |
-| --------------- | ---------------- | 
-| `cd <CUBErepo>` | `cd <CUBErepo>`  |
+Obviously don't type literally `$CUBE_source_repo` in the above. Type the path of where your `CUBE` repo lives. Now, first we have to start up `CUBE` and tell it to pause mid-instantiation (given the length of the command the grid layout is a bit messed up, just bear with it):
 
-| Terminal 2      | Terminal 3       |
-| --------------- | ---------------- | 
-| `cd <CUBErepo>` | `cd <CUBErepo>`  | 
+```bash
+┌────────────────────┐                                 
+│ terminal 1 -- CUBE │                                 
+├────────────────────┴─────────────────────────────────────────┐   
+│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p local │   
+└──────────────────────────────────────────────────────────────┘   
+
+┌─────────────────────┐                               
+│ terminal 2 -- pfcon │                               
+├─────────────────────┴────────────────────────────┐  
+│ $>                                               │  
+└──────────────────────────────────────────────────┘  
+
+┌─────────────────────┐                                ┌─────────────────────┐
+│ terminal 3 -- pfioh │                                │ terminal 2 -- pman  │
+├─────────────────────┴────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
+│ $>                                               │   │                                                  │
+└──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
+```
 
 ### Stop services and restart in interactive mode
+
+Let `terminal 1` do its thing. Eventually it will PAUSE.
 
 Now, do
 
