@@ -242,12 +242,19 @@ The act of restarting `pfcon` will also restart `pman` and `pfioh` again. So we 
 
 ## Simulate CUBE calls
 
+### Set some convenience environment variables
+
+```bash
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}' | head -n 1)
+export HOST_PORT=8000
+```
+
 ### ``hello``
 
 Assuming satisfied preconditions, let's say ``hello`` to ``pfcon``. It will in turn ask each of ``pfioh`` and ``pman`` ``hello`` and return the response.
 
 ```bash
-./pfurl --verb POST --raw \
+pfurl --verb POST --raw \
         --http ${HOST_IP}:5005/api/v1/cmd \
         --httpResponseBodyParse \
         --jsonwrapper 'payload' \
