@@ -130,8 +130,6 @@ Now we are going to use `docker-compose` to stop and restart each of our ancilla
 
 First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  ``pman`` in any order (or even together).
 
-### Some quick prelims -- we need to make sure that `CUBE` can still communicate with the services
-
 ### Stop/restart `pfcon`
 
 ```bash
