@@ -76,17 +76,17 @@ The simplest way to debug is to open four terminals, say in a grid. In each term
 Each terminal will be used to run a specific service. 
 
 ```bash
-┌────────────────────┐                                 ┌─────────────────────┐
-│ terminal 1 -- CUBE │                                 │ terminal 2 -- pfcon │
-├────────────────────┴─────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
-│ $>cd $CUBE_source_repo                           │   │ $>cd $CUBE_source_repo                           │
-└──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
+┌────────────────────┐                               ┌─────────────────────┐
+│ terminal 1 -- CUBE │                               │ terminal 2 -- pfcon │
+├────────────────────┴─────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
+│ $>cd $CUBE_source_repo                           │ │ $>cd $CUBE_source_repo                           │
+└──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 
-┌─────────────────────┐                                ┌─────────────────────┐
-│ terminal 3 -- pfioh │                                │ terminal 2 -- pman  │
-├─────────────────────┴────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
-│ $>cd $CUBE_source_repo                           │   │ $>cd $CUBE_source_repo                           │
-└──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
+┌─────────────────────┐                              ┌─────────────────────┐
+│ terminal 3 -- pfioh │                              │ terminal 2 -- pman  │
+├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
+│ $>cd $CUBE_source_repo                           │ │ $>cd $CUBE_source_repo                           │
+└──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 ```
 
 Obviously don't type literally `$CUBE_source_repo` in the above. Type the path of where your `CUBE` repo lives. Now, first we have to start up `CUBE` and tell it to pause mid-instantiation (given the length of the command the grid layout is a bit messed up, just bear with it):
@@ -94,9 +94,9 @@ Obviously don't type literally `$CUBE_source_repo` in the above. Type the path o
 ```bash
 ┌────────────────────┐                                 
 │ terminal 1 -- CUBE │                                 
-├────────────────────┴─────────────────────────────────────────┐   
-│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p local │   
-└──────────────────────────────────────────────────────────────┘   
+├────────────────────┴───────────────────────────────────┐   
+│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p │   
+└────────────────────────────────────────────────────────┘   
 
 ┌─────────────────────┐                               
 │ terminal 2 -- pfcon │                               
@@ -104,49 +104,37 @@ Obviously don't type literally `$CUBE_source_repo` in the above. Type the path o
 │ $>                                               │  
 └──────────────────────────────────────────────────┘  
 
-┌─────────────────────┐                                ┌─────────────────────┐
-│ terminal 3 -- pfioh │                                │ terminal 2 -- pman  │
-├─────────────────────┴────────────────────────────┐   ├─────────────────────┴────────────────────────────┐
-│ $>                                               │   │                                                  │
-└──────────────────────────────────────────────────┘   └──────────────────────────────────────────────────┘
+┌─────────────────────┐                              ┌─────────────────────┐
+│ terminal 3 -- pfioh │                              │ terminal 2 -- pman  │
+├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
+│ $>                                               │ │ $>                                               │
+└──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 ```
 
 ### Stop services and restart in interactive mode
 
-Let `terminal 1` do its thing. Eventually it will PAUSE.
+Let `terminal 1` do its thing. Eventually it will PAUSE. Now we are going to use `docker-compose` to stop and restart each of our ancillary services in their respective terminals in interactive mode. This allows us to have realtime log monitoring. There is a specific order that is required.
 
-Now, do
+First we stop and restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  ``pman`` in any order (or even together).
 
-| Terminal 1        | Terminal 2       |
-| ---------------   | ---------------- | 
-| `*destroy* ;`     |                  |
-| `sudo rm -fr FS ;`|                  |
-| `rm -fr FS ;`     |                  |
-| `*make* -d -p local`   | (nothing)        |
-
-| Terminal 2      | Terminal 3       |
-| --------------- | ---------------- | 
-| | (nothing) | 
-
-
-for ease of copy/paste, the command in terminal 1 is
+### Stop/restart `pfcon`
 
 ```bash
-*destroy* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p local
+┌─────────────────────┐                                 
+│ terminal 2 -- pfcon │                                 
+├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfcon_service  │
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfcon_service │   
+└───────────────────────────────────────────────────────────────────────────┘   
+
 ```
 
-Once execution pauses at the breakpoint, stop the target services and restart in an interactive manner. This keeps the terminal output much more current.
 
-There is stop/restart order dependency. First ``pfcon``, then ``pfioh`` and  ``pman`` in any order (or even together).
-
-The docker make file, ``docker-make-chris_dev.sh`` provides a restart feature for a given service. For services, see below. Also, the *local* in the below is only for cases where you have actually built local docker images (see the ``Dockerfile``) of each repo. 
-
-In many cases, esp with a source file mapping, the *local* is not needed.
 
 Now, do
 
 ```bash
-export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
+export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}' | head -n 1)
 ```
 
 ### Create a host entry for ``pfcon_service``
