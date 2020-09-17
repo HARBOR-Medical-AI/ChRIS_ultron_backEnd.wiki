@@ -89,7 +89,7 @@ Each terminal will be used to run a specific service.
 └──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 ```
 
-Obviously don't type literally `$CUBE_source_repo` in the above. Type the path of where your `CUBE` repo lives. Now, first we have to start up `CUBE` and tell it to pause mid-instantiation (given the length of the command the grid layout is a bit messed up, just bear with it):
+Obviously don't type literally `$CUBE_source_repo` in the above. Type the path of where your `CUBE` repo lives. Now, first we have to start up `CUBE` and tell it to pause mid-instantiation:
 
 ```bash
 ┌────────────────────┐                                 
@@ -113,72 +113,132 @@ Obviously don't type literally `$CUBE_source_repo` in the above. Type the path o
 
 ### Stop services and restart in interactive mode
 
-Let `terminal 1` do its thing. Eventually it will PAUSE. Now we are going to use `docker-compose` to stop and restart each of our ancillary services in their respective terminals in interactive mode. This allows us to have realtime log monitoring. There is a specific order that is required.
+Let `terminal 1` do its thing. Eventually it will PAUSE. 
 
-First we stop and restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  ``pman`` in any order (or even together).
+```bash
+┌──────────────────────────────────────┐
+│ Thu 17 Sep 15:44:24 EDT 2020 [titan] │
+├──────────────────────────────────────┴─────────────────────────────────────────┐
+│                   9: Pause for manual restart of services?                     │▒
+├────────────────────────────────────────────────────────────────────────────────┤▒
+│Pausing... hit *ANY* key to continue                                            │▒
+└────────────────────────────────────────────────────────────────────────────────┘▒
+ ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+```
 
-### Stop/restart `pfcon`
+Now we are going to use `docker-compose` to stop and restart each of our ancillary services in their respective terminals in interactive mode. This allows us to have realtime log monitoring. There is a specific order that is required.
+
+First we stop ``pfcon``. Once it is down, we can then stop ``pfioh`` and  ``pman`` in any order (or even together).
+
+### Stop `pfcon`
 
 ```bash
 ┌─────────────────────┐                                 
 │ terminal 2 -- pfcon │                                 
 ├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ # First stop the sevice                                                   │
 │ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfcon_service  │
+│Stopping chris_ultron_backend_pfcon_service_1 ...                          │
+│Stopping chris_ultron_backend_pfcon_service_1 ... done                     │
+│                                                                           │
 │ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfcon_service │   
+│Going to remove chris_ultron_backend_pfcon_service_1                       │
+│Removing chris_ultron_backend_pfcon_service_1 ...                          │
+│Removing chris_ultron_backend_pfcon_service_1 ... done                     │
 └───────────────────────────────────────────────────────────────────────────┘   
 
 ```
 
+### Now stop `pfioh` and `pman`
 
+```
+┌─────────────────────┐                                 
+│ terminal 3 -- pfioh │                                 
+├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfioh_service  │
+│Stopping chris_ultron_backend_pfioh_service_1 ...                          │
+│Stopping chris_ultron_backend_pfioh_service_1 ... done                     │
+│                                                                           │
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfioh_service │
+│Going to remove chris_ultron_backend_pfioh_service_1                       │
+│Removing chris_ultron_backend_pfioh_service_1 ...                          │
+│Removing chris_ultron_backend_pfioh_service_1 ... done                     │
+└───────────────────────────────────────────────────────────────────────────┘   
 
-Now, do
+┌─────────────────────┐                                 
+│ terminal 4 -- pman  │                                 
+├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pman_service   │
+│Stopping chris_ultron_backend_pman_service_1 ...                           │
+│Stopping chris_ultron_backend_pman_service_1 ... done                      │
+│                                                                           │
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pman_service  │   
+│Removing chris_ultron_backend_pman_service_1 ...                           │
+│Removing chris_ultron_backend_pman_service_1 ... done                      │
+└───────────────────────────────────────────────────────────────────────────┘   
 
-```bash
-export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}' | head -n 1)
 ```
 
-### Create a host entry for ``pfcon_service``
-
-The idea behind this debugging approach is to first start services with ``docker-compose`` and then restart then in interactive mode. Doing this, however, breaks the management of ``docker-compose`` and requires some tweaking. One of these tweaks is to add an entry in the ``/etc/hosts`` of the ``chris_dev_backend`` container for a host ``pfcon_service``. For example,
+#### Restart `pfcon`
 
 ```bash
-    10.23.130.106    pfcon_service
+┌─────────────────────┐                                 
+│ terminal 2 -- pfcon │                                 
+├─────────────────────┴───────────────────────────────────────────────────────────────────────┐   
+│ # Now restart the sevice                                                                    │
+│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pfcon_service │
+└─────────────────────────────────────────────────────────────────────────────────────────────┘   
+
 ```
 
-where the IP *must* be the host IP of the machine you are running on. If you are using the standard FNNDSC bash environment with appropriate aliases, you could do (use appropriate IP for your host):
+The act of restarting `pfcon` will also restart `pman` and `pfioh` again. So we now need to stop them again...
 
-```bash
-    dkee chris_dev "sudo chmod 777 /etc/hosts"
-    dkee chris_dev "echo '${HOST_IP}   pfcon_service' >> /etc/hosts"
-    dkee chris_dev "cat /etc/hosts"
+### Stop `pfioh` and `pman` again
+
+```
+┌─────────────────────┐                                 
+│ terminal 3 -- pfioh │                                 
+├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfioh_service  │
+│Stopping chris_ultron_backend_pfioh_service_1 ...                          │
+│Stopping chris_ultron_backend_pfioh_service_1 ... done                     │
+│                                                                           │
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfioh_service │
+│Going to remove chris_ultron_backend_pfioh_service_1                       │
+│Removing chris_ultron_backend_pfioh_service_1 ...                          │
+│Removing chris_ultron_backend_pfioh_service_1 ... done                     │
+└───────────────────────────────────────────────────────────────────────────┘   
+
+┌─────────────────────┐                                 
+│ terminal 4 -- pman  │                                 
+├─────────────────────┴─────────────────────────────────────────────────────┐   
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pman_service   │
+│Stopping chris_ultron_backend_pman_service_1 ...                           │
+│Stopping chris_ultron_backend_pman_service_1 ... done                      │
+│                                                                           │
+│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pman_service  │   
+│Removing chris_ultron_backend_pman_service_1 ...                           │
+│Removing chris_ultron_backend_pman_service_1 ... done                      │
+└───────────────────────────────────────────────────────────────────────────┘   
+
 ```
 
-where
+#### And now finally restart `pfioh` and `pman`...
 
-```bash
-alias dkl='docker ps -a'
-function dkee {
-        NAME=$1
-        CMD="$2"
-        ID=$(dkl | grep $NAME | head -n 1 | awk '{print $1}')
-        docker exec $ID  bash -c "$CMD"
-}
 ```
+┌─────────────────────┐                                 
+│ terminal 3 -- pfioh │                                 
+├─────────────────────┴────────────────────────────────────────────────────────────────────────┐   
+│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pfioh_service  │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘   
 
-and ``dkee`` is a function that "executes" and "exits" some command within a container regex.
+┌─────────────────────┐                                 
+│ terminal 4 -- pman  │                                 
+├─────────────────────┴────────────────────────────────────────────────────────────────────────┐   
+│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pman_service   │
+└──────────────────────────────────────────────────────────────────────────────────────────────┘   
 
-
-| Terminal 1        | Terminal 2       |
-| ---------------   | ---------------- | 
-|                   | `# First do this`  |
-|                   | `dkee chris_dev "echo '${HOST_IP}   pfcon_service' >> /etc/hosts"`             |
-|  (wait)           | `*make* -r pfcon local` |
-
-| Terminal 2      | Terminal 3       |
-| --------------- | ---------------- | 
-| `# Then do this`  | `# And finally`    | 
-| `*make* -r pfioh local` | `*make* -r pman local`   |
-
+```
 
 ## Simulate CUBE calls
 
