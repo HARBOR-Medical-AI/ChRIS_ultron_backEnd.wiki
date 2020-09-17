@@ -128,7 +128,7 @@ Let `terminal 1` do its thing. Eventually it will PAUSE.
 
 Now we are going to use `docker-compose` to stop and restart each of our ancillary services in their respective terminals in interactive mode. This allows us to have realtime log monitoring. There is a specific order that is required.
 
-First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  ``pman`` in any order (or even together).
+First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  then ``pman`` _in that order_!
 
 ### Stop/restart `pfcon`
 
