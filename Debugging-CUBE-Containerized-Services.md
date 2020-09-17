@@ -58,13 +58,13 @@ If tests run fine, but subsequent use cases, fail, then simply wait until CUBE h
 From the CUBE repo dir, run (add a ``-d`` for debugging verbosity)
 
 ```bash
-*make*
+./make.sh
 ```
 
 or, if you have *local* docker images:
 
 ```bash
-*make* local
+./make.sh local
 ```
 
 ## Debug setup
@@ -94,9 +94,9 @@ Obviously don't type literally `$CUBE_source_repo` in the above. Type the path o
 ```bash
 ┌────────────────────┐                                 
 │ terminal 1 -- CUBE │                                 
-├────────────────────┴───────────────────────────────────┐   
-│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -i -p │   
-└────────────────────────────────────────────────────────┘   
+├────────────────────┴─────────────────────────────────────────┐   
+│ $>./unmake.sh ; sudo rm -fr FS ; rm -fr FS ; ./make.sh -i -p │   
+└──────────────────────────────────────────────────────────────┘   
 
                                                      ┌─────────────────────┐
                                                      │ terminal 2 -- pfcon │                             
@@ -136,7 +136,7 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
                                                      ┌─────────────────────┐                            
                                                      │ terminal 2 -- pfcon │                            
                                                      ├─────────────────────┴────────────────────────────┐
-                                                     │ $> make.sh -s -r pfcon                           │
+                                                     │ $> ./make.sh -s -r pfcon                         │
                                                      └──────────────────────────────────────────────────┘
 
 ```
@@ -148,7 +148,7 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
 ┌─────────────────────┐                              ┌─────────────────────┐
 │ terminal 3 -- pfioh │                              │ terminal 4 -- pman  │
 ├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
-│ $>make.sh -s -r pfioh                            │ │ $>make.sh -s -r pman                             │
+│ $>./make.sh -s -r pfioh                          │ │ $>./make.sh -s -r pman                           │
 └──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 ```
 
@@ -185,7 +185,7 @@ pfurl --verb POST --raw \
 In this call, be sure that the ``HOST_IP`` env variable is set correctly.
 
 ```bash
-./pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
         --httpResponseBodyParse --jsonwrapper 'payload'     \
         --msg '
         {   "action": "coordinate",
