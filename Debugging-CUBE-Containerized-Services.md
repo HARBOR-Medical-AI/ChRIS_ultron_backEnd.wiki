@@ -96,7 +96,7 @@ Now, do
 
 | Terminal 2      | Terminal 3       |
 | --------------- | ---------------- | 
-| (nothing) | (nothing) | 
+| (nothing)              | (nothing) | 
 
 
 for ease of copy/paste, the command in terminal 1 is
