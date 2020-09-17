@@ -128,117 +128,31 @@ Let `terminal 1` do its thing. Eventually it will PAUSE.
 
 Now we are going to use `docker-compose` to stop and restart each of our ancillary services in their respective terminals in interactive mode. This allows us to have realtime log monitoring. There is a specific order that is required.
 
-First we stop ``pfcon``. Once it is down, we can then stop ``pfioh`` and  ``pman`` in any order (or even together).
+First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh`` and  ``pman`` in any order (or even together).
 
-### Stop `pfcon`
+### Some quick prelims -- we need to make sure that `CUBE` can still communicate with the services
 
-```bash
-┌─────────────────────┐                                 
-│ terminal 2 -- pfcon │                                 
-├─────────────────────┴─────────────────────────────────────────────────────┐   
-│ # First stop the sevice                                                   │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfcon_service  │
-│Stopping chris_ultron_backend_pfcon_service_1 ...                          │
-│Stopping chris_ultron_backend_pfcon_service_1 ... done                     │
-│                                                                           │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfcon_service │   
-│Going to remove chris_ultron_backend_pfcon_service_1                       │
-│Removing chris_ultron_backend_pfcon_service_1 ...                          │
-│Removing chris_ultron_backend_pfcon_service_1 ... done                     │
-└───────────────────────────────────────────────────────────────────────────┘   
-
-```
-
-### Now stop `pfioh` and `pman`
-
-```
-┌─────────────────────┐                                 
-│ terminal 3 -- pfioh │                                 
-├─────────────────────┴─────────────────────────────────────────────────────┐   
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfioh_service  │
-│Stopping chris_ultron_backend_pfioh_service_1 ...                          │
-│Stopping chris_ultron_backend_pfioh_service_1 ... done                     │
-│                                                                           │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfioh_service │
-│Going to remove chris_ultron_backend_pfioh_service_1                       │
-│Removing chris_ultron_backend_pfioh_service_1 ...                          │
-│Removing chris_ultron_backend_pfioh_service_1 ... done                     │
-└───────────────────────────────────────────────────────────────────────────┘   
-
-┌─────────────────────┐                                 
-│ terminal 4 -- pman  │                                 
-├─────────────────────┴─────────────────────────────────────────────────────┐   
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pman_service   │
-│Stopping chris_ultron_backend_pman_service_1 ...                           │
-│Stopping chris_ultron_backend_pman_service_1 ... done                      │
-│                                                                           │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pman_service  │   
-│Removing chris_ultron_backend_pman_service_1 ...                           │
-│Removing chris_ultron_backend_pman_service_1 ... done                      │
-└───────────────────────────────────────────────────────────────────────────┘   
-
-```
-
-#### Restart `pfcon`
+### Stop/restart `pfcon`
 
 ```bash
-┌─────────────────────┐                                 
-│ terminal 2 -- pfcon │                                 
-├─────────────────────┴───────────────────────────────────────────────────────────────────────┐   
-│ # Now restart the sevice                                                                    │
-│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pfcon_service │
-└─────────────────────────────────────────────────────────────────────────────────────────────┘   
+                                                     ┌─────────────────────┐                                 
+                                                     │ terminal 2 -- pfcon │                                 
+                                                     ├─────────────────────┴────────────────────────────┐
+                                                     │ $> make.sh -s -r pfcon                           │
+                                                     └──────────────────────────────────────────────────┘   
 
 ```
+*WAIT* until `pfcon` is back up....
 
-The act of restarting `pfcon` will also restart `pman` and `pfioh` again. So we now need to stop them again...
-
-### Stop `pfioh` and `pman` again
-
-```
-┌─────────────────────┐                                 
-│ terminal 3 -- pfioh │                                 
-├─────────────────────┴─────────────────────────────────────────────────────┐   
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pfioh_service  │
-│Stopping chris_ultron_backend_pfioh_service_1 ...                          │
-│Stopping chris_ultron_backend_pfioh_service_1 ... done                     │
-│                                                                           │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pfioh_service │
-│Going to remove chris_ultron_backend_pfioh_service_1                       │
-│Removing chris_ultron_backend_pfioh_service_1 ...                          │
-│Removing chris_ultron_backend_pfioh_service_1 ... done                     │
-└───────────────────────────────────────────────────────────────────────────┘   
-
-┌─────────────────────┐                                 
-│ terminal 4 -- pman  │                                 
-├─────────────────────┴─────────────────────────────────────────────────────┐   
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml stop pman_service   │
-│Stopping chris_ultron_backend_pman_service_1 ...                           │
-│Stopping chris_ultron_backend_pman_service_1 ... done                      │
-│                                                                           │
-│ $> docker-compose --no-ansi -f docker-compose_dev.yml rm -f pman_service  │   
-│Removing chris_ultron_backend_pman_service_1 ...                           │
-│Removing chris_ultron_backend_pman_service_1 ... done                      │
-└───────────────────────────────────────────────────────────────────────────┘   
+### Now stop/restart `pfioh` and `pman`
 
 ```
+┌─────────────────────┐                              ┌─────────────────────┐
+│ terminal 3 -- pfioh │                              │ terminal 2 -- pman  │
+├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
+│ $>make.sh -s -r pfioh                            │ │ $>make.sh -s -r pman                             │
+└──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 
-#### And now finally restart `pfioh` and `pman`...
-
-```
-┌─────────────────────┐                                 
-│ terminal 3 -- pfioh │                                 
-├─────────────────────┴────────────────────────────────────────────────────────────────────────┐   
-│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pfioh_service  │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘   
-
-┌─────────────────────┐                                 
-│ terminal 4 -- pman  │                                 
-├─────────────────────┴────────────────────────────────────────────────────────────────────────┐   
-│ $> docker-compose -f docker-compose_dev.yml run --use-aliases --service-ports pman_service   │
-└──────────────────────────────────────────────────────────────────────────────────────────────┘   
-
-```
 
 ## Simulate CUBE calls
 
