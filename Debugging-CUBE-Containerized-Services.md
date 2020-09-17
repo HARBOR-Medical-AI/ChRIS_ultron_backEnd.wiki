@@ -95,7 +95,7 @@ Obviously don't type literally `$CUBE_source_repo` in the above. Type the path o
 ┌────────────────────┐                                 
 │ terminal 1 -- CUBE │                                 
 ├────────────────────┴───────────────────────────────────┐   
-│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -d -p │   
+│ $>*unmake* ; sudo rm -fr FS ; rm -fr FS ; *make* -i -p │   
 └────────────────────────────────────────────────────────┘   
 
 ┌─────────────────────┐                               
