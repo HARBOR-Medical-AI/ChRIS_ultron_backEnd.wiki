@@ -38,7 +38,7 @@ Note that though these service comprise many files (as witnessed in their respec
 
 ### When did want to break?
 
-The main thing to resolve first, is *when* in the `CUBE` flow did you want to monitor services? To monitor logs in real time essentially involves stopping and restarting the ancillary services, `pfcon/pman/pfioh`. Should you wish to debug and monitor the integration tests, then `CUBE` should be paused (using a `-p` flag) before the tests and these services restarted before the test execute. However, restarting the services at this point will mean that once the tests are concluded, the final restarting of `CUBE` itself will fail since when the `make.sh` attempts to restart `chris:dev` in interactive mode. This failure will occur since the script will try to restart the ancillary services again and will result in port collisions.
+The main thing to resolve first, is *when* in the `CUBE` flow did you want to monitor services? To monitor logs in real time essentially involves stopping and restarting the ancillary services, `pfcon/pman/pfioh`. Should you wish to debug and monitor the integration tests, then `CUBE` should be paused (using a `-p` flag) before the tests and these services restarted before the test execute. However, restarting the services at this point will mean that once the tests are concluded, the final restarting of `CUBE` itself will fail. This failure will occur when the `make.sh` concludes instantiation be restarting `chris:dev` in interactive mode since the ancillary services will again be started and result in address port collisions.
 
 Thus, if you wish to monitor logs in real time of a running `CUBE`, only restart the `pfcon/pman/pfioh` services once `CUBE` has been fully instantiated.
 
@@ -52,7 +52,9 @@ If you want to monitor logs in the testing phase, start the `make.sh` with a ``-
 ./make.sh -p
 ```
 
-and when execution pauses, to remove and restart the relevant services (see below). **NOTE THIS WILL MEAN CUBE WILL NOT FULLY INSTANTIATE AFTER ALL THE TESTS ARE DONE**.
+and when execution pauses, to remove and restart the relevant services (see below). 
+
+**NOTE THIS WILL MEAN CUBE WILL NOT FULLY INSTANTIATE AFTER ALL THE TESTS ARE DONE**.
 
 If you want to monitor logs in the instantiated phase, only restart the ancillary services once and only once `CUBE` is instantiated.
 
