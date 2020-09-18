@@ -36,22 +36,25 @@ Repeat for other services if/as necessary
 
 Note that though these service comprise many files (as witnessed in their respective repos), for the overwhelming majority of debug cases you will be interested in only one file per service as shown above.
 
+### When did want to break?
+
+The main thing to resolve first, is *when* in the `CUBE` flow did you want to monitor services? To monitor logs in real time essentially involves stopping and restarting the ancillary services, `pfcon/pman/pfioh`. Should you wish to debug and monitor the integration tests, then `CUBE` should be paused (using a `-p` flag) before the tests and these services restarted before the test execute. However, restarting the services at this point will mean that once the tests are concluded, the final restarting of `CUBE` itself will fail since when the `make.sh` attempts to restart `chris:dev` in interactive mode. This failure will occur since the script will try to restart the ancillary services again and will result in port collisions.
+
+Thus, if you wish to monitor logs in real time of a running `CUBE`, only restart the `pfcon/pman/pfioh` services once `CUBE` has been fully instantiated.
 
 ### Add a break to processing flow
 
-It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* real processing has started. In the current CUBE, this is best effected by starting the management script with a ``-p`` flag, 
+It is important to meaningfully pause/stop the flow of setup execution in CUBE. This should happen *after* the initial containerized services have all been launched but *before* real processing has started. 
+
+If you want to monitor logs in the testing phase, start the `make.sh` with a ``-p`` flag, 
 
 ```
-*make* -p
+./make.sh -p
 ```
 
-and when execution pauses, to remove and restart the relevant services (see below).
+and when execution pauses, to remove and restart the relevant services (see below). **NOTE THIS WILL MEAN CUBE WILL NOT FULLY INSTANTIATE AFTER ALL THE TESTS ARE DONE**.
 
-#### Add a breakpoint to ``charm.py``
-
-Additionally. add a breakpoint to ``charm.py`` with a ``pudb.set_trace()`` to a relevant line of code. At time of writing (May 2019), a good place to "break" is in the ``app_service_call()`` method of ``charm.py``.
-
-If tests run fine, but subsequent use cases, fail, then simply wait until CUBE has been fully instantiated.
+If you want to monitor logs in the instantiated phase, only restart the ancillary services once and only once `CUBE` is instantiated.
 
 ### Run the dockerized CUBE
 
