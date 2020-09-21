@@ -4,8 +4,9 @@ pl-fshack -> pl-fastsurfer_inference -> pl-mgz2lut_report
 ********************************* FastSurfer Workflow ******************************************
 
 Step 1) Pull all the docker images
-    docker pull fnndsc/pl-fshack
-    docker pull fnndsc/pl-fastsurfer_inference
+
+    docker pull fnndsc/pl-fshack         \
+    docker pull fnndsc/pl-fastsurfer_inference \
     docker pull fnndsc/pl-mgz2lut_report
     
 Step 2) Get input data for 'pl-fshack' & run
