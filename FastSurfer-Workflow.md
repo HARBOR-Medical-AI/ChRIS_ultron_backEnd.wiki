@@ -10,6 +10,8 @@ Step 1) Pull all the docker images
     docker pull fnndsc/pl-mgz2lut_report
     
 Step 2) Get input data for 'pl-fshack' & run
+
+
     cd ~/                                              
     mkdir devel                                       
     cd devel                                          
