@@ -46,3 +46,8 @@ Step 4) Run 'pl-mgz2lut_report' on the results of the previous plug-in
     --report_name simpleMGZReport                                   \ 
     --report_types csv,json,pdf,txt                                    \                
     /incoming /outgoing
+
+
+Run the work-flow on CLI using CUBE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
