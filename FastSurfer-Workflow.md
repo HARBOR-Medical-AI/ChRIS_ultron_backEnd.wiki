@@ -113,7 +113,7 @@ pfurl --auth chris:chris1234 --verb POST                         \
 ```
 
 ## Run pl-mgz2lut_report
-
+```
 `pfurl --auth chris:chris1234 --verb POST                         \
       --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/15/instances/ \
       --content-type application/vnd.collection+json             \
@@ -126,7 +126,6 @@ pfurl --auth chris:chris1234 --verb POST                         \
     ]
 }' \
 --quiet --jsonpprintindent 4
-
 
 
 ```
