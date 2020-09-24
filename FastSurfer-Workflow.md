@@ -77,12 +77,58 @@ pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
 export DICOMDIR=$(pwd)/SAG-anon
 cd ChRIS_ultron_backEnd
 cd utils/scripts
-./pushAllToCUBE.sh -E dcm -D $DICOMDIR -P DICOM/dataset1
+./swiftCtl.sh -A push -E dcm -D $DICOMDIR -P chris/uploads/DICOM/dataset1
 ```
 ## Run pl-dircopy
 
+```
+pfurl --auth chris:chris1234 --verb POST                         \
+      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/5/instances/ \
+      --content-type application/vnd.collection+json             \
+      --jsonwrapper 'template' --msg '
+{"data":
+    [{"name":"dir",
+      "value":"chris/uploads/DICOM/dataset1"}
+    ]
+}' \
+--quiet --jsonpprintindent 4
+```
 ## Run pl-fastsurfer_inference
 
+```
+pfurl --auth chris:chris1234 --verb POST                         \
+      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/14/instances/ \
+      --content-type application/vnd.collection+json             \
+      --jsonwrapper 'template' --msg '
+{"data":
+    [{"name":"search_tag",
+      "value":"100307"},
+      {"name":"previous_id",
+       "value":"1"},
+      {"name":"cleanup",
+       "value":"true"}
+    ]
+}' \
+--quiet --jsonpprintindent 4
+```
+
 ## Run pl-mgz2lut_report
+
+`pfurl --auth chris:chris1234 --verb POST                         \
+      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/15/instances/ \
+      --content-type application/vnd.collection+json             \
+      --jsonwrapper 'template' --msg '
+{"data":
+    [{"name":"file_name",
+      "value":"100307/aparc.DKTatlas+aseg.deep.mgz"},
+      {"name":"previous_id",
+       "value":"2"}
+    ]
+}' \
+--quiet --jsonpprintindent 4
+
+
+
+```
 
 
