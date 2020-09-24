@@ -51,7 +51,7 @@ Step 4) Run 'pl-mgz2lut_report' on the results of the previous plug-in
 # Run the work-flow on CLI using CUBE
 
 ## Set some environment variables
-'''
+```
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 export HOST_PORT=8000
 
@@ -69,7 +69,11 @@ pfurl --verb POST --raw --http ${HOST_IP}:5010/api/v1/cmd \
  }' --quiet --jsonpprintindent 4
 
 ## Push data to Swift
-
+```
+export DICOMDIR=$(pwd)/SAG-anon
+cd ChRIS_ultron_backEnd
+cd utils/scripts
+./pushAllToCUBE.sh -E dcm -D $DICOMDIR -P DICOM/dataset1
 ## Run pl-dircopy
 
 ## Run pl-fastsurfer_inference
