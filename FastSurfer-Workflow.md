@@ -48,6 +48,18 @@ Step 4) Run 'pl-mgz2lut_report' on the results of the previous plug-in
     /incoming /outgoing
 
 
-Run the work-flow on CLI using CUBE
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the work-flow on CLI using CUBE
+
+## Set some environment variables
+
+## Clear pman
+
+## Push data to Swift
+
+## Run pl-dircopy
+
+## Run pl-fastsurfer_inference
+
+## Run pl-mgz2lut_report
+
 
