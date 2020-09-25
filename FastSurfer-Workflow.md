@@ -93,6 +93,29 @@ pfurl --auth chris:chris1234 --verb POST                         \
 }' \
 --quiet --jsonpprintindent 4
 ```
+
+## Run pl-fshack
+
+```
+furl --auth chris:chris1234 --verb POST                         \
+      --http ${HOST_IP}:${HOST_PORT}/api/v1/plugins/13/instances/ \
+      --content-type application/vnd.collection+json             \
+      --jsonwrapper 'template' --msg '
+{"data":
+    [{"name":"args",
+      "value":"\\\"ARGS: -autorecon1\\\" "},
+      {"name":"previous_id",
+       "value":"1"},
+      {"name":"exce",
+       "value":"recon-all"},
+      {"name":"inputFile",
+       "value":"0001-1.3.12.2.1107.5.2.19.45152.2013030808110258929186035.dcm"},
+      {"name":"outputFile",
+       "value":"recon-of-SAG-anon-dcm"}
+    ]
+}' \
+--quiet --jsonpprintindent 4
+```
 ## Run pl-fastsurfer_inference
 
 ```
@@ -102,11 +125,13 @@ pfurl --auth chris:chris1234 --verb POST                         \
       --jsonwrapper 'template' --msg '
 {"data":
     [{"name":"search_tag",
-      "value":"100307"},
+      "value":"recon-of-SAG-anon/mri"},
       {"name":"previous_id",
-       "value":"1"},
+       "value":"2"},
       {"name":"cleanup",
-       "value":"true"}
+       "value":"true"},
+      {"name":"in_name",
+       "value":"brainmask.mgz"}
     ]
 }' \
 --quiet --jsonpprintindent 4
@@ -122,7 +147,7 @@ pfurl --auth chris:chris1234 --verb POST                         \
     [{"name":"file_name",
       "value":"100307/aparc.DKTatlas+aseg.deep.mgz"},
       {"name":"previous_id",
-       "value":"2"}
+       "value":"3"}
     ]
 }' \
 --quiet --jsonpprintindent 4
