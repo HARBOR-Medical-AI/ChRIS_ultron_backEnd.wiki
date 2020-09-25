@@ -48,7 +48,7 @@ Step 4) Run 'pl-mgz2lut_report' on the results of the previous plug-in
     /incoming /outgoing
 
 
-# Run the work-flow on CLI using CUBE (pl-dircopy -> pl-fastsurfer_inference -> pl-mgz2lut_report)
+# Run the work-flow on CLI using CUBE (`pl-dircopy` -> `pl-fshack` -> `pl-fastsurfer_inference` -> `pl-mgz2lut_report`)
 
 ## Set some environment variables
 
