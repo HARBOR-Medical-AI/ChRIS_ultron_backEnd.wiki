@@ -28,6 +28,8 @@ DJANGO_ALLOWED_HOSTS=*
 DJANGO_SECRET_KEY="key1"
 DJANGO_CORS_ORIGIN_ALLOW_ALL=true
 DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
+DJANGO_SECURE_PROXY_SSL_HEADER=
+DJANGO_USE_X_FORWARDED_HOST=false
 STATIC_ROOT=/home/localuser/mod_wsgi-0.0.0.0:8000/htdocs/static/
 DATABASE_HOST=chris_db
 DATABASE_PORT=3306
@@ -55,22 +57,13 @@ DJANGO_ALLOWED_HOSTS=*
 DJANGO_SECRET_KEY="key2"
 DJANGO_CORS_ORIGIN_ALLOW_ALL=true
 DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
+DJANGO_SECURE_PROXY_SSL_HEADER=
+DJANGO_USE_X_FORWARDED_HOST=false
 DATABASE_HOST=chris_store_db
 DATABASE_PORT=3306
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 SWIFT_CONTAINER_NAME=store_users
-DJANGO_SECURE_PROXY_SSL_HEADER=
-DJANGO_USE_X_FORWARDED_HOST=false
 ```
-
-If the app is behind a reverse-proxy to enable HTTPS upgrade, set
-
-```
-DJANGO_SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
-DJANGO_USE_X_FORWARDED_HOST=true
-```
-
-See https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Deployment#fix
 
 ### ``.chris_store_db.env``
 
@@ -87,6 +80,17 @@ MYSQL_PASSWORD=password4
 SWIFT_USERNAME=chris:password5
 SWIFT_KEY=key3
 ```
+
+## Reverse Proxy Settings
+
+If the app is behind a reverse-proxy to enable HTTPS upgrade, in `.chris.env` and `.chris_store.env` set
+
+```
+DJANGO_SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
+DJANGO_USE_X_FORWARDED_HOST=true
+```
+
+See https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Deployment#fix
 
 ## Automatic Script
 
@@ -123,6 +127,8 @@ DJANGO_SECRET_KEY=$(generate_password)
 DJANGO_CORS_ORIGIN_ALLOW_ALL=$DJANGO_CORS_ORIGIN_ALLOW_ALL
 DJANGO_CORS_ORIGIN_WHITELIST=$DJANGO_CORS_ORIGIN_WHITELIST
 STATIC_ROOT=/home/localuser/mod_wsgi-0.0.0.0:8000/htdocs/static/
+DJANGO_SECURE_PROXY_SSL_HEADER=
+DJANGO_USE_X_FORWARDED_HOST=false
 DATABASE_HOST=chris_db
 DATABASE_PORT=3306
 CHRIS_STORE_URL=http://chris-store.local:8010/api/v1/
