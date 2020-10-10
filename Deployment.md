@@ -12,7 +12,7 @@
 
 Serving CUBE and ChRIS_ui on the same domain can cause session cookie collision, e.g. while logged into `/chris-admin/` you are barred from logging in to `/` (ChRIS_ui) unless you log out of `/chris-admin/` or delete the `sessionid` cookie.
 
-Try serving CUBE and ChRIS UI on different domains.
+Try serving CUBE and ChRIS_ui on different domains.
 
 # Reverse Proxy
 
@@ -73,7 +73,9 @@ Web browsers might block "mixed" requests, i.e. HTTP AJAX from an HTTPS origin.
 4. Change [`docker-compose.yml`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/docker-compose.yml) to make sure your new images are being used.
 5. Re-run.
 
-## Caddy Example
+# Examples
+
+## Caddy
 
 _Caddy_ sets up HTTPS automatically with _Let's Encrypt_ and its configuration syntax is easy to understand.
 
@@ -113,4 +115,112 @@ store.chris.example.com {
 netdata.chris.example.com {
   reverse_proxy localhost:19999
 }
+```
+
+## Apache
+
+You have:
+
+- One server, one IP address, one domain name
+- Backend is listening on `http://127.0.0.1:8010/api/v1/`
+- [ChRIS_store_ui](https://github.com/FNNDSC/ChRIS_store_ui) cloned to `/var/src/ChRIS_store_ui`
+- Domain name `chrisstore.co` has A record pointing to your server
+
+You want:
+
+- ChRIS_store_ui served on https://chrisstore.co/
+- ChRIS_store (backend) served on https://chrisstore.co/api/v1/
+
+### Reverse-proxy
+
+```
+ProxyPass "/api" "http://localhost:8010/api"
+ProxyAddHeaders On  # this is the default anyways
+RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
+```
+
+### Front-End SPA On-The-Metal
+
+```
+DocumentRoot /var/src/ChRIS_store_ui/build
+```
+
+Use `/var/src/ChRIS_store_ui/build/.htaccess` for SPA-support (single-page application).
+This code serves `/index.html` for everything (not found on the filesystem in `DocumentRoot`).
+
+```
+Options -MultiViews
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.html [QSA,L]
+```
+
+Alternatively, you can also run a static server in a container and use a reverse-proxy to serve the front-end too.
+
+## Putting It All Together
+
+### Basic Example
+
+Create the file `/etc/apache2/sites-available/100-chrisstore.conf`
+
+```
+<VirtualHost *:80>
+  ServerName chrisstore.co
+  ProxyPass "/api" "http://localhost:8010/api"
+  ProxyAddHeaders On  # this is the default anyways
+  RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
+  DocumentRoot /var/src/ChRIS_store_ui/build
+
+  ErrorLog ${APACHE_LOG_DIR}/chrisstore.error.log
+  CustomLog ${APACHE_LOG_DIR}/chrisstore.access.log combined
+</VirtualHost>
+```
+
+Run
+
+```bash
+sudo ln -s ../sites-enabled/100-chrisstore.conf /etc/apache2/sites-available/100-chrisstore.conf
+sudo systemctl restart apache2
+```
+
+### Let's Encrypt + Certbot
+
+```bash
+# install (on Ubuntu)
+sudo apt install certbot python3-certbot-apache
+# enable HTTPS using magic. gets certs and write apache configs
+sudo certbot --apache
+```
+
+### Full Vanilla Example
+
+```
+<VirtualHost *:80>
+  ServerName chrisstore.co
+  RewriteEngine on
+  RewriteCond %{SERVER_NAME} =chrisstore.co
+  RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+
+<VirtualHost *:443>
+  ServerName chrisstore.co
+
+  ProxyPass "/api" "http://localhost:8010/api"
+  ProxyAddHeaders On  # this is the default anyways
+  RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
+
+  DocumentRoot /var/www/ChRIS_store_ui/build
+
+  ErrorLog ${APACHE_LOG_DIR}/chrisstore.error.log
+  CustomLog ${APACHE_LOG_DIR}/chrisstore.access.log combined
+
+  SSLEngine on
+  SSLCertificateFile /etc/letsencrypt/live/chrisstore.co/fullchain.pem
+  SSLCertificateKeyFile /etc/letsencrypt/live/chrisstore.co/privkey.pem
+  SSLProtocol             all -SSLv2 -SSLv3
+  SSLCipherSuite          ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-RSA-AES256-SHA256:DHE-RSA-AES256-SHA:ECDHE-ECDSA-DES-CBC3-SHA:ECDHE-RSA-DES-CBC3-SHA:EDH-RSA-DES-CBC3-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:DES-CBC3-SHA:!DSS
+  SSLHonorCipherOrder     on
+  SSLCompression          off
+  SSLOptions +StrictRequire
+</VirtualHost>
 ```
