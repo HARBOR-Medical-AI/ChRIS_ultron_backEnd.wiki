@@ -139,6 +139,8 @@ ProxyAddHeaders On  # this is the default anyways
 RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 ```
 
+You might need to first run `sudo a2enmod headers`
+
 ### Front-End SPA On-The-Metal
 
 ```
