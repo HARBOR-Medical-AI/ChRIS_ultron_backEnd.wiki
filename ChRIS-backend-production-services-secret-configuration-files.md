@@ -60,14 +60,14 @@ DATABASE_PORT=3306
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 SWIFT_CONTAINER_NAME=store_users
 DJANGO_SECURE_PROXY_SSL_HEADER=
-USE_X_FORWARDED_HOST=false
+DJANGO_USE_X_FORWARDED_HOST=false
 ```
 
 If the app is behind a reverse-proxy to enable HTTPS upgrade, set
 
 ```
 DJANGO_SECURE_PROXY_SSL_HEADER=HTTP_X_FORWARDED_PROTO,https
-USE_X_FORWARDED_HOST=true
+DJANGO_USE_X_FORWARDED_HOST=true
 ```
 
 See https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Deployment#fix
@@ -149,7 +149,7 @@ DATABASE_PORT=3306
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 SWIFT_CONTAINER_NAME=store_users
 DJANGO_SECURE_PROXY_SSL_HEADER=
-USE_X_FORWARDED_HOST=false
+DJANGO_USE_X_FORWARDED_HOST=false
 EOF
 
 cat > .chris_store_db.env << EOF
