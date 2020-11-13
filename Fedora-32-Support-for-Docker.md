@@ -34,7 +34,7 @@ Run docker in a VM, akin to how it works on Mac and Windows. I expect this demo 
 ```bash
 git clone https://github.com/FNNDSC/ChRIS_ultron_backEnd.git
 cd ChRIS_ultron_backEnd
-cat > Vagrantfile <<< EOF
+cat > Vagrantfile << EOF
 Vagrant.configure("2") do |config|
   config.vm.box = "debian/buster64"
   config.vm.provider "virtualbox" do |vb|
