@@ -141,7 +141,7 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
                                                      ┌─────────────────────┐                            
                                                      │ terminal 2 -- pfcon │                            
                                                      ├─────────────────────┴────────────────────────────┐
-                                                     │ $> ./make.sh -s -r pfcon                         │
+                                                     │ $> ./make.sh -s -r pfcon_service                 │
                                                      └──────────────────────────────────────────────────┘
 
 ```
@@ -153,7 +153,7 @@ First we stop/restart ``pfcon``. Once it is up, we can then stop/restart ``pfioh
 ┌─────────────────────┐                              ┌─────────────────────┐
 │ terminal 3 -- pfioh │                              │ terminal 4 -- pman  │
 ├─────────────────────┴────────────────────────────┐ ├─────────────────────┴────────────────────────────┐
-│ $>./make.sh -s -r pfioh                          │ │ $>./make.sh -s -r pman                           │
+│ $>./make.sh -s -r pfioh_service                  │ │ $>./make.sh -s -r pman_service                   │
 └──────────────────────────────────────────────────┘ └──────────────────────────────────────────────────┘
 ```
 
