@@ -170,6 +170,8 @@ SWIFT_USERNAME=chris:chris1234
 SWIFT_KEY=testing
 EOF
 
+cd -
+
 # wrapper around generate_password to print a newline after the result
 function print_password () {
   generate_password $1
