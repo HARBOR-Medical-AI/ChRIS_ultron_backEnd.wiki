@@ -109,8 +109,7 @@ function generate_password () {
   head /dev/urandom | tr -dc A-Za-z0-9 | head -c "${1:-60}"
 }
 
-source_dir=$(dirname "$(readlink -f "$0")")
-secrets_dir=$source_dir/secrets
+secrets_dir=./secrets
 
 if [ -d "$secrets_dir" ]; then
   echo $secrets_dir already exists
