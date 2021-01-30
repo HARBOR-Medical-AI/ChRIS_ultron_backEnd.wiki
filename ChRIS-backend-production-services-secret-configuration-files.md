@@ -34,6 +34,7 @@ STATIC_ROOT=/home/localuser/mod_wsgi-0.0.0.0:8000/htdocs/static/
 DATABASE_HOST=chris_db
 DATABASE_PORT=3306
 CHRIS_STORE_URL=http://chris_store:8010/api/v1/
+CHRIS_JID_PREFIX=chris-jid-
 SWIFT_CONTAINER_NAME=users
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 CELERY_BROKER_URL=amqp://queue:5672
