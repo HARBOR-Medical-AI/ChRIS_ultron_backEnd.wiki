@@ -37,7 +37,6 @@ CHRIS_STORE_URL=http://chris_store:8010/api/v1/
 SWIFT_CONTAINER_NAME=users
 SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 CELERY_BROKER_URL=amqp://queue:5672
-PFCON_URL=http://pfcon_service:5005
 ```
 
 ### ``.chris_db.env``
