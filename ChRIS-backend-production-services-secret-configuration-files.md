@@ -7,6 +7,8 @@ This page describes the configuration files required by the single-machine produ
 * ``.chris_db.env``
 * ``.chris_store.env``
 * ``.chris_store_db.env``
+* ``.pfcon_service.env``
+* ``.pman_service.env``
 * ``.swift_service.env``
 
 Those files should be copied within a ``secrets`` folder created inside the source of the repo, like:
@@ -74,11 +76,26 @@ MYSQL_USER=chris
 MYSQL_PASSWORD=password4
 ```
 
+### ``.pfcon_service.env``
+
+```bash
+SECRET_KEY="key3"
+COMPUTE_SERVICE_URL=http://pman_service:5010/api/v1/
+DATA_SERVICE_URL=http://pfioh_service:5055/api/v1/cmd
+```
+
+### ``.pman_service.env``
+
+```bash
+SECRET_KEY="key4"
+CONTAINER_ENV=swarm
+```
+
 ### ``.swift_service.env``
 
 ```bash
 SWIFT_USERNAME=chris:password5
-SWIFT_KEY=key3
+SWIFT_KEY=key5
 ```
 
 ## Reverse Proxy Settings
