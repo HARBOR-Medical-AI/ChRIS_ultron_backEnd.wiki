@@ -81,7 +81,6 @@ MYSQL_PASSWORD=password4
 ```bash
 SECRET_KEY="key3"
 COMPUTE_SERVICE_URL=http://pman_service:5010/api/v1/
-DATA_SERVICE_URL=http://pfioh_service:5055/api/v1/cmd
 ```
 
 ### ``.pman_service.env``
