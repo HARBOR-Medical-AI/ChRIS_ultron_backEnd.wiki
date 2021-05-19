@@ -110,11 +110,11 @@ See https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/Deployment#fix
 
 ## Automatic Script
 
-If you're using `./docker-deploy.sh` and want things to "just work," use this script to set random values to all the required variables.
+If you're using `./deploy.sh` and want things to "just work," use this script to set random values to all the required variables.
 
 ```bash
 #!/bin/bash
-# purpose: set up secrets/*.env
+# purpose: set up swarm/prod_deployments/secrets/*.env
 # https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/ChRIS-backend-production-services-secret-configuration-files
 
 DJANGO_CORS_ORIGIN_ALLOW_ALL=${DJANGO_CORS_ORIGIN_ALLOW_ALL:-true}
@@ -125,7 +125,7 @@ function generate_password () {
   head /dev/urandom | tr -dc A-Za-z0-9 | head -c "${1:-60}"
 }
 
-secrets_dir=./secrets
+secrets_dir=./swarm/prod_deployments/secrets
 
 if [ -d "$secrets_dir" ]; then
   echo $secrets_dir already exists
