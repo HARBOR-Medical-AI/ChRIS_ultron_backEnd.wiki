@@ -11,12 +11,12 @@ This page describes the configuration files required by the production deploymen
 * ``.pman.env``
 * ``.swift_service.env``
 
-Those files should be copied within a ``secrets`` folder created inside the source of the repo, like:
+Those files should be copied within a ``secrets`` folder created under the appropriate path inside the source of the repo, like:
 
 ```bash
 git clone https://github.com/FNNDSC/ChRIS_ultron_backend
 cd ChRIS_ultron_backend
-mkdir secrets
+mkdir swarm/prod_deployments/secrets
 ```
 
 
