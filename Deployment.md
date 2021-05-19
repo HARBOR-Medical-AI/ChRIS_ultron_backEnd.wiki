@@ -2,7 +2,7 @@
 
 [fnndsc/pl-dircopy](https://github.com/FNNDSC/pl-dircopy) is required for the UI's _file upload_ feature.
 
-"host" remote (not really) compute environment is hard-coded into _pfcon_.
+A default "host" remote (not really) compute environment is set by the `./deploy.sh` script.
 
 # Required Plugins
 
