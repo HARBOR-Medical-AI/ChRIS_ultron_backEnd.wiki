@@ -70,7 +70,7 @@ Web browsers might block "mixed" requests, i.e. HTTP AJAX from an HTTPS origin.
 1. Configure your _reverse proxy_ to inject the [`X-Forwarded-Host` and `X-Forwarded-Proto` request headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Forwarded)
 2. Add _django_ config options [`SECURE_PROXY_SSL_HEADER`](https://docs.djangoproject.com/en/dev/ref/settings/#secure-proxy-ssl-header) and [`USE_X_FORWARDED_HOST`](https://docs.djangoproject.com/en/dev/ref/settings/#use-x-forwarded-host) to `{chris,store}_backend/config/settings/production.py` in [fnndsc/ChRIS_ultron_backEnd](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/chris_backend/config/settings/production.py) and [fnndsc/ChRIS_store](https://github.com/FNNDSC/ChRIS_store/blob/master/store_backend/config/settings/production.py).
 3. Rebuild docker images.
-4. Change [`docker-compose.yml`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/docker-compose.yml) to make sure your new images are being used.
+4. Change [`docker-compose.yml`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/swarm/prod_deployments/docker-compose.yml) to make sure your new images are being used.
 5. Re-run.
 
 # Examples
@@ -81,7 +81,7 @@ _Caddy_ sets up HTTPS automatically with _Let's Encrypt_ and its configuration s
 
 https://caddyserver.com/
 
-The example below demonstrates how to expose a single-machine instance running [`./docker-deploy.sh up`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/docker-deploy.sh). CUBE and store "backends" are served by reverse-proxy. Logging is enabled for the two backends. _ChRIS_ui_ and _ChRIS_store_ui_ are served from a directory "on the metal." Both are react.js "single-page applications" (SPA), so every URI should return `/index.html`.
+The example below demonstrates how to expose a single-machine instance running [`./deploy.sh up`](https://github.com/FNNDSC/ChRIS_ultron_backEnd/blob/master/deploy.sh). CUBE and store "backends" are served by reverse-proxy. Logging is enabled for the two backends. _ChRIS_ui_ and _ChRIS_store_ui_ are served from a directory "on the metal." Both are react.js "single-page applications" (SPA), so every URI should return `/index.html`.
 
 ```caddyfile
 cube.chris.example.com {
