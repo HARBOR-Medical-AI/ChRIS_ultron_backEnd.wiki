@@ -33,13 +33,7 @@ DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
 DJANGO_SECURE_PROXY_SSL_HEADER=
 DJANGO_USE_X_FORWARDED_HOST=false
 STATIC_ROOT=/home/localuser/mod_wsgi-0.0.0.0:8000/htdocs/static/
-DATABASE_HOST=chris_db
-DATABASE_PORT=3306
-CHRIS_STORE_URL=http://chris_store:8010/api/v1/
-CHRIS_JID_PREFIX=chris-jid-
 SWIFT_CONTAINER_NAME=users
-SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
-CELERY_BROKER_URL=amqp://queue:5672
 ```
 
 ### ``.chris_db.env``
@@ -61,9 +55,6 @@ DJANGO_CORS_ORIGIN_ALLOW_ALL=true
 DJANGO_CORS_ORIGIN_WHITELIST=babymri.org
 DJANGO_SECURE_PROXY_SSL_HEADER=
 DJANGO_USE_X_FORWARDED_HOST=false
-DATABASE_HOST=chris_store_db
-DATABASE_PORT=3306
-SWIFT_AUTH_URL=http://swift_service:8080/auth/v1.0
 SWIFT_CONTAINER_NAME=store_users
 ```
 
@@ -80,14 +71,12 @@ MYSQL_PASSWORD=password4
 
 ```bash
 SECRET_KEY="key3"
-COMPUTE_SERVICE_URL=http://pman:5010/api/v1/
 ```
 
 ### ``.pman.env``
 
 ```bash
 SECRET_KEY="key4"
-CONTAINER_ENV=swarm
 ```
 
 ### ``.swift_service.env``
