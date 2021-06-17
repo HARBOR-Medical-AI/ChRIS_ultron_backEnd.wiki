@@ -16,7 +16,7 @@ Those files should be copied within a ``secrets`` folder created under the appro
 ```bash
 git clone https://github.com/FNNDSC/ChRIS_ultron_backend
 cd ChRIS_ultron_backend
-mkdir swarm/prod_deployments/secrets
+mkdir swarm/prod/secrets
 ```
 
 
@@ -106,7 +106,7 @@ If you're using `./deploy.sh` and want things to "just work," use this script to
 
 ```bash
 #!/bin/bash
-# purpose: set up swarm/prod_deployments/secrets/*.env
+# purpose: set up swarm/prod/secrets/*.env
 # https://github.com/FNNDSC/ChRIS_ultron_backEnd/wiki/ChRIS-backend-production-services-secret-configuration-files
 
 DJANGO_CORS_ORIGIN_ALLOW_ALL=${DJANGO_CORS_ORIGIN_ALLOW_ALL:-true}
@@ -117,7 +117,7 @@ function generate_password () {
   head /dev/urandom | tr -dc A-Za-z0-9 | head -c "${1:-60}"
 }
 
-secrets_dir=./swarm/prod_deployments/secrets
+secrets_dir=./swarm/prod/secrets
 
 if [ -d "$secrets_dir" ]; then
   echo $secrets_dir already exists
