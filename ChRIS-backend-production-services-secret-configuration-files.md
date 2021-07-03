@@ -41,10 +41,9 @@ SWIFT_CONTAINER_NAME=users
 ### ``.chris_db.env``
 
 ```bash
-MYSQL_ROOT_PASSWORD=password1
-MYSQL_DATABASE=chris
-MYSQL_USER=chris
-MYSQL_PASSWORD=password2
+POSTGRES_DB=chris
+POSTGRES_USER=chris
+POSTGRES_PASSWORD=password1
 ```
 
 ### ``.chris_store.env``
@@ -64,10 +63,9 @@ SWIFT_CONTAINER_NAME=store_users
 ### ``.chris_store_db.env``
 
 ```bash
-MYSQL_ROOT_PASSWORD=password3
-MYSQL_DATABASE=chris_store
-MYSQL_USER=chris
-MYSQL_PASSWORD=password4
+POSTGRES_DB=chris_store
+POSTGRES_USER=chris
+POSTGRES_PASSWORD=password2
 ```
 
 ### ``.pfcon.env``
@@ -85,7 +83,7 @@ SECRET_KEY=key4
 ### ``.swift_service.env``
 
 ```bash
-SWIFT_USERNAME=chris:password5
+SWIFT_USERNAME=chris:password3
 SWIFT_KEY=key5
 ```
 
@@ -140,10 +138,9 @@ SWIFT_CONTAINER_NAME=users
 EOF
 
 cat > .chris_db.env << EOF
-MYSQL_ROOT_PASSWORD=$(generate_password)
-MYSQL_DATABASE=chris
-MYSQL_USER=chris
-MYSQL_PASSWORD=$(generate_password)
+POSTGRES_DB=chris
+POSTGRES_USER=chris
+POSTGRES_PASSWORD=$(generate_password)
 EOF
 
 cat > .chris_store.env << EOF
@@ -158,10 +155,9 @@ DJANGO_USE_X_FORWARDED_HOST=false
 EOF
 
 cat > .chris_store_db.env << EOF
-MYSQL_ROOT_PASSWORD=$(generate_password)
-MYSQL_DATABASE=chris_store
-MYSQL_USER=chris
-MYSQL_PASSWORD=$(generate_password)
+POSTGRES_DB=chris_store
+POSTGRES_USER=chris
+POSTGRES_PASSWORD=$(generate_password)
 EOF
 
 # this is hard coded
