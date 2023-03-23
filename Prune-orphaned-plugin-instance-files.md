@@ -28,7 +28,7 @@ infos = [  # this takes a while
     connection.head_object(swift_manager.container_name, orphan_name)
     for orphan_name in orphans
 ]
-total_size = sum(info['content-length'] for info in infos)
+total_size = sum(int(info['content-length']) for info in infos)
 print(f'Found {total_size / 1e9:.3f}GB of orphaned data.')
 
 # are you sure you want to do this?
