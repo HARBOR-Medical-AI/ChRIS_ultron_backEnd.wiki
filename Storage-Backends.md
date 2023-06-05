@@ -7,7 +7,7 @@ See [ChRIS backend production services secret configuration files](./ChRIS-backe
 | Name | Configuration | Description | Recommendation |
 |------|---------------|-------------|----------------|
 | OpenStack Swift | `swift.storage.SwiftStorage` | OpenStack Swift is a distributed object storage service | Suitable for multi-user systems, cloud, where reliability and concurrency matter |
-| Filesystem storage | `django.core.files.storage.FileSystemStorage` | Stores files in a directory on the host. | Filesystem storage is simple and preferable for single-machine, single-replica deployments |
+| Filesystem storage | `django.core.files.storage.FileSystemStorage` | Stores files in a directory on the host. Uses hard-links to efficiently store duplicated files. | Filesystem storage is simple and preferable for single-machine, single-replica deployments |
 
 ## Specific Configuration
 
