@@ -36,6 +36,7 @@ DJANGO_CORS_ALLOWED_ORIGINS=https://babymri.org
 DJANGO_SECURE_PROXY_SSL_HEADER=
 DJANGO_USE_X_FORWARDED_HOST=false
 STATIC_ROOT=/home/localuser/mod_wsgi-0.0.0.0:8000/htdocs/static/
+DEFAULT_FILE_STORAGE=swift.storage.SwiftStorage
 SWIFT_CONTAINER_NAME=users
 ```
 
