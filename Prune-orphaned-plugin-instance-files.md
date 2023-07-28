@@ -4,13 +4,18 @@ Warning: this could take a while and use a lot of memory, depending on the numbe
 
 ```python
 from plugininstances.models import PluginInstanceFile
-from core.swiftmanager import SwiftManager
+from core.storage import connect_storage
 from django.conf import settings
 
-# username of user who owns the feeds of the plugin instances you want to prune
-USER = 'jennings'
+# maybe need this
+# https://stackoverflow.com/a/27194927
+import django
+django.setup()
 
-swift_manager = SwiftManager(settings.SWIFT_CONTAINER_NAME, settings.SWIFT_CONNECTION_PARAMS)
+# username of user who owns the feeds of the plugin instances you want to prune
+USER = 'rudolph'
+
+swift_manager = connect_storage(settings)
 
 known_files = frozenset(f.fname.name for f in PluginInstanceFile.objects.all())
 swift_files = swift_manager.ls(USER)
