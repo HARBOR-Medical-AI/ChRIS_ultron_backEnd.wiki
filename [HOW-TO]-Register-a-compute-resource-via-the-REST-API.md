@@ -12,7 +12,7 @@ Content-Type:application/vnd.collection+json Accept:application/vnd.collection+j
 template:='{
       "data":[{"name":"name", "value":"host1"}, 
               {"name":"compute_url", "value":"http://pfcon.remote:30005/api/v1/"}
-              {"name":"max_job_exec_seconds", "value":"6400"}, 
+              {"name":"max_job_exec_seconds", "value":"-1"}, 
               {"name":"compute_user", "value":"pfcon"}, 
               {"name":"compute_password", "value":"pfcon1234"}, 
               {"name":"compute_innetwork", "value": true}]
