@@ -10,7 +10,7 @@
 http -a chris:chris1234 POST http://localhost:8000/chris-admin/api/v1/computeresources/  \
 Content-Type:application/vnd.collection+json Accept:application/vnd.collection+json      \
 template:='{
-      "data":[{"name":"name", "value":"host1"}, 
+      "data":[{"name":"name", "value":"host"}, 
               {"name":"compute_url", "value":"http://pfcon.remote:30005/api/v1/"}
               {"name":"max_job_exec_seconds", "value":"-1"}, 
               {"name":"compute_user", "value":"pfcon"}, 
