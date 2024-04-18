@@ -9,15 +9,43 @@
 
 #### Register `pl-dircopy`
 
-1.Get the plugin representation:
+1. Get the plugin representation:
 ```bash
 mkdir ~/plugin_json_files 
 docker run --rm fnndsc/pl-dircopy dircopy --json > ~/plugin_json_files/pl-dircopy.json
 ```
 
-2. Add `"name": "pl-dircopy", "dock_image": "fnndsc/pl-dircopy"` key-value pairs to the JSON dictionary 
+2. Add `"name": "pl-dircopy", "dock_image": "fnndsc/pl-dircopy"` key-value pairs to the JSON file's dictionary and save the file
 
 3. Upload the JSON file to CUBE:
 ```bash
 http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-dircopy.json  compute_names='host' Accept:application/vnd.collection+json
+```
+
+#### Register `pl-topologicalcopy`
+
+1. Get the plugin representation:
+```bash 
+docker run --rm fnndsc/pl-topologicalcopy topologicalcopy --json > ~/plugin_json_files/pl-topologicalcopy.json
+```
+
+2. Add `"name": "pl-topologicalcopy", "dock_image": "fnndsc/pl-topologicalcopy"` key-value pairs to the JSON file's dictionary and save the file 
+
+3. Upload the JSON file to CUBE:
+```bash
+http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-topologicalcopy.json  compute_names='host' Accept:application/vnd.collection+json
+```
+
+#### Register `pl-simpledsapp`
+
+1. Get the plugin representation:
+```bash
+docker run --rm fnndsc/pl-simpledsapp simpledsapp --json > ~/plugin_json_files/pl-simpledsapp.json
+```
+
+2. Add `"name": "pl-simpledsapp", "dock_image": "fnndsc/pl-simpledsapp"` key-value pairs to the JSON file's dictionary and save the file
+
+3. Upload the JSON file to CUBE:
+```bash
+http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-simpledsapp.json  compute_names='host' Accept:application/vnd.collection+json
 ```
