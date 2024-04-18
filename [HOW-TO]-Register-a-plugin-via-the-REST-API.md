@@ -19,7 +19,9 @@ docker run --rm fnndsc/pl-dircopy dircopy --json > ~/plugin_json_files/pl-dircop
 
 3. Upload the JSON file to CUBE:
 ```bash
-http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-dircopy.json  compute_names='host' Accept:application/vnd.collection+json
+http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/  \
+fname@~/plugin_json_files/pl-dircopy.json compute_names='host'             \
+Accept:application/vnd.collection+json
 ```
 
 #### Register `pl-topologicalcopy`
@@ -33,7 +35,9 @@ docker run --rm fnndsc/pl-topologicalcopy topologicalcopy --json > ~/plugin_json
 
 3. Upload the JSON file to CUBE:
 ```bash
-http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-topologicalcopy.json  compute_names='host' Accept:application/vnd.collection+json
+http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/  \
+fname@~/plugin_json_files/pl-topologicalcopy.json  compute_names='host'    \
+Accept:application/vnd.collection+json
 ```
 
 #### Register `pl-simpledsapp`
@@ -47,5 +51,7 @@ docker run --rm fnndsc/pl-simpledsapp simpledsapp --json > ~/plugin_json_files/p
 
 3. Upload the JSON file to CUBE:
 ```bash
-http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/ fname@~/plugin_json_files/pl-simpledsapp.json  compute_names='host' Accept:application/vnd.collection+json
+http -a chris:chris1234 -f POST http://localhost:8000/chris-admin/api/v1/  \
+fname@~/plugin_json_files/pl-simpledsapp.json  compute_names='host'        \
+Accept:application/vnd.collection+json
 ```
