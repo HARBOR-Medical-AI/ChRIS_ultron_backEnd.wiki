@@ -2,7 +2,7 @@
 
 ### Consists of the following steps: 
 1. Get the plugin representation JSON file by running a container from the plugin's docker image
-2. Edit the JSON file by adding the `name` and `dock_image` keys and their values to the JSON dictionary
+2. Edit the JSON file by adding the `name` and `dock_image` keys and their values to the JSON file's dictionary
 3. An admin user (like `chris`) uploads the JSON file to CUBE through a POST request to the admin API `/chris-admin/api/v1/`
 
 ### For instance, using the [httpie client](https://github.com/jakubroztocil/httpie) and assuming that the ChRIS service is running at `localhost:8000`:  
