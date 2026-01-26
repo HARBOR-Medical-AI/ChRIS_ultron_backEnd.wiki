@@ -1,6 +1,6 @@
 # File download tokens usage
 
-A file download token is a **one-time-use JWT token** that can be sent as a query parameter in a `GET` request to authenticate/authorize a user to download a non-public file through the ChRIS REST API. If the token is not used 10 minutes after created then the token expires and cannot be used to download a file. For security reasons once the token is sent in a `GET` request it's automatically revoked.
+A file download token is a **one-time-use JWT token** that can be sent as a query parameter in a `GET` request to authenticate/authorize a user to download a non-public file they have access to through the ChRIS REST API. If the token is not used 10 minutes after created then the token expires and cannot be used to download a file. For security reasons once the token is sent in a `GET` request it's automatically revoked.
 
 ### Create a new file download token with an authenticated `POST` request
 
