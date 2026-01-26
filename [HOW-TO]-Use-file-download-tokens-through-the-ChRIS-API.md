@@ -12,7 +12,7 @@ Allow: GET, POST
 Content-Length: 595
 Content-Type: application/vnd.collection+json
 Cross-Origin-Opener-Policy: same-origin
-Date: Mon, 26 Jan 2026 22:36:42 GMT
+Date: Mon, 26 Jan 2026 22:04:10 GMT
 Location: http://localhost:8000/api/v1/downloadtokens/1/
 Referrer-Policy: same-origin
 Server: WSGIServer/0.2 CPython/3.12.11
@@ -70,7 +70,7 @@ Content-Disposition: attachment; filename="welcome.txt"
 Content-Length: 17
 Content-Type: text/plain
 Cross-Origin-Opener-Policy: same-origin
-Date: Mon, 26 Jan 2026 23:06:57 GMT
+Date: Mon, 26 Jan 2026 22:06:57 GMT
 Referrer-Policy: same-origin
 Server: WSGIServer/0.2 CPython/3.12.11
 Vary: origin
@@ -91,7 +91,7 @@ Allow: GET
 Content-Length: 6
 Content-Type: */*
 Cross-Origin-Opener-Policy: same-origin
-Date: Mon, 26 Jan 2026 23:09:20 GMT
+Date: Mon, 26 Jan 2026 22:09:20 GMT
 Referrer-Policy: same-origin
 Server: WSGIServer/0.2 CPython/3.12.11
 Vary: origin
